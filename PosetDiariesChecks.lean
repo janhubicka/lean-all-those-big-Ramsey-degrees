@@ -124,3 +124,9 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.RootedWord.factor_last_gap
 #print axioms PosetDiariesFatTrees.RootedWord.isometric_m2
 #print axioms PosetDiariesFatTrees.RootedWord.isometricSMTree
+
+-- audit-module: PosetDiariesFatTrees.InsertionDescription
+#print axioms PosetDiariesFatTrees.RootedWord.imageHeight_mono
+#print axioms PosetDiariesFatTrees.RootedWord.HasInsertionData
+#print axioms PosetDiariesFatTrees.RootedWord.isometric_iff_insertionData
+#print axioms PosetDiariesFatTrees.RootedWord.image_cut_isometric

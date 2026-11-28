@@ -11,11 +11,11 @@ close that premise. The status of imported declarations is audited separately.
 |---|---:|---:|---:|
 | A. Ternary words and boring extensions | 5/7 (71.4%) | 5/7 (71.4%) | 7 |
 | B. Diaries and shape maps | 2/6 (33.3%) | 2/6 (33.3%) | 6 |
-| C. Rooted successor monoid and fat images | 3/6 (50.0%) | 2/6 (33.3%) | 6 |
+| C. Rooted successor monoid and fat images | 4/6 (66.7%) | 2/6 (33.3%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 0/5 | 0/5 | 5 |
 | E. Generic poset and type-complete levels | 0/5 | 0/5 | 5 |
 | F. Copy space and abstract Ellentuck | 0/7 | 0/7 | 7 |
-| **Overall** | **10/36 (27.8%)** | **9/36 (25.0%)** | **36** |
+| **Overall** | **11/36 (30.6%)** | **9/36 (25.0%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -35,7 +35,7 @@ close that premise. The status of imported declarations is audited separately.
 | B5 | O | lem:lift(2): extension of rooted equal-shape maps |
 | B6 | O | cited poset-diary representation and relative embedding-type bridge |
 | C1 | V | def:stree: rooted forest, levels, successor operation |
-| C2 | O | prop:monoid: insertion maps and closed monoid M1 |
+| C2 | I | prop:monoid: insertion maps and closed monoid M1 |
 | C3 | I | prop:monoid: M2 skip decomposition |
 | C4 | V | prop:monoid: M3 duplication |
 | C5 | O | lem:cone-cover: canonical fat maps and cone coverage |
@@ -257,3 +257,22 @@ rather than V until the new per-module audit reports the declarations.
 - Do not count the concrete SMTree as verified until the new build and
   audit pass. No new assumption on compatibility is needed for the
   monoid construction itself.
+
+## Tenth joint batch
+- Run 46171067422 on e36df3b3e722aa8575c124d57960ab8ab01bb20c:
+  GapDeletion compiled and passed its axiom audit, including
+  deletion_isometric and shape_distance_ge. RootedMonoid alone failed
+  on unfolding levelDist and the relative-level abbreviation at M2.
+  Both corrections are included here.
+- InsertionDescription gives an explicit insertion-data predicate on
+  upstream ShapeMaps and proves both directions of the isometry
+  equivalence. Its first-unpassed-level condition is equivalent to
+  counting the earlier copied coordinates, by strict monotonicity.
+  It also proves the prefix isometry at a cut after all source
+  coordinates and before or at the image level (eq:F-isometry).
+  C2 is implemented, not yet audited.
+- No other obligation is promoted from I to V on the failing build.
+- The next C5 target is a ReductionWitness for the widening of a
+  composition. Upstream associatedMap_ofShapeMap alone is not enough:
+  the oneLift containment must hold for every ambient node at each cut,
+  not just nodes in the range of the composed map.

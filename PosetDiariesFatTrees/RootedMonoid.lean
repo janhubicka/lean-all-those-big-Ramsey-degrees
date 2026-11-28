@@ -123,7 +123,7 @@ theorem factor_last_gap [Nonempty A] {l n m : Nat}
     fun x => if hx : x.tail.length = m then E ⟨x,hx⟩ else 1
   have hne (x y : RootedWord A) (hx : x.tail.length = m) (hy : y.tail.length = m) :
       (e' y).val ≤ (e' x).val + wordDelta x.absolute y.absolute := by
-    simpa only [e', dif_pos hx, dif_pos hy] using hEn ⟨x,hx⟩ ⟨y,hy⟩
+    simpa only [e', dif_pos hx, dif_pos hy, levelDist] using hEn ⟨x,hx⟩ ⟨y,hy⟩
   refine ⟨D, gapMap m e', hD, gap_isometric hl m e' hne, gap_skipsOnly m e', ?_⟩
   intro x hx
   by_cases hxn : x.tail.length = n
@@ -167,6 +167,11 @@ theorem isometric_m2 [Nonempty A] {l : Nat} (hl : ∀ a ∈ A, a.length = l)
       ∀ x : RootedWord A, LevelTree.lev x ≤ n → F2 (F1 x) = F x := by
   change a.tail.length = n at ha
   change 0 < (F a).tail.length at hpos
+  change F.Skips ((F a).tail.length-1) at hs
+  change ∃ F1 F2 : AmbientShape (A := A),
+    F1 ∈ isometricMaps (A := A) ∧ F2 ∈ isometricMaps (A := A) ∧
+    F2.SkipsOnly ((F a).tail.length-1) ∧
+    ∀ x : RootedWord A, x.tail.length ≤ n → F2 (F1 x) = F x
   exact factor_last_gap hl F hF hs a ha (by omega)
 
 /-- The concrete successor-tree monoid for any nonempty finite level of

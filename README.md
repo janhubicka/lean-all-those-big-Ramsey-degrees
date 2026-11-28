@@ -21,6 +21,7 @@ CI uses a single job and cached mathlib; do not push per lemma. See [validation 
 | `ShapeCoordinates` | root retention, copied coordinates, non-expansiveness of suffix projections |
 | `GapDuplication` | `RootedWord.duplicate`, `isometric_m3` (audited) |
 | `GapDeletion` | `deletionMap`, `shape_distance_ge`, `deletion_isometric` |
+| `InsertionDescription` | `HasInsertionData`, `isometric_iff_insertionData`, `image_cut_isometric` |
 | `RootedMonoid` | `factor_last_gap`, `isometric_m2`, `isometricSMTree` (pending check) |
 | `GapInsertion` | `wordDelta_insert`, `RootedWord.gapMap`, `gap_isometric`, `gap_skipsOnly` (pending check) |
 | `WordMetric` | list/tuple distance agreement, projection, `compatible_lex_pair_cases`, and identity/composition/fusion of `RootedWord.isometricMaps` |
