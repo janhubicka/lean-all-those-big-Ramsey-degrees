@@ -533,3 +533,37 @@ rather than V until the new per-module audit reports the declarations.
 - Manual adversarial review only; no independent referee tool or
   local Lean run available. No additional completed ledger unit
   is counted in this batch.
+
+## Twentieth joint batch
+
+- Run 46180527624 at c5740f0e25a638006aa5dfd7afa7d99c558e8f41:
+  WordDeltaAppend, PartialLifting, SyncWitnesses and RelationEvents
+  compiled and passed their module audits. In particular the
+  partial-insertion extension theorem, the three short witnesses,
+  and the terminal-resolution witness/uniqueness are checked.
+  SynchronisedLevels omitted the root-length proof from several
+  theorem signatures; its field named compatible shadowed the word
+  relation. Give explicit proof arguments, rename the field to
+  range_compatible, and fix the rooted-to-absolute equality.
+  CompressionDistance has a final True proof rather than a reflexive
+  equality. EventCardinality needs typed singleton letters, one
+  redundant tactic removed, and explicit source levels in no-leaf
+  calls. EventPairEffects needs to split the finite letter cases
+  without applying a goal tactic after a contradiction closes it.
+- EndpointComparison: level isomorphisms commuting with ancestors
+  carry the set of newly resolved right-boundary pairs bijectively
+  onto the corresponding target set. InteriorLeavesResolved is
+  the condition ruling out newly resolved pairs involving a leaf
+  terminating strictly inside the interval. Transfer emptiness and
+  subsingleton conditions to the full terminal-pair set.
+- SourceBoundary: derive empty boundary-pair set for boring, split,
+  and leaf source steps, and subsingleton/nonempty sets for relation
+  source steps. The interval_relation_count theorem concludes
+  precisely zero or one relation event according to the source
+  step. Its ancestor and interior-leaf hypotheses are explicit.
+- Still need the selected-level ancestor correspondence, the leaf
+  condition from the source leaf axiom, exact event labels and the
+  final compressed-word identity. No larger ledger unit promoted.
+  B5 awaits the final converse-lifting build. D2 remains O.
+  New endpoints await the exact-head audit; manual rather than
+  independent referee review.

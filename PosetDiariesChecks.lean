@@ -284,3 +284,16 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.leafEvent_no_new
 #print axioms PosetDiariesFatTrees.traceStep_no_new
 #print axioms PosetDiariesFatTrees.newlyResolved_detects_event
+
+-- audit-module: PosetDiariesFatTrees.EndpointComparison
+#print axioms PosetDiariesFatTrees.boundaryNew_equiv
+#print axioms PosetDiariesFatTrees.boundaryNew_empty_transfer
+#print axioms PosetDiariesFatTrees.boundaryNew_subsingleton_transfer
+#print axioms PosetDiariesFatTrees.newlyResolved_boundary
+#print axioms PosetDiariesFatTrees.newlyResolved_subsingleton_of_boundary
+
+-- audit-module: PosetDiariesFatTrees.SourceBoundary
+#print axioms PosetDiariesFatTrees.boundaryNew_empty_nonrelation
+#print axioms PosetDiariesFatTrees.boundaryNew_perp_subsingleton
+#print axioms PosetDiariesFatTrees.boundaryNew_prec_subsingleton
+#print axioms PosetDiariesFatTrees.interval_relation_count

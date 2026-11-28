@@ -126,3 +126,17 @@ audit. The interval event-counting argument is separate.
 The new interval proof code is pending compilation and audit. The
 selected-level/terminal-pair comparison and exact shape endpoint
 remain to be joined.
+
+### Endpoint transport
+
+`PartialLifting`, `SyncWitnesses`, `WordDeltaAppend`, and
+`RelationEvents` passed their audits at
+`c5740f0e25a638006aa5dfd7afa7d99c558e8f41`.
+
+| Module | Main interface |
+|---|---|
+| EndpointComparison | `levelAncestor`, `boundaryNew_equiv`, `InteriorLeavesResolved`, `newlyResolved_boundary` |
+| SourceBoundary | `boundaryNew_empty_nonrelation`, `boundaryNew_perp_subsingleton`, `boundaryNew_prec_subsingleton`, `interval_relation_count` |
+
+The interval-count endpoint is conditional on the ancestor and
+interior-leaf comparison, and awaits compilation/audit.

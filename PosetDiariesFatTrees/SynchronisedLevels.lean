@@ -23,12 +23,11 @@ structure Synchronised (A : Set Word) (l : Nat) where
     (k y).take (N x.tail.length) = (k x).take (N x.tail.length)
   prec_iff : ∀ x y, wordPrec (k x) (k y) ↔ wordPrec x.absolute y.absolute
   root_prefix : ∀ x, x.root.val <+: k x
-  compatible : PairwiseCompatible (Set.range k)
+  range_compatible : PairwiseCompatible (Set.range k)
 
 namespace Synchronised
 
 variable {l : Nat} (D : Synchronised A l)
-variable (hl : ∀ a ∈ A, a.length = l)
 
 def mu (x : RootedWord A) : Word :=
   (D.k (tripleFun x)).take (D.N (3*x.tail.length))
@@ -52,7 +51,7 @@ theorem mu_prefix (x y : RootedWord A) (h : x ≤ y) :
       simp only [List.length_take]
       exact min_le_min_right _ hlen)
 
-theorem root_prefix_mu (x : RootedWord A) : x.root.val <+: D.mu x := by
+theorem root_prefix_mu (hl : ∀ a ∈ A, a.length = l) (x : RootedWord A) : x.root.val <+: D.mu x := by
   have hp := D.root_prefix (tripleFun x)
   change x.root.val <+: D.k (tripleFun x) at hp
   apply List.prefix_of_prefix_length_le hp (List.take_prefix _ _)
@@ -60,14 +59,14 @@ theorem root_prefix_mu (x : RootedWord A) : x.root.val <+: D.mu x := by
   rw [hl x.root.val x.root.property,D.mu_length,← D.zero]
   exact D.mono.monotone (Nat.zero_le _)
 
-theorem mu_at_root (x : RootedWord A) (hx : x.tail.length = 0) :
+theorem mu_at_root (hl : ∀ a ∈ A, a.length = l) (x : RootedWord A) (hx : x.tail.length = 0) :
     D.mu x = x.root.val := by
   have hp := D.root_prefix_mu hl x
   have he : x.root.val.length = (D.mu x).length := by
     rw [hl x.root.val x.root.property,D.mu_length,hx,Nat.mul_zero,D.zero]
   exact (hp.eq_of_length he).symm
 
-theorem mu_prec_reflect (x y : RootedWord A)
+theorem mu_prec_reflect (hl : ∀ a ∈ A, a.length = l) (x y : RootedWord A)
     (h : wordPrec (D.mu x) (D.mu y)) : wordPrec x.absolute y.absolute := by
   have h' := wordPrec_extend_prefix h (List.take_prefix _ _) (List.take_prefix _ _)
   exact (triple_prec_iff hl x y).mp ((D.prec_iff _ _).mp h')
@@ -93,7 +92,7 @@ theorem short_witness_length (x w : RootedWord A)
 
 /-- The forward coded-order implication at an arbitrary selected
 level, including a comparison witnessed in the unchanged root. -/
-theorem mu_prec_preserve (x y : RootedWord A)
+theorem mu_prec_preserve (hl : ∀ a ∈ A, a.length = l) (x y : RootedWord A)
     (h : wordPrec x.absolute y.absolute) : wordPrec (D.mu x) (D.mu y) := by
   obtain ⟨i,hi,hj,h0,h2,hp⟩ := h
   have hxl := absolute_length hl x
@@ -144,20 +143,20 @@ theorem mu_prec_preserve (x y : RootedWord A)
     exact wordPrec_trans ((D.short_left_test x w hshortx).mpr hwx)
       ((D.short_right_test y w hshorty).mpr hwy)
 
-theorem mu_prec_iff (x y : RootedWord A) :
+theorem mu_prec_iff (hl : ∀ a ∈ A, a.length = l) (x y : RootedWord A) :
     wordPrec (D.mu x) (D.mu y) ↔ wordPrec x.absolute y.absolute :=
   ⟨D.mu_prec_reflect hl x y,D.mu_prec_preserve hl x y⟩
 
 /-- Coordinatewise forward comparison uses only one extra source letter
 on each branch. -/
-theorem mu_coord_preserve (x y : RootedWord A) (h : coordLE x.absolute y.absolute) :
+theorem mu_coord_preserve (hl : ∀ a ∈ A, a.length = l) (x y : RootedWord A) (h : coordLE x.absolute y.absolute) :
     coordLE (D.mu x) (D.mu y) := by
   have hc := prec_append_LR h
   rw [← child_absolute,← child_absolute] at hc
   have h' := (D.prec_iff _ _).mpr
     ((triple_prec_iff hl (child x 0) (child y 2)).mpr hc)
   have hlex := wordPrec_lexLT h'
-  have hcompat := D.compatible _ ⟨_,rfl⟩ _ ⟨_,rfl⟩ hlex
+  have hcompat := D.range_compatible _ ⟨_,rfl⟩ _ ⟨_,rfl⟩ hlex
   have hxy : x.tail.length = y.tail.length := by
     have hx := absolute_length hl x
     have hy := absolute_length hl y
@@ -177,7 +176,7 @@ theorem mu_coord_preserve (x y : RootedWord A) (h : coordLE x.absolute y.absolut
     (lt_of_lt_of_le hj' hp.length_le) (lt_of_lt_of_le hj'' hq.length_le)
 
 /-- Sibling prefixes are distinct and have the correct lex order. -/
-theorem mu_siblings (p : RootedWord A) (c d : Letter) (h : c.val < d.val) :
+theorem mu_siblings (hl : ∀ a ∈ A, a.length = l) (p : RootedWord A) (c d : Letter) (h : c.val < d.val) :
     lexLT (D.mu (child p c)) (D.mu (child p d)) := by
   let x := child p c
   let y := child p d
@@ -206,7 +205,7 @@ theorem mu_siblings (p : RootedWord A) (c d : Letter) (h : c.val < d.val) :
 
 /-- Lexicographic order is preserved on every level of the full
 forest. No compatibility hypothesis on the source is needed. -/
-theorem mu_lex_preserve (n : Nat) (x y : RootedWord A)
+theorem mu_lex_preserve (hl : ∀ a ∈ A, a.length = l) (n : Nat) (x y : RootedWord A)
     (hx : x.tail.length = n) (hy : y.tail.length = n)
     (h : lexLT x.absolute y.absolute) : lexLT (D.mu x) (D.mu y) := by
   induction n generalizing x y with
@@ -255,7 +254,7 @@ theorem mu_lex_preserve (n : Nat) (x y : RootedWord A)
           exact lexLT_asymm h hh
         · have e : d = c := Fin.ext heq
           rw [e,hcx] at hdy
-          exact lexLT_ne h hdy
+          exact lexLT_ne h (congrArg absolute hdy)
       rw [← hcx,← hdy]
       exact D.mu_siblings hl p c d hcd
     · have hlex := lexLT_reflect_prefix hplen (fun e => he (absolute_injective hl e))
@@ -263,7 +262,7 @@ theorem mu_lex_preserve (n : Nat) (x y : RootedWord A)
       exact lexLT_extend_prefix (by rw [D.mu_length,D.mu_length,hp,hq])
         (ih p q hp hq hlex) (D.mu_prefix p x hpx) (D.mu_prefix q y hqy)
 
-theorem mu_lex_iff (x y : RootedWord A) (hxy : x.tail.length = y.tail.length) :
+theorem mu_lex_iff (hl : ∀ a ∈ A, a.length = l) (x y : RootedWord A) (hxy : x.tail.length = y.tail.length) :
     lexLT (D.mu x) (D.mu y) ↔ lexLT x.absolute y.absolute := by
   constructor
   · intro h
@@ -278,7 +277,7 @@ theorem mu_lex_iff (x y : RootedWord A) (hxy : x.tail.length = y.tail.length) :
 /-- Coordinatewise comparison is reflected on compatible lex-ordered
 pairs. At the first backwards suffix coordinate a short witness
 contradicts one of the two mixed transitivity laws. -/
-theorem mu_coord_reflect_ordered (x y : RootedWord A)
+theorem mu_coord_reflect_ordered (hl : ∀ a ∈ A, a.length = l) (x y : RootedWord A)
     (hxy : x.tail.length = y.tail.length)
     (hc : compatible x.absolute y.absolute) (h : coordLE (D.mu x) (D.mu y)) :
     coordLE x.absolute y.absolute := by
@@ -333,7 +332,7 @@ theorem mu_coord_reflect_ordered (x y : RootedWord A)
 
 /-- The selected image prefixes are distinct for distinct nodes at
 the same source level. -/
-theorem mu_injective_on_level (x y : RootedWord A)
+theorem mu_injective_on_level (hl : ∀ a ∈ A, a.length = l) (x y : RootedWord A)
     (hxy : x.tail.length = y.tail.length) (he : D.mu x = D.mu y) : x = y := by
   rcases lexLT_trichotomy x.absolute y.absolute with ht | ht | ht
   · exact False.elim (lexLT_ne ((D.mu_lex_iff hl x y hxy).mpr ht) he)
@@ -342,7 +341,7 @@ theorem mu_injective_on_level (x y : RootedWord A)
 
 /-- Reflection of coordinate order for an arbitrary pair in a
 compatible level, not just for a pair given in lex order. -/
-theorem mu_coord_iff (x y : RootedWord A) (hxy : x.tail.length = y.tail.length)
+theorem mu_coord_iff (hl : ∀ a ∈ A, a.length = l) (x y : RootedWord A) (hxy : x.tail.length = y.tail.length)
     (hc : lexLT x.absolute y.absolute → compatible x.absolute y.absolute) :
     coordLE (D.mu x) (D.mu y) ↔ coordLE x.absolute y.absolute := by
   refine ⟨?_,D.mu_coord_preserve hl x y⟩
@@ -360,7 +359,7 @@ theorem mu_prefix_J (x y : RootedWord A) (h : x ≤ y) :
     D.mu x <+: D.J y :=
   (D.mu_prefix x y h).trans (List.take_prefix _ _)
 
-theorem J_prec_iff (x y : RootedWord A) :
+theorem J_prec_iff (hl : ∀ a ∈ A, a.length = l) (x y : RootedWord A) :
     wordPrec (D.J x) (D.J y) ↔ wordPrec x.absolute y.absolute :=
   (D.prec_iff _ _).trans (triple_prec_iff hl x y)
 
@@ -378,7 +377,7 @@ def levelMap (S : Set (RootedWord A)) (n : Nat) :
     exact ⟨⟨D.J y,⟨y,hy,rfl⟩,D.mu_prefix_J x.val y hxy⟩,
       by rw [D.mu_length,hx]⟩⟩
 
-theorem levelMap_bijective (S : Set (RootedWord A)) (n : Nat) :
+theorem levelMap_bijective (hl : ∀ a ∈ A, a.length = l) (S : Set (RootedWord A)) (n : Nat) :
     Function.Bijective (D.levelMap S n) := by
   constructor
   · intro x y he
@@ -404,7 +403,7 @@ theorem levelMap_bijective (S : Set (RootedWord A)) (n : Nat) :
 
 /-- The exact level structures in the manuscript are isomorphic at
 each selected cut. This does not require that the source be a diary. -/
-noncomputable def selectedLevelIso (S : Set (RootedWord A))
+noncomputable def selectedLevelIso (hl : ∀ a ∈ A, a.length = l) (S : Set (RootedWord A))
     (hc : PairwiseCompatible (absolute '' S)) (n : Nat) :
     LevelIso (level (absolute '' S) (l+n)) (level (D.J '' S) (D.N (3*n))) := by
   let e0 := absoluteLevelEquiv hl S n
@@ -469,7 +468,7 @@ theorem exists_synchronised {l : Nat} (hl : ∀ a ∈ A, a.length = l)
     prefix_eq := hprefix
     prec_iff := fun x y => (hprec _ _).trans (isometric_prec_iff hl G.map hG x y)
     root_prefix := ?_
-    compatible := ?_ },?_⟩
+    range_compatible := ?_ },?_⟩
   · intro x
     change x.root.val <+: f (G x)
     have h := hroot (G x)

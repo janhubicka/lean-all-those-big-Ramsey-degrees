@@ -40,7 +40,7 @@ theorem splitEvent_card {S : Set Word} {n : Nat}
     have hlen := (hB u hu).trans hw.2.symm
     have h' := (List.append_inj heq hlen).1
     exact hu.2 (Set.mem_singleton_iff.mpr h')
-  have hne : w ++ [1 : Letter] ≠ w ++ [2 : Letter] := by
+  have hne : w ++ [(1 : Letter)] ≠ w ++ [(2 : Letter)] := by
     intro h
     have heq := (List.append_inj h (rfl : w.length = w.length)).2
     exact (by decide : (1 : Letter) ≠ 2) (List.singleton_inj.mp heq)
@@ -140,7 +140,7 @@ theorem leafEvent_unique_leaf {S : Set Word} (ha : PrefixAntichain S)
       have hu' : u ∈ level S n \ {w} := ⟨huL,fun he => hn (Set.mem_singleton_iff.mp he)⟩
       have hno' := (leaf_iff_no_child ha huL).mp hu
       apply False.elim
-      exact hno' (appendBy_has_child (fun _ => 1) (by rw [he]; exact Set.Subset.rfl) hu')
+      exact hno' (appendBy_has_child (fun _ => 1) (by rw [he]) hu')
   · intro hu
     have he' := Set.mem_singleton_iff.mp hu
     subst u
@@ -208,11 +208,11 @@ theorem traceStep_leaf_iff {S : Set Word} (ha : PrefixAntichain S)
       simp [hn]
     | newPerp =>
       obtain ⟨v,hv,w,hw,_,_,_,he⟩ := (show newPerpEvent _ _ from h)
-      have hn := no_leaf_of_appendBy ha (perpLetter v w) (by rw [he]; exact Set.Subset.rfl)
+      have hn := no_leaf_of_appendBy ha (n := n) (perpLetter v w) (by rw [he])
       simp [hn]
     | newPrec =>
       obtain ⟨v,hv,w,hw,_,_,_,_,he⟩ := (show newPrecEvent _ _ from h)
-      have hn := no_leaf_of_appendBy ha (precLetter v w) (by rw [he]; exact Set.Subset.rfl)
+      have hn := no_leaf_of_appendBy ha (n := n) (precLetter v w) (by rw [he])
       simp [hn]
 
 def countEvents (events : Nat → Option DiaryEvent) (e : DiaryEvent) (a : Nat) : Nat → Nat

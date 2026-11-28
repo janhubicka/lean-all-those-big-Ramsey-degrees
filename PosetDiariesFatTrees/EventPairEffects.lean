@@ -132,7 +132,8 @@ theorem precLetter_monotone_pair {v w x y : Word}
       (precLetter v w x = 2 ∧ precLetter v w y = 1) := by
     generalize hx : precLetter v w x = c at h ⊢
     generalize hy : precLetter v w y = d at h ⊢
-    fin_cases c <;> fin_cases d <;> norm_num at h ⊢
+    fin_cases c <;> fin_cases d <;> norm_num at h
+    all_goals decide
   rcases hc with ⟨hx,hy⟩ | ⟨hx,hy⟩ | ⟨hx,hy⟩
   · have hm := (precLetter_one_iff v w x).mp hx
     obtain ⟨hn,hl⟩ := (precLetter_zero_iff v w y).mp hy

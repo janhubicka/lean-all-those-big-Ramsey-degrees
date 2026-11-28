@@ -40,3 +40,5 @@ import PosetDiariesFatTrees.RelationEvents
 import PosetDiariesFatTrees.EventCardinality
 import PosetDiariesFatTrees.EventPairEffects
 import PosetDiariesFatTrees.IntervalRelations
+import PosetDiariesFatTrees.EndpointComparison
+import PosetDiariesFatTrees.SourceBoundary

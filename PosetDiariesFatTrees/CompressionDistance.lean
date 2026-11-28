@@ -56,7 +56,7 @@ theorem compressed_prefix_isometry {S : Set Word} (hc : PairwiseCompatible S)
     · simp only [if_pos h,List.length_append,List.length_singleton,hlen]
       rw [wordDelta_append_letter hlen,
         wordDelta_append_letter (hul.trans hvl.symm),hd]
-      exact ⟨rfl,rfl⟩
+      exact ⟨True.intro,rfl⟩
     · simp only [if_neg h]
       refine ⟨hlen,?_⟩
       have hbor : ¬ Interesting S k := fun hi => h (Or.inr hi)
