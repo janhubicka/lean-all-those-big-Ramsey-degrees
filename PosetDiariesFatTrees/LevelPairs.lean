@@ -145,15 +145,15 @@ level structure relations are exactly the invariants in this statement. -/
 theorem boring_pair_iff {n : Nat} {u v : LevelWord n}
     (hc : levelCompatible u v) (a b : Letter) :
     (b.val ≤ a.val + delta u v ∧ a.val ≤ b.val + delta v u) ↔
-      (levelCompatible (Fin.snoc u a) (Fin.snoc v b) ∧
-       (levelCoordLE u v ↔ levelCoordLE (Fin.snoc u a) (Fin.snoc v b)) ∧
-       (levelCoordLE v u ↔ levelCoordLE (Fin.snoc v b) (Fin.snoc u a)) ∧
-       (levelPrec u v ↔ levelPrec (Fin.snoc u a) (Fin.snoc v b))) := by
+      (levelCompatible (Fin.snoc (α := fun _ => Letter) u a) (Fin.snoc (α := fun _ => Letter) v b) ∧
+       (levelCoordLE u v ↔ levelCoordLE (Fin.snoc (α := fun _ => Letter) u a) (Fin.snoc (α := fun _ => Letter) v b)) ∧
+       (levelCoordLE v u ↔ levelCoordLE (Fin.snoc (α := fun _ => Letter) v b) (Fin.snoc (α := fun _ => Letter) u a)) ∧
+       (levelPrec u v ↔ levelPrec (Fin.snoc (α := fun _ => Letter) u a) (Fin.snoc (α := fun _ => Letter) v b))) := by
   constructor
   · rintro ⟨h, k⟩
     have hd := (delta_snoc_eq_iff u v a b).mpr h
     have hr := (delta_snoc_eq_iff v u b a).mpr k
-    have hc' : levelCompatible (Fin.snoc u a) (Fin.snoc v b) := by
+    have hc' : levelCompatible (Fin.snoc (α := fun _ => Letter) u a) (Fin.snoc (α := fun _ => Letter) v b) := by
       apply (levelCompatible_iff_delta _ _).mpr
       rw [hd, hr]
       exact (levelCompatible_iff_delta u v).mp hc

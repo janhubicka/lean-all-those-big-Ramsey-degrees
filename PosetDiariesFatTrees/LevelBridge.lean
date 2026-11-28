@@ -75,7 +75,7 @@ theorem compatible_ofFn_iff {n : Nat} (u v : LevelWord n) :
       · simpa [coord_ofFn v i hin] using h2
 
 theorem ofFn_snoc {n : Nat} (u : LevelWord n) (a : Letter) :
-    List.ofFn (Fin.snoc u a) = List.ofFn u ++ [a] := by
+    List.ofFn (Fin.snoc (α := fun _ => Letter) u a) = List.ofFn u ++ [a] := by
   rw [List.ofFn_succ_last]
   simp
 

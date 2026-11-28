@@ -175,3 +175,14 @@ This batch is unverified; do not promote any proof until exact-head CI and audit
   all manuscript uses; the synchronisation argument uses strict
   comparison and only needs the strict laws.
 - All local code in this batch remains unverified.
+
+## CI follow-up (third batch)
+
+Run 46167204811 on 44003f9f291a455019cecbe76a2a5df212911ae6 compiled WordDistance,
+BoringExtension and the upstream imports, but failed on OneTypes, WordOrder
+and AppendDistance. The former two strict-order/coercion corrections were
+already in the fourth batch. The latter needed the constant family of the
+dependent Fin.snoc API to be specified explicitly; the correction is now
+applied in all three affected local modules. A1 and A2 have compilation
+evidence on that earlier head, but their axiom audit did not run. Retain I
+rather than V until the new per-module audit reports the declarations.
