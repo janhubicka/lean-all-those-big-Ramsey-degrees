@@ -119,3 +119,7 @@ import PosetDiariesFatTrees.GeneralPairCompression
 import PosetDiariesFatTrees.GeneralRecompression
 import PosetDiariesFatTrees.GeneralShapeMaps
 import PosetDiariesFatTrees.MainTheorem
+
+import PosetDiariesFatTrees.MonoidSouslin
+import PosetDiariesFatTrees.UnrootedSouslin
+import PosetDiariesFatTrees.ExactUnrootedRamsey

@@ -72,8 +72,13 @@ theorem compressed_root_and_suffix {s : Nat → Word} (X : Copy s)
     rw [he,← hlen,List.drop_append,List.drop_length,Nat.sub_self,List.drop_zero,List.nil_append]
   have hsp : relativeShape S l (X.val i) =
       relativeShape (aboveCut S l) l (X.val i) := by
-    rw [← cut_partition S l]
-    exact relativeShape_splice _ (fun _ h => h.2)
+    calc
+      relativeShape S l (X.val i) =
+          relativeShape (belowCut S l ∪ aboveCut S l) l (X.val i) :=
+        congrArg (fun U : Set Word => relativeShape U l (X.val i)) (cut_partition S l).symm
+      _ = relativeShape (aboveCut S l) l (X.val i) :=
+        relativeShape_splice (W := belowCut S l) (T := aboveCut S l)
+          (X.val i) (fun _ h => h.2)
   refine ⟨hroot,?_⟩
   change (relativeShape (aboveCut S l) l (X.val i)).drop l = _
   rw [← hsp]
@@ -91,17 +96,22 @@ theorem roots_of_equal_approx {s : Nat → Word} (X Q : Copy s)
       change leafCut X.val (n+1) = leafCut Q.val (n+1)
       rw [leafCut_succ,leafCut_succ,leafApprox_eq_values X.property.1 Q.property.1
         h n (Nat.lt_succ_self _)]
-    have hlev := level_eq_of_approx (by omega : n+1 ≠ 0) h hl le_rfl
+    have hlev : level (Set.range X.val) l = level (Set.range Q.val) l :=
+      level_eq_of_approx (by omega : n+1 ≠ 0) h hl le_rfl
     have hx : (X.val i).take l ∈ level (Set.range X.val) l :=
-      prefix_level_of_leaf ⟨i,rfl⟩ (leaf_after_cut X hi)
+      prefix_level_of_leaf (show X.val i ∈ Set.range X.val from ⟨i,rfl⟩)
+        (leaf_after_cut X hi)
+    have hQlong : l ≤ (Q.val i).length := by
+      rw [hl]
+      exact leaf_after_cut Q hi
     have hq : (Q.val i).take l ∈ level (Set.range X.val) l := by
       rw [hlev]
-      exact prefix_level_of_leaf ⟨i,rfl⟩ (hl.symm ▸ leaf_after_cut Q hi)
+      exact prefix_level_of_leaf (show Q.val i ∈ Set.range Q.val from ⟨i,rfl⟩) hQlong
     have hxshape := (compressed_root_and_suffix X (n+1) i hi).1
     have hqshape := (compressed_root_and_suffix Q (n+1) i hi).1
     rw [← hl] at hqshape
     have hlocal := shape_eq_of_approx X.property.1 Q.property.1 (by omega)
-      h hl ((Q.val i).take l) (by simp [l])
+      h hl ((Q.val i).take l) (by change ((Q.val i).take l).length ≤ l; simp)
     rw [← hlocal] at hqshape
     rw [← hl]
     apply compression_level_injOn (Set.range X.val) 0 l hx hq

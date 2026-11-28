@@ -90,6 +90,25 @@ theorem shape_general_prec_iff {S : Set Word} {u v : Word}
   · exact shape_general_prec_shorter hu hv h
   · exact shape_general_prec_longer hu hv h
 
+/-- Compatibility only tests coordinates in the common length.
+Keep the orientation explicit when one word is truncated. -/
+theorem compatible_common_cut_iff (u v : Word) {k : Nat}
+    (hk : k = min u.length v.length) :
+    compatible (u.take k) (v.take k) ↔ compatible u v := by
+  rw [compatible_iff_wordDelta,compatible_iff_wordDelta,
+    wordDelta_take_common u v hk,
+    wordDelta_take_common v u (hk.trans (min_comm _ _))]
+
+theorem compatible_take_longer {u v : Word} (h : u.length ≤ v.length) :
+    compatible u (v.take u.length) ↔ compatible u v := by
+  have he := compatible_common_cut_iff u v (min_eq_left h).symm
+  rwa [List.take_of_length_le le_rfl] at he
+
+theorem compatible_take_longer_rev {u v : Word} (h : u.length ≤ v.length) :
+    compatible (v.take u.length) u ↔ compatible v u := by
+  have he := compatible_common_cut_iff v u (min_eq_right h).symm
+  rwa [List.take_of_length_le le_rfl] at he
+
 theorem shape_general_compatible_shorter {S : Set Word} {u v : Word}
     (hu : u ∈ S) (hv : v ∈ S) (hlen : u.length ≤ v.length) :
     (compatible (shape S u) (shape S v) ↔ compatible u v) ∧
@@ -102,15 +121,8 @@ theorem shape_general_compatible_shorter {S : Set Word} {u v : Word}
     simp [hc]
   have he := h.rawCompatible hlen' hclen
   have he' := h.swap.rawCompatible hlen'.symm hclen.symm
-  have d₁ := wordDelta_take_common u v (k := u.length) (min_eq_left hlen).symm
-  have d₂ := wordDelta_take_common v u (k := u.length) (min_eq_right hlen).symm
-  have d₃ := wordDelta_take_common (shape S u) (shape S v)
-    (k := (shape S u).length) (min_eq_left hc).symm
-  have d₄ := wordDelta_take_common (shape S v) (shape S u)
-    (k := (shape S u).length) (min_eq_right hc).symm
-  rw [List.take_of_length_le le_rfl] at d₁ d₂ d₃ d₄
-  rw [compatible_iff_wordDelta,compatible_iff_wordDelta,d₁,d₂,d₃,d₄] at he he'
-  exact ⟨he.symm,he'.symm⟩
+  exact ⟨(compatible_take_longer hc).symm.trans (he.symm.trans (compatible_take_longer hlen)),
+    (compatible_take_longer_rev hc).symm.trans (he'.symm.trans (compatible_take_longer_rev hlen))⟩
 
 theorem shape_general_compatible_iff {S : Set Word} {u v : Word}
     (hu : u ∈ S) (hv : v ∈ S) :

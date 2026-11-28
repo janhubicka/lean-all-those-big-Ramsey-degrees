@@ -336,3 +336,14 @@ Each literal event preserves pair compatibility on its next level. Compression r
 | `MainTheorem` | `DoubledCode.exists_poset_diary_ramsey_space` |
 
 On an arbitrary incompatible family compression need not preserve the two directed distances. Instead preserve the two lex/strict/coordinate relations and the symmetric oriented compatibility test at every common prefix. At a retained level compatible old pairs have equal distances, and incompatible pairs remain incompatible under extension; at a skipped level use the natural parent isomorphism. This proves the general relation preservation and reflection. The compressed level of a subfamily is exactly the image of its level, with the compressed height counted before the original cut. Boring steps of the larger family restrict to boring steps of the smaller family. The compatibility disjunct at a retained step is transported with the actual parents. Hence the hereditary recompression identity and general composition follow. CompatibilityReflection is now a short corollary of the general pair theorem, not a second induction. All new proofs await kernel verification. The base existence file no longer depends on the downstream Ramsey endpoints. The audit script groups 12 compiled modules per invocation, checking every original axiom directive and falling back to isolated checks on any failure; #check modules remain isolated. Prior CI verified the countable generic poset and doubled coding, literal diary compatibility, and the fat-tree Souslin adapter. Four reported failing modules repaired. No changes to the allowed axiom set or clean-build policy.
+
+### Independent Ramsey endpoints and finite regression test
+
+| Module | Main interface |
+|---|---|
+| `MonoidSouslin` | `RootedWord.souslinMonoidColouring`, independent of diary-space axioms |
+| `UnrootedSouslin` | `UnrootedRamsey.parameter_continuous`, `souslin_diary_ramsey` |
+| `ExactUnrootedRamsey` | `finite_diary_ramsey_exact`, `souslin_diary_ramsey_exact` (literal diary hypotheses) |
+| `DiaryRamseyTransfer` | Rooted finite and Souslin transfer only |
+
+The finite compatible-diary Ramsey theorem, the normalized-tail lifting and the finite pigeonhole theorem conditional on a concrete transfer passed the exact-head axiom audit on b8a819c. The unrooted Souslin theorem and its literal-diary wrappers are now independent of the construction of the rooted copy-space transfer, allowing separate verification of C6 and D3–D5. The optional Python regression test `scripts/poset_diaries_shape_regression.py` checks every family of words of length at most two, all nested pairs, and the general compression assertions. It is a finite mathematical sanity check, not a kernel proof, and is not part of CI.

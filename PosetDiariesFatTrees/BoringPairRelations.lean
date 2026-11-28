@@ -1,5 +1,6 @@
 import PosetDiariesFatTrees.CompatibilityBasics
 import PosetDiariesFatTrees.ShapeMaps
+import PosetDiariesFatTrees.StepRigidity
 
 /-! Pairwise consequences of a boring level. -/
 namespace PosetDiariesFatTrees

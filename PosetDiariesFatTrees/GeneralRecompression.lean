@@ -140,8 +140,10 @@ theorem boring_subset {S Z : Set Word} (hZ : Z ⊆ S) {n : Nat}
     intro x y he
     have h : levelParent S n (j x) = levelParent S n (j y) :=
       Subtype.ext (congrArg (fun z : level Z n => z.val) he)
-    rw [boring_parent_eq e hn,boring_parent_eq e hn] at h
-    exact Subtype.ext (congrArg (fun z : level S (n+1) => z.val) (e.equiv.symm.injective h))
+    have he' : e.equiv.symm (j x) = e.equiv.symm (j y) :=
+      (boring_parent_eq e hn (j x)).symm.trans
+        (h.trans (boring_parent_eq e hn (j y)))
+    exact Subtype.ext (congrArg (fun z : level S (n+1) => z.val) (e.equiv.symm.injective he'))
   let E := Equiv.ofBijective (levelParent Z n) ⟨hi,levelParent_surjective hnZ⟩
   have hr (x y : level Z (n+1)) :
       PairRelations x.val y.val (E x).val (E y).val :=

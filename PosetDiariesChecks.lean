@@ -647,11 +647,6 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.UnrootedRamsey.finite_diary_ramsey
 
 -- audit-module: PosetDiariesFatTrees.DiaryRamseyTransfer
-#print axioms PosetDiariesFatTrees.RootedWord.souslinMonoidColouring
-#print axioms PosetDiariesFatTrees.UnrootedRamsey.parameter_continuous
-#print axioms PosetDiariesFatTrees.UnrootedRamsey.souslin_diary_ramsey
-#print axioms PosetDiariesFatTrees.UnrootedRamsey.finite_diary_ramsey_exact
-#print axioms PosetDiariesFatTrees.UnrootedRamsey.souslin_diary_ramsey_exact
 #print axioms PosetDiariesFatTrees.CopySpace.transfer_fat_continuous
 #print axioms PosetDiariesFatTrees.CopySpace.fat_parameter_homogeneous
 #print axioms PosetDiariesFatTrees.CopySpace.rooted_transfer_exists
@@ -720,6 +715,9 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.general_shape_subset_transfer
 
 -- audit-module: PosetDiariesFatTrees.GeneralShapeMaps
+#print axioms PosetDiariesFatTrees.compatible_common_cut_iff
+#print axioms PosetDiariesFatTrees.compatible_take_longer
+#print axioms PosetDiariesFatTrees.compatible_take_longer_rev
 #print axioms PosetDiariesFatTrees.shape_general_prefix_iff
 #print axioms PosetDiariesFatTrees.shape_general_prec_iff
 #print axioms PosetDiariesFatTrees.shape_general_compatible_iff
@@ -732,3 +730,14 @@ import PosetDiariesFatTrees
 
 -- audit-module: PosetDiariesFatTrees.MainTheorem
 #print axioms PosetDiariesFatTrees.DoubledCode.exists_poset_diary_ramsey_space
+
+-- audit-module: PosetDiariesFatTrees.MonoidSouslin
+#print axioms PosetDiariesFatTrees.RootedWord.souslinMonoidColouring
+
+-- audit-module: PosetDiariesFatTrees.UnrootedSouslin
+#print axioms PosetDiariesFatTrees.UnrootedRamsey.parameter_continuous
+#print axioms PosetDiariesFatTrees.UnrootedRamsey.souslin_diary_ramsey
+
+-- audit-module: PosetDiariesFatTrees.ExactUnrootedRamsey
+#print axioms PosetDiariesFatTrees.UnrootedRamsey.finite_diary_ramsey_exact
+#print axioms PosetDiariesFatTrees.UnrootedRamsey.souslin_diary_ramsey_exact

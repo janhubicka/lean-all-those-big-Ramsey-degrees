@@ -121,7 +121,8 @@ theorem repeat_type (hP : OnePointExtensionProperty P) (j : Nat) :
 
 theorem refined_gap (hP : OnePointExtensionProperty P) (i : Nat) :
     (refined e i).length+1 < (refined e (i+1)).length := by
-  have hle := Nat.succ_le_of_lt (refined_length_strict e (Nat.lt_succ_self i))
+  have hle : (refined e i).length+1 ≤ (refined e (i+1)).length :=
+    Nat.succ_le_of_lt (refined_length_strict e (Nat.lt_succ_self i))
   apply lt_of_le_of_ne hle
   intro he
   obtain ⟨k,hk,ht⟩ := repeat_type e hP (i+1)
@@ -179,8 +180,9 @@ theorem refined_typeComplete (hP : OnePointExtensionProperty P) (n : Nat) :
     cases n with
     | zero =>
       have h := refined_root_positive e
-      have h' := (refined_length_strict e).monotone (Nat.zero_le i)
-      simp [leafCut] at he
+      have h' : (refined e 0).length ≤ (refined e i).length :=
+        (refined_length_strict e).monotone (Nat.zero_le i)
+      change (refined e i).length = 0 at he
       omega
     | succ n =>
       rw [leafCut_succ] at he
