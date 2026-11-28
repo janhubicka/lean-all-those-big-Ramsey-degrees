@@ -203,3 +203,17 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.RootedWord.skipped_not_interesting
 #print axioms PosetDiariesFatTrees.RootedWord.copied_interesting_iff
 #print axioms PosetDiariesFatTrees.RootedWord.interesting_image_iff
+
+-- audit-module: PosetDiariesFatTrees.CompressionTransport
+#print axioms PosetDiariesFatTrees.relativeShape_retained
+#print axioms PosetDiariesFatTrees.RootedWord.copiedIndex_letter
+#print axioms PosetDiariesFatTrees.RootedWord.retained_image
+#print axioms PosetDiariesFatTrees.RootedWord.relativeShape_isometric
+
+-- audit-module: PosetDiariesFatTrees.InsertionConstruction
+#print axioms PosetDiariesFatTrees.RootedWord.InsertionScheme.toShapeMap
+#print axioms PosetDiariesFatTrees.RootedWord.InsertionScheme.toShapeMap_mem
+
+-- audit-module: PosetDiariesFatTrees.PartialLifting
+#print axioms PosetDiariesFatTrees.RootedWord.PartialInsertion.exists_gap_extension
+#print axioms PosetDiariesFatTrees.RootedWord.PartialInsertion.exists_isometric_extension

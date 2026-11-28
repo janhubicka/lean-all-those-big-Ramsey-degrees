@@ -28,10 +28,9 @@ theorem repeatThree_injective : Function.Injective repeatThree := by
   induction u with
   | nil =>
     intro v h
-    have hl := congrArg List.length h
-    simp only [repeatThree_length] at hl
-    have hv : v.length = 0 := by simp at hl; omega
-    exact (List.length_eq_zero_iff.mp hv).symm
+    cases v with
+    | nil => rfl
+    | cons b v => cases h
   | cons a u ih =>
     intro v h
     cases v with

@@ -10,12 +10,12 @@ close that premise. The status of imported declarations is audited separately.
 | Track | Implemented | Verified | Units |
 |---|---:|---:|---:|
 | A. Ternary words and boring extensions | 5/7 (71.4%) | 5/7 (71.4%) | 7 |
-| B. Diaries and shape maps | 2/6 (33.3%) | 2/6 (33.3%) | 6 |
-| C. Rooted successor monoid and fat images | 5/6 (83.3%) | 4/6 (66.7%) | 6 |
+| B. Diaries and shape maps | 3/6 (50.0%) | 2/6 (33.3%) | 6 |
+| C. Rooted successor monoid and fat images | 5/6 (83.3%) | 5/6 (83.3%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 0/5 | 0/5 | 5 |
 | E. Generic poset and type-complete levels | 0/5 | 0/5 | 5 |
 | F. Copy space and abstract Ellentuck | 0/7 | 0/7 | 7 |
-| **Overall** | **12/36 (33.3%)** | **11/36 (30.6%)** | **36** |
+| **Overall** | **13/36 (36.1%)** | **12/36 (33.3%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -31,14 +31,14 @@ close that premise. The status of imported declarations is audited separately.
 | B1 | V | def:posetdiary: exact four diary events |
 | B2 | V | def:interesting: interesting levels and shape deletion |
 | B3 | O | shape maps, uniqueness, embeddings and composition |
-| B4 | O | lem:lift(1): shape preservation under ambient maps |
+| B4 | I | lem:lift(1): shape preservation under ambient maps |
 | B5 | O | lem:lift(2): extension of rooted equal-shape maps |
 | B6 | O | cited poset-diary representation and relative embedding-type bridge |
 | C1 | V | def:stree: rooted forest, levels, successor operation |
 | C2 | V | prop:monoid: insertion maps and closed monoid M1 |
 | C3 | V | prop:monoid: M2 skip decomposition |
 | C4 | V | prop:monoid: M3 duplication |
-| C5 | I | lem:cone-cover: canonical fat maps and cone coverage |
+| C5 | V | lem:cone-cover: canonical fat maps and cone coverage |
 | C6 | O | thm:shaperamseyN, thm:shapeborel: finite action and Borel/Baire transfer |
 | D1 | O | lem:sync: interval/prefix and block coding |
 | D2 | O | lem:sync: root retention and exact embedding-type conclusion |
@@ -414,3 +414,34 @@ rather than V until the new per-module audit reports the declarations.
   interesting-level correspondence; B5 (lifting) and D2 (synchronised
   diary transition comparison) remain open. The new proofs are pending
   compilation and audit. No larger ledger obligation promoted.
+
+## Sixteenth joint batch
+
+- Run 46177906656 on db5125960ef398a4fcd9edd3ce4c76728ae35cc8:
+  FatConeCover, MetricRelations, LevelTransport and InterestingTransport
+  compiled and passed the exact-head axiom audit. The literal
+  fat_cone_cover theorem has reduction and associated-map equality
+  in its conclusion. Promote C5 to V. The sole failed module was
+  TripleRepetition (nil case); replace the length argument by list
+  cases and constructor disjointness.
+- CompressionTransport: rewrite relativeShape via the ordered list of
+  retained coordinate indices. The audited interesting-level
+  correspondence and the unchanged root prefix show that the target
+  list is the source list mapped by copiedIndex. Copied letters give
+  relativeShape_isometric, the remaining exact identity of lem:lift(1).
+  B4 I (pending audit).
+- InsertionConstruction: a concrete ambient map from an arbitrary
+  strictly increasing height function and inserted letter assignments.
+  The first unpassed source level is obtained by Nat.find. Construct
+  the finite output word with List.ofFn and prove the upstream
+  ShapeMap fields and isometric membership.
+- PartialLifting: sufficient data for extension of a partial rooted
+  assignment. A pairwise non-expansiveness inequality on the inserted
+  letters over common-length source prefixes ensures coherence on
+  equal prefixes. Extend each assignment by the directed-distance
+  extension lemma and apply InsertionConstruction. B5 is still open:
+  derive those inequalities and the height/copy data from equal
+  compressed diary types.
+- C6 still needs the actual descriptive-set-theoretic transfer.
+  The new modules await compilation/audit; D1 still needs the
+  triple-repetition module to compile.

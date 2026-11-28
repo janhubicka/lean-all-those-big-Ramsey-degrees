@@ -26,3 +26,6 @@ import PosetDiariesFatTrees.PrefixDistances
 import PosetDiariesFatTrees.MetricRelations
 import PosetDiariesFatTrees.LevelTransport
 import PosetDiariesFatTrees.InterestingTransport
+import PosetDiariesFatTrees.CompressionTransport
+import PosetDiariesFatTrees.InsertionConstruction
+import PosetDiariesFatTrees.PartialLifting

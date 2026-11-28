@@ -77,4 +77,12 @@ The revised manuscript isolates `lem:rooted-transfer` and `thm:rooted-silver` fr
 | `LevelTransport` | `absoluteLevelEquiv`, `cutLevelMap_bijective`, `cutLevelIso` |
 | `InterestingTransport` | `skipped_not_interesting`, `copied_interesting_iff`, `interesting_image_iff` |
 
-The three latter modules await compilation/audit; the exact compressed-word identity is still to be connected.
+`MetricRelations`, `LevelTransport`, `InterestingTransport` and `FatConeCover` passed the audit at db5125960ef398a4fcd9edd3ce4c76728ae35cc8.
+
+| Module | Interface |
+|---|---|
+| `CompressionTransport` | `relativeShape_retained`, `retained_image`, `relativeShape_isometric` |
+| `InsertionConstruction` | `InsertionScheme.toShapeMap`, `toShapeMap_mem` |
+| `PartialLifting` | `PartialInsertion.exists_gap_extension`, `exists_isometric_extension` |
+
+New declarations await compilation and audit. `PartialInsertion` is the sufficient-data interface; deriving it from compressed diary equality remains open.
