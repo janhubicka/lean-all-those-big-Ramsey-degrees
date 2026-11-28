@@ -41,6 +41,7 @@ theorem lex_permutation_eq_id {B : Set Word} [Finite B] (e : B ≃ B)
       · intro hy
         refine ⟨e.symm y,?_ ,e.apply_symm_apply y⟩
         apply (he (e.symm y) x).mpr
+        change lexLT y.val (e x).val at hy
         simpa only [Equiv.apply_symm_apply] using hy
     rw [← him, Set.ncard_image_of_injective _ e.injective]
   have hstrict (x y : B) (hxy : lexLT x.val y.val) :

@@ -100,3 +100,13 @@ The compression identity and triple repetition passed the audit at
 | ConverseLifting | `RootedWord.lift_compressed` |
 
 The converse-lifting endpoint is written and pending compilation/audit.
+
+### Selected levels of synchronised trees
+
+| Module | Main interface |
+|---|---|
+| SyncWitnesses | `sibling_witness`, `comparison_witness`, `inversion_witness` |
+| SynchronisedLevels | `Synchronised`, `exists_synchronised`, `selectedLevelIso` |
+
+The new selected-level comparison proofs are pending compilation and
+audit. The interval event-counting argument is separate.

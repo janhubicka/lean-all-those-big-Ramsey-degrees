@@ -238,3 +238,15 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.RootedWord.compressed_height
 #print axioms PosetDiariesFatTrees.RootedWord.compressed_gap_inequality
 #print axioms PosetDiariesFatTrees.RootedWord.lift_compressed
+
+-- audit-module: PosetDiariesFatTrees.SyncWitnesses
+#print axioms PosetDiariesFatTrees.RootedWord.sibling_witness
+#print axioms PosetDiariesFatTrees.RootedWord.comparison_witness
+#print axioms PosetDiariesFatTrees.RootedWord.inversion_witness
+
+-- audit-module: PosetDiariesFatTrees.SynchronisedLevels
+#print axioms PosetDiariesFatTrees.RootedWord.Synchronised.mu_prec_iff
+#print axioms PosetDiariesFatTrees.RootedWord.Synchronised.mu_lex_iff
+#print axioms PosetDiariesFatTrees.RootedWord.Synchronised.mu_coord_iff
+#print axioms PosetDiariesFatTrees.RootedWord.Synchronised.selectedLevelIso
+#print axioms PosetDiariesFatTrees.RootedWord.exists_synchronised

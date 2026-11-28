@@ -95,6 +95,7 @@ theorem scheme_label_agrees {l : Nat} (hl : ∀ a ∈ A, a.length = l)
 /-- A complete ambient lifting theorem for partial insertion data.
 The remaining diary-specific step is to derive these data from equality
 of relative embedding types. -/
+include P in
 theorem exists_isometric_extension {l : Nat} (hl : ∀ a ∈ A, a.length = l) :
     ∃ F : AmbientShape (A := A), F ∈ isometricMaps (A := A) ∧
       ∀ x : S, F x.val = g x := by

@@ -33,3 +33,5 @@ import PosetDiariesFatTrees.BoringLevels
 import PosetDiariesFatTrees.CompressionDistance
 import PosetDiariesFatTrees.InterestingEnumeration
 import PosetDiariesFatTrees.ConverseLifting
+import PosetDiariesFatTrees.SyncWitnesses
+import PosetDiariesFatTrees.SynchronisedLevels

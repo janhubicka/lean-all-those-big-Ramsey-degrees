@@ -473,3 +473,26 @@ rather than V until the new per-module audit reports the declarations.
   (B5 I). The new modules are pending the next exact-head audit.
 - C6 remains open; D2 still requires the exact diary-transition
   conclusion of synchronisation, and E4/F5 the rooted factorisation.
+
+## Eighteenth joint batch
+
+- Run 46178990321 on c55cad2600c8a0b1e9a0da75a390f0ce2d023850:
+  InsertionConstruction and InterestingEnumeration compiled and passed
+  the independent module audits. PartialLifting failed because the
+  sufficient-data parameter P was omitted from the theorem statement;
+  BoringLevels failed on a set-membership coercion in the rank proof.
+  Both are repaired. CompressionDistance and ConverseLifting were not
+  built; B5 remains I.
+- SyncWitnesses: short witnesses for distinct siblings, a strict coded
+  comparison, and a backwards unit step in a compatible ordered pair.
+  All auxiliary words are in the ambient forest.
+- SynchronisedLevels: formalize the selected prefix maps from the
+  interval and prefix estimates. Lex comparison is by induction on
+  the entire forest; the two partial orders follow from the short
+  witnesses and the mixed transitivity laws. Construct actual level
+  isomorphisms onto the prefix levels of any compatible family, not
+  just on diary-event transitions. Connect the interface to the verified
+  fusion theorem. The new level-comparison proofs await Lean checks.
+- D2 remains open until the interval event-counting and exact
+  compressed-word comparison are checked. No additional full obligation
+  promoted. Ordinary diary A3.2 is not used.
