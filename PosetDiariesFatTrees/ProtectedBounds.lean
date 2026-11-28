@@ -167,7 +167,7 @@ theorem protected_bounds {A B : Set Word} {l : Nat}
 namespace CodedPoset
 open OneType
 
-local instance : PartialOrder Word := codedWordOrder
+open scoped PosetDiariesFatTrees.CodedOrder
 
 def boundedWords (k : Nat) : Set Word := {w | w.length ≤ k}
 

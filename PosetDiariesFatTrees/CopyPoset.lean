@@ -37,7 +37,7 @@ end OneType
 namespace CodedPoset
 open CopySpace
 
-local instance : PartialOrder Word := codedWordOrder
+open scoped PosetDiariesFatTrees.CodedOrder
 
 def TypeComplete (Y : Set Word) (c : Nat) : Prop :=
   (¬ ∃ w ∈ Y, w.length = c) ∧

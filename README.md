@@ -235,3 +235,17 @@ The finite-control extension recursion now works over an infinite initial domain
 | `RootedAmalgamation` | `embed_protected`, `extend_protected`, `fixed_embedding_root`, `encodeForest_prec_iff`, `rooted_amalgamation` |
 
 The finite control set contains every old word of length at most two more than the new framed word, and every previously added word. The new endpoint fixes the short leaves, respects all large root cones, and sends the smaller rooted forest into the prescribed smaller target. Its hypotheses are the one-point extension properties and unique root types/no leaves at the cut; joining the exact type-complete base and ordinary A.3.2 remains separate. The new modules await audit. The A.1 and A.2 modules passed their exact-head audits on 3b27f32657e8409786d3b068712592ecae2f9825, as did the event-letter and literal trace modules. The three failing downstream modules have repairs in this batch.
+
+### Concrete amalgamation axioms and finite pigeonhole interface
+
+| Module | Main interface |
+|---|---|
+| `CodedOrder` | scoped coded-word `LE`, `LT`, `PartialOrder`; `le_def`, `lt_def` |
+| `PrefixSplicing` | `splice_level_below`, `shape_split_root`, `splice_shape` |
+| `RootedReplacement` | `RootedReplacement`, `exists_replacement` (protected root cones) |
+| `CopySplicing` | `splice_copy`, `splice_approx`, `stem_cones_of_leFin` |
+| `CopyAmalgamationAxioms` | `DiaryBase`, `LiteralSubdiary`, `replacement_between`, `amalgamation_nonempty`, `amalgamation_refine` |
+| `CopyPigeonhole` | `LeafFinitary`, `ConcreteTransfer`, `finite_approx_dependence`, `pigeonhole_of_transfer` |
+| `CopyEllentuck` | `ellentuck_from_pigeonhole` (concrete A.3 supplied; A.4 still a premise) |
+
+The coded-poset scope is deliberately not global: the list order and the rooted prefix order are different relations. The latest completed audit checked the exact rooted relative-compression endpoint, the countable extension recursion, and the enumerated copy representation/hereditary comparison signatures. Its only reported build errors were coded-order instance mismatches in RootedUniversality; all dependent files were consequently unbuilt. The new splicing and A.3 proofs are conditional on the explicit literal-subdiary premise, with the actual base type-completeness hypotheses. The remaining concrete A.4 task is constructing the transfer and proving its all-copy cone containment. These interfaces are pending compilation and axiom audit.

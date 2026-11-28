@@ -1,3 +1,4 @@
+import PosetDiariesFatTrees.CodedOrder
 import PosetDiariesFatTrees.CountableExtensions
 import PosetDiariesFatTrees.FiniteLeafWitnesses
 import PosetDiariesFatTrees.PrefixSynchronisation
@@ -9,10 +10,10 @@ forces cone preservation. No finite-control argument is needed for
 this part of the rooted amalgamation lemma. -/
 namespace PosetDiariesFatTrees.CodedPoset
 
-local instance : PartialOrder Word := codedWordOrder
+open scoped PosetDiariesFatTrees.CodedOrder
 
 theorem lt_iff_prec (u v : Word) : u < v ↔ wordPrec u v := by
-  change (wordLE u v ∧ ¬ wordLE v u) ↔ wordPrec u v
+  rw [CodedOrder.lt_def]
   constructor
   · rintro ⟨h,hn⟩
     rcases h with rfl | h

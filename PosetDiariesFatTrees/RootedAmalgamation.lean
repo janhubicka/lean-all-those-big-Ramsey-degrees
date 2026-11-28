@@ -6,7 +6,7 @@ the protected framed words of the smaller forest. -/
 namespace PosetDiariesFatTrees.CodedPoset
 
 open OneType
-local instance : PartialOrder Word := codedWordOrder
+open scoped PosetDiariesFatTrees.CodedOrder
 
 def coneWords (A : Set Word) : Set Word := {w | ∃ a ∈ A, a <+: w}
 

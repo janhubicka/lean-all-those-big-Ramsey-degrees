@@ -7,7 +7,7 @@ Surjectivity follows from the one-point extension property; it is
 not part of the definition of the cut. -/
 namespace PosetDiariesFatTrees.CodedPoset
 
-local instance : PartialOrder Word := codedWordOrder
+open scoped PosetDiariesFatTrees.CodedOrder
 
 def rootType (Y : Set Word) (l : Nat) (a : level Y l) :
     OneType (shortLeaves Y l) :=

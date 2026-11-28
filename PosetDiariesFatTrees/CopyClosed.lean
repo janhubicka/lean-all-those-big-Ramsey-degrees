@@ -182,7 +182,7 @@ theorem closed_of_baseCuts
   closed_of_completeCuts X₀ (copy_preservesPrec hc) (completeCut_copy hs hc hbase)
 
 section
-local instance : PartialOrder Word := codedWordOrder
+open scoped PosetDiariesFatTrees.CodedOrder
 
 /-- Closedness using the actual cardinality definition of a
 type-complete base. All per-copy conditions are derived. -/

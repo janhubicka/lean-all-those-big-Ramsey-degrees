@@ -390,6 +390,7 @@ import PosetDiariesFatTrees
 
 -- audit-module: PosetDiariesFatTrees.CopyEllentuck
 #print axioms PosetDiariesFatTrees.CopySpace.ellentuck_of_concrete_axioms
+#print axioms PosetDiariesFatTrees.CopySpace.ellentuck_from_pigeonhole
 
 -- audit-module: PosetDiariesFatTrees.ShapeMaps
 #print axioms PosetDiariesFatTrees.shape_prec_iff
@@ -444,3 +445,39 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.CodedPoset.encodeForest_injOn
 #print axioms PosetDiariesFatTrees.CodedPoset.encodeForest_prec_iff
 #print axioms PosetDiariesFatTrees.CodedPoset.rooted_amalgamation
+
+-- audit-module: PosetDiariesFatTrees.CodedOrder
+#print axioms PosetDiariesFatTrees.CodedOrder.le_def
+#print axioms PosetDiariesFatTrees.CodedOrder.lt_def
+
+-- audit-module: PosetDiariesFatTrees.PrefixSplicing
+#print axioms PosetDiariesFatTrees.splice_level_below
+#print axioms PosetDiariesFatTrees.splice_interesting_below
+#print axioms PosetDiariesFatTrees.splice_interesting_above
+#print axioms PosetDiariesFatTrees.shape_split_root
+#print axioms PosetDiariesFatTrees.splice_shape
+#print axioms PosetDiariesFatTrees.image_roots_eq
+
+-- audit-module: PosetDiariesFatTrees.RootedReplacement
+#print axioms PosetDiariesFatTrees.CodedPoset.onCones_absolute
+#print axioms PosetDiariesFatTrees.CodedPoset.exists_replacement
+
+-- audit-module: PosetDiariesFatTrees.CopySplicing
+#print axioms PosetDiariesFatTrees.CopySpace.splice_copy
+#print axioms PosetDiariesFatTrees.CopySpace.splice_approx_eq
+#print axioms PosetDiariesFatTrees.CopySpace.splice_approx
+#print axioms PosetDiariesFatTrees.CopySpace.stem_cones_of_leFin
+
+-- audit-module: PosetDiariesFatTrees.CopyAmalgamationAxioms
+#print axioms PosetDiariesFatTrees.CopySpace.replacement_between
+#print axioms PosetDiariesFatTrees.CopySpace.depth_cut_eq
+#print axioms PosetDiariesFatTrees.CopySpace.exists_in_neighborhood_at_depth
+#print axioms PosetDiariesFatTrees.CopySpace.amalgamation_nonempty
+#print axioms PosetDiariesFatTrees.CopySpace.protected_neighborhood_subset
+#print axioms PosetDiariesFatTrees.CopySpace.amalgamation_refine
+
+-- audit-module: PosetDiariesFatTrees.CopyPigeonhole
+#print axioms PosetDiariesFatTrees.CopySpace.finite_leaf_dependence
+#print axioms PosetDiariesFatTrees.CopySpace.finite_approx_dependence
+#print axioms PosetDiariesFatTrees.CopySpace.finite_colouring_of_transfer
+#print axioms PosetDiariesFatTrees.CopySpace.pigeonhole_of_transfer

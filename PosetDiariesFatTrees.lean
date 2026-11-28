@@ -72,3 +72,10 @@ import PosetDiariesFatTrees.CopyPoset
 
 import PosetDiariesFatTrees.ProtectedBounds
 import PosetDiariesFatTrees.RootedAmalgamation
+
+import PosetDiariesFatTrees.CodedOrder
+import PosetDiariesFatTrees.PrefixSplicing
+import PosetDiariesFatTrees.RootedReplacement
+import PosetDiariesFatTrees.CopySplicing
+import PosetDiariesFatTrees.CopyAmalgamationAxioms
+import PosetDiariesFatTrees.CopyPigeonhole

@@ -14,8 +14,8 @@ close that premise. The status of imported declarations is audited separately.
 | C. Rooted successor monoid and fat images | 5/6 (83.3%) | 5/6 (83.3%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 1/5 (20.0%) | 1/5 (20.0%) | 5 |
 | E. Generic poset and type-complete levels | 3/5 (60.0%) | 0/5 (0%) | 5 |
-| F. Copy space and abstract Ellentuck | 3/7 (42.9%) | 2/7 (28.6%) | 7 |
-| **Overall** | **21/36 (58.3%)** | **17/36 (47.2%)** | **36** |
+| F. Copy space and abstract Ellentuck | 5/7 (71.4%) | 2/7 (28.6%) | 7 |
+| **Overall** | **23/36 (63.9%)** | **17/36 (47.2%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -53,9 +53,9 @@ close that premise. The status of imported declarations is audited separately.
 | F1 | V | lem:axioms: typed approximations, A1 |
 | F2 | V | lem:axioms: A2, depth/terminal-level formula |
 | F3 | I | lem:axioms: closedness of the approximation image |
-| F4 | O | lem:a31-a4: A3.1 |
+| F4 | I | lem:a31-a4: A3.1 |
 | F5 | O | lem:a31-a4: A4 finite restriction and all extensions |
-| F6 | O | prop:a32: ordinary A3.2, no weakening |
+| F6 | I | prop:a32: ordinary A3.2, no weakening |
 | F7 | O | thm:main: exact topological Ramsey-space theorem via abstract Ellentuck |
 
 ## Parallel work boundaries
@@ -713,3 +713,12 @@ rather than V until the new per-module audit reports the declarations.
 - ProtectedBounds constructs the finite controls for each new framed word. Keep all old words of length at most |q|+2, and all previously added words. A remaining word belongs to the protected forest and starts with b P(p) R L for a prefix p of length one more than the suffix of q. Its two bounds have length |q|+1 and |q|+2; the short-word equivalence gives the same comparisons to q. This treats all three terminal tags uniformly, including the final neutral block. Empty-prefix bounds are allowed, harmless because all bounds lie above the cut.
 - RootedAmalgamation glues the protected embedding into the smaller target to the identity on short leaves; uses the countable finite-control extension, then the framed encoding of the original forest, whose order and injectivity are established separately. Uniqueness of root types forces every image into its original cone. The endpoint sends every word of the smaller rooted forest into the smaller copy. E5 I, awaiting kernel verification; its premises are exactly the extension/unique-type/no-leaf conditions (the cardinality bridge is pending).
 - 21/36 implemented (58.3%), 17/36 verified (47.2%). No other promotions, no claim of a checked A.3.2 or Ellentuck theorem. One batched commit. Independent referee agents and local Lean are unavailable; manual review only.
+
+## Twenty-ninth joint batch: prefix splicing and ordinary A.3
+
+- Run 46186893207 at c38fffc7520f9cb2ab5a26e60f57f938445ce06b: SynchronisedCompression compiled and its audited selected_relativeShape and exists_rooted_compression use only allowed axioms. CopyHereditary also passed the exact-head audit (enumerated copy representation, comparison preservation, signature-cut inheritance and cardinalities), as did CountableExtensions, including extend_over_sequence. The only build errors were in RootedUniversality: List.LE'/List LT were selected instead of the coded order, despite a local PartialOrder. Fix by explicitly scoping all three consistent instances, with higher priority, in CodedOrder. Apply the scope only in modules concerning coded posets. No new V promotion at the coarse 36-obligation level (the literal diary/subdiary bridge, general sync hypotheses and actual abstract type/cardinality bridge still have open components).
+- PrefixSplicing proves equality of all lower levels from equality of the stem and root set; upper levels depend only on the tail. The shape_split_root and splice_shape identities restore full compression from relative compression and the unchanged stem. This is independent of the generic poset.
+- RootedReplacement packages the word-valued map from the already checked synchronization theorem, including preservation of root prefixes, strict length above the cut, and protection of any designated sublevel of roots. CopySplicing constructs the actual enumerated copy after replacing a tail; proves exact approximation equality and obtains the stem/root inclusions directly from finitization and matching terminal cuts.
+- CopyAmalgamationAxioms implements A.3(1) at finite depth and full A.3(2) for arbitrary A <= B with [a,A] nonempty. For the latter select X in [a,A], obtain the protected replacement on B, splice the tail of B to get Z in [d,B], and prove every member of [a,Z] lies in X, hence in A. Nonemptiness uses A.3(1), not a circular application of A.3(2). Both concrete proofs take the cited literal-subdiary theorem as an explicit premise; F4/F6 I, not V; the external premise remains open B6.
+- CopyPigeonhole derives uniform finite dependence of the actual recorded leaf/prefix approximation from finite dependence of individual leaves and hereditary cuts. The already checked finite successor Ramsey theorem then gives A.4 from a ConcreteTransfer with the full cone-containment conclusion. That transfer has not yet been constructed (F5 O). The downstream abstract Ellentuck endpoint ellentuck_from_pigeonhole takes A.4 as its only remaining concrete axiom, besides the explicit base and cited subdiary premises. No duplication of the abstract theorem.
+- 23/36 implemented (63.9%), 17/36 verified (47.2%). New code is pending a kernel build. No claims of A.3/A.4 or Ellentuck verification. Local Lean unavailable; manual adversarial review only, not independent referee review. One large joint push.
