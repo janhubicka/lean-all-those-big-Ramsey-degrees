@@ -141,7 +141,7 @@ theorem comparison_witness {l : Nat} (hl : ∀ a ∈ A, a.length = l)
     simpa only [p,h0] using child_prefix u hu
   have hqv : child q 2 ≤ v := by
     simpa only [q,h2] using child_prefix v hv
-  refine ⟨w,by simp [w,child,triple_length,hp]; omega,?_ ,?_⟩
+  refine ⟨w,by simp [w,child,triple_length,hp],?_ ,?_⟩
   · apply wordPrec_extend_prefix _ ((absolute_prefix hl _ _).mp (triple_prefix hpu))
       List.prefix_rfl
     change wordPrec (tripleFun (child p 0)).absolute

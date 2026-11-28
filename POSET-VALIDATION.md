@@ -496,3 +496,40 @@ rather than V until the new per-module audit reports the declarations.
 - D2 remains open until the interval event-counting and exact
   compressed-word comparison are checked. No additional full obligation
   promoted. Ordinary diary A3.2 is not used.
+
+## Nineteenth joint batch: interval accounting
+
+- Run 46179500622 on 4c38edbba339c5202f2f9aaec1104613b5cf0c2b:
+  BoringLevels compiled and passed its module audit, including
+  LevelIso.distance, boring_parent_eq and boring_level_distance.
+  InsertionConstruction and InterestingEnumeration remain checked.
+  SyncWitnesses had a redundant omega after simp; PartialLifting had
+  include P after a docstring; CompressionDistance needed a decidability
+  instance in the actual statement of its append lemma. Correct these
+  three errors; do not promote B5 or D2 until the dependent endpoints build.
+- WordDeltaAppend extracts the common append-distance formula so event
+  accounting is independent of the converse-compression proof.
+- RelationEvents: use terminal words (the right boundary and the leaves
+  ending before it) to track resolved pairs through an interval. Directed
+  distances are monotone under prefix extension. Every relation event
+  resolves a terminal pair, and no pair can resolve twice. Zero or one
+  newly resolved terminal pair thus gives zero or at most one event.
+- EventCardinality: prove literal cardinalities for the four event
+  formulas and boring levels, identify leaf events with actual leaf
+  lengths using the antichain hypothesis, and telescope the balance
+  card(right)+#leaf=card(left)+#split.
+- EventPairEffects: the new-perp and new-prec formulas can resolve
+  only their designated ordered pair; the new-prec labels are
+  monotone on old coordinatewise-ordered pairs. The side conditions
+  of the two diary events are used directly.
+- IntervalRelations: split and leaf steps create no newly resolved
+  pair, including split siblings. Previously terminated branches
+  cannot contribute a new pair. Every newly resolved terminal pair
+  detects a literal relation event in a trace satisfying traceStep.
+- Still to connect these interval lemmas to selectedLevelIso via the
+  ancestor maps and to the subdiary representation theorem, including
+  recovery of the exact compressed letters and the final leaf. D2
+  remains O. All new modules and corrected endpoints await CI.
+- Manual adversarial review only; no independent referee tool or
+  local Lean run available. No additional completed ledger unit
+  is counted in this batch.

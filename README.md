@@ -110,3 +110,19 @@ The converse-lifting endpoint is written and pending compilation/audit.
 
 The new selected-level comparison proofs are pending compilation and
 audit. The interval event-counting argument is separate.
+
+### Interval accounting
+
+`BoringLevels` passed the audit at `4c38edbba339c5202f2f9aaec1104613b5cf0c2b`.
+
+| Module | Main interface |
+|---|---|
+| WordDeltaAppend | `wordDelta_append_letter` |
+| RelationEvents | `Resolved`, `newlyResolvedPairs`, `event_newlyResolved`, `relation_unique_of_subsingleton_newlyResolved` |
+| EventCardinality | `traceStep`, `traceStep_leaf_iff`, `interval_card_balance` |
+| EventPairEffects | `newPerp_pair_unique`, `newPrec_pair_unique` |
+| IntervalRelations | `splitEvent_no_new`, `traceStep_no_new`, `newlyResolved_detects_event` |
+
+The new interval proof code is pending compilation and audit. The
+selected-level/terminal-pair comparison and exact shape endpoint
+remain to be joined.

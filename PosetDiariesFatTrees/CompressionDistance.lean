@@ -1,4 +1,5 @@
 import PosetDiariesFatTrees.BoringLevels
+import PosetDiariesFatTrees.WordDeltaAppend
 import PosetDiariesFatTrees.CompressionTransport
 
 /-! Compression of a compatible family is isometric at every common
@@ -7,25 +8,17 @@ at retained coordinates both distances obey the same maximum formula.
 This removes the separate meet-level argument from converse lifting. -/
 namespace PosetDiariesFatTrees
 
-theorem wordDelta_append_letter {u v : Word} (h : u.length = v.length)
-    (a b : Letter) :
-    wordDelta (u ++ [a]) (v ++ [b]) =
-      max (wordDelta u v) (b.val-a.val) := by
-  have he := wordDelta_insert h (m := u.length) le_rfl a b
-  have h' : v.insertIdx u.length b = v ++ [b] := by rw [h,List.insertIdx_length_self]
-  rw [List.insertIdx_length_self,h'] at he
-  exact he
-
 theorem relativeShape_append_letter (S : Set Word) (l : Nat)
     (w : Word) (a : Letter) :
     relativeShape S l (w ++ [a]) =
-      if w.length < l ∨ Interesting S w.length then
-        relativeShape S l w ++ [a] else relativeShape S l w := by
+      @ite Word (w.length < l ∨ Interesting S w.length)
+        (Classical.propDecidable _) (relativeShape S l w ++ [a])
+        (relativeShape S l w) := by
   classical
   unfold relativeShape
   rw [List.zipIdx_append]
   simp only [Nat.zero_add,List.zipIdx_singleton,List.filter_append,List.map_append]
-  split <;> simp [*]
+  by_cases hk : w.length < l ∨ Interesting S w.length <;> simp [hk]
 
 theorem take_succ_letter (w : Word) {k : Nat} (hk : k < w.length) :
     w.take (k+1) = w.take k ++ [letterAt w k] := by

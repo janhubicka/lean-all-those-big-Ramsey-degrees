@@ -35,3 +35,8 @@ import PosetDiariesFatTrees.InterestingEnumeration
 import PosetDiariesFatTrees.ConverseLifting
 import PosetDiariesFatTrees.SyncWitnesses
 import PosetDiariesFatTrees.SynchronisedLevels
+import PosetDiariesFatTrees.WordDeltaAppend
+import PosetDiariesFatTrees.RelationEvents
+import PosetDiariesFatTrees.EventCardinality
+import PosetDiariesFatTrees.EventPairEffects
+import PosetDiariesFatTrees.IntervalRelations

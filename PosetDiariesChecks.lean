@@ -250,3 +250,37 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.RootedWord.Synchronised.mu_coord_iff
 #print axioms PosetDiariesFatTrees.RootedWord.Synchronised.selectedLevelIso
 #print axioms PosetDiariesFatTrees.RootedWord.exists_synchronised
+
+-- audit-module: PosetDiariesFatTrees.WordDeltaAppend
+#print axioms PosetDiariesFatTrees.wordDelta_append_letter
+
+-- audit-module: PosetDiariesFatTrees.RelationEvents
+#print axioms PosetDiariesFatTrees.resolved_prefix_mono
+#print axioms PosetDiariesFatTrees.resolved_iff_related_distinct
+#print axioms PosetDiariesFatTrees.new_relation_children
+#print axioms PosetDiariesFatTrees.terminal_resolution_witness
+#print axioms PosetDiariesFatTrees.event_newlyResolved
+#print axioms PosetDiariesFatTrees.no_relation_of_empty_newlyResolved
+#print axioms PosetDiariesFatTrees.relation_unique_of_subsingleton_newlyResolved
+
+-- audit-module: PosetDiariesFatTrees.EventCardinality
+#print axioms PosetDiariesFatTrees.leafEvent_card
+#print axioms PosetDiariesFatTrees.splitEvent_card
+#print axioms PosetDiariesFatTrees.newPerpEvent_card
+#print axioms PosetDiariesFatTrees.newPrecEvent_card
+#print axioms PosetDiariesFatTrees.traceStep_leaf_iff
+#print axioms PosetDiariesFatTrees.interval_card_balance
+
+-- audit-module: PosetDiariesFatTrees.EventPairEffects
+#print axioms PosetDiariesFatTrees.resolved_append_unrelated_iff
+#print axioms PosetDiariesFatTrees.perpLetter_new_pair
+#print axioms PosetDiariesFatTrees.precLetter_monotone_pair
+#print axioms PosetDiariesFatTrees.newPerp_pair_unique
+#print axioms PosetDiariesFatTrees.newPrec_pair_unique
+
+-- audit-module: PosetDiariesFatTrees.IntervalRelations
+#print axioms PosetDiariesFatTrees.newlyResolved_long
+#print axioms PosetDiariesFatTrees.splitEvent_no_new
+#print axioms PosetDiariesFatTrees.leafEvent_no_new
+#print axioms PosetDiariesFatTrees.traceStep_no_new
+#print axioms PosetDiariesFatTrees.newlyResolved_detects_event
