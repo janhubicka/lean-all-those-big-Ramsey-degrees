@@ -25,7 +25,9 @@ theorem normNode_absolute (hl : ∀ a ∈ A, a.length = l)
     (normNode hl T w).absolute = relativeShape T l w := by
   classical
   unfold normNode
-  rw [dif_pos (hT hw),normalized_absolute hl,absolute_preimage_eq hT]
+  have hpre : absolute '' (tailNodes T : Set (RootedWord A)) = T :=
+    absolute_preimage_eq hT
+  rw [dif_pos (hT hw),normalized_absolute hl,hpre]
   have he := congrArg (fun z : RootCone A => z.val)
     ((rootedConeEquiv hl).apply_symm_apply (⟨w,hT hw⟩ : RootCone A))
   exact congrArg (relativeShape T l) he
@@ -77,33 +79,31 @@ theorem normalizedAction_family (hl : ∀ a ∈ A, a.length = l)
   have hGV := normalized_image_eq hl U G hagree
   have haV : PrefixAntichain (absolute '' V) :=
     antichain_of_ambient_image hl G V (by rwa [hGV,hU])
+  have hval (x : RootedWord A) : f x.absolute = (F (normalizedNode U l x)).absolute := by
+    change (F (normNode hl T x.absolute)).absolute = _
+    rw [normNode_on_absolute]
   have himage : absolute '' (F '' V) = f '' T := by
     ext w
     constructor
     · rintro ⟨_,⟨_,⟨x,hx,rfl⟩,rfl⟩,rfl⟩
-      exact ⟨x.absolute,hx,by simp only [f,normalizedAction,normNode_on_absolute]⟩
+      exact ⟨x.absolute,hx,hval x⟩
     · rintro ⟨w,hw,rfl⟩
       obtain ⟨x,hx⟩ := absolute_of_cone (hT hw)
       have hx' : x ∈ U := by
-      change x.absolute ∈ T
-      rwa [hx]
+        change x.absolute ∈ T
+        rwa [hx]
       refine ⟨F (normalizedNode U l x),⟨normalizedNode U l x,⟨x,hx',rfl⟩,rfl⟩,?_⟩
-      change (F (normalizedNode U l x)).absolute = f w
-      rw [← hx]
-      simp only [f,normalizedAction,normNode_on_absolute]
+      rw [← hx,hval]
   have hroots (w : Word) (hw : w ∈ T) :
       f w ∈ coneWords A ∧ (f w).take l = w.take l := by
     obtain ⟨x,hx⟩ := absolute_of_cone (hT hw)
-    rw [← hx]
-    change (F (normNode hl T x.absolute)).absolute ∈ coneWords A ∧ _
-    rw [normNode_on_absolute]
+    rw [← hx,hval]
     refine ⟨(F (normalizedNode U l x)).absolute_mem,?_⟩
     rw [cone_take hl (F (normalizedNode U l x)).root.property
         (show (F (normalizedNode U l x)).root.val <+: (F (normalizedNode U l x)).absolute
           from List.prefix_append _ _),
       cone_take hl x.root.property (show x.root.val <+: x.absolute from List.prefix_append _ _),
-      shape_root F]
-    rfl
+      shape_root F] <;> rfl
   have hcI : PairwiseCompatible (f '' T) := by
     rw [← himage]
     exact image_compatible hl F hF hV.1
@@ -121,7 +121,7 @@ theorem normalizedAction_family (hl : ∀ a ∈ A, a.length = l)
     rw [himage,hV.2 _ hz,normalized_absolute hl U,hU,hx] at he
     change relativeShape (f '' T) l (F (normalizedNode U l x)).absolute =
       relativeShape T l w at he
-    rw [← normNode_on_absolute hl T x,hx] at he
+    rw [← hval x,hx] at he
     exact he.symm
   refine ⟨hroots,hcI,haI,hrel,?_⟩
   have htl : ∀ w ∈ T, l ≤ w.length := fun w hw => long_of_cone hl (hT hw)

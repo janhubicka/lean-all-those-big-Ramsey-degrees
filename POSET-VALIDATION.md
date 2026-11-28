@@ -10,12 +10,12 @@ close that premise. The status of imported declarations is audited separately.
 | Track | Implemented | Verified | Units |
 |---|---:|---:|---:|
 | A. Ternary words and boring extensions | 7/7 (100%) | 5/7 (71.4%) | 7 |
-| B. Diaries and shape maps | 6/6 (100%) | 4/6 (66.7%) | 6 |
-| C. Rooted successor monoid and fat images | 6/6 (100%) | 5/6 (83.3%) | 6 |
-| D. Synchronisation and unrooted Ramsey | 5/5 (100%) | 1/5 (20.0%) | 5 |
-| E. Generic poset and type-complete levels | 5/5 (100%) | 4/5 (80.0%) | 5 |
+| B. Diaries and shape maps | 6/6 (100%) | 5/6 (83.3%) | 6 |
+| C. Rooted successor monoid and fat images | 6/6 (100%) | 6/6 (100%) | 6 |
+| D. Synchronisation and unrooted Ramsey | 5/5 (100%) | 4/5 (80.0%) | 5 |
+| E. Generic poset and type-complete levels | 5/5 (100%) | 5/5 (100%) | 5 |
 | F. Copy space and abstract Ellentuck | 7/7 (100%) | 5/7 (71.4%) | 7 |
-| **Overall** | **36/36 (100%)** | **24/36 (66.7%)** | **36** |
+| **Overall** | **36/36 (100%)** | **30/36 (83.3%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -33,20 +33,20 @@ close that premise. The status of imported declarations is audited separately.
 | B3 | I | shape maps, uniqueness, embeddings and composition |
 | B4 | V | lem:lift(1): shape preservation under ambient maps |
 | B5 | V | lem:lift(2): extension of rooted equal-shape maps |
-| B6 | I | cited poset-diary representation and relative embedding-type bridge |
+| B6 | V | cited poset-diary representation and relative embedding-type bridge |
 | C1 | V | def:stree: rooted forest, levels, successor operation |
 | C2 | V | prop:monoid: insertion maps and closed monoid M1 |
 | C3 | V | prop:monoid: M2 skip decomposition |
 | C4 | V | prop:monoid: M3 duplication |
 | C5 | V | lem:cone-cover: canonical fat maps and cone coverage |
-| C6 | I | thm:shaperamseyN, thm:shapeborel: finite action and Borel/Baire transfer |
+| C6 | V | thm:shaperamseyN, thm:shapeborel: finite action and Borel/Baire transfer |
 | D1 | V | lem:sync: interval/prefix and block coding |
 | D2 | I | lem:sync: root retention and exact embedding-type conclusion |
-| D3 | I | finite colour transfer, thm:unrooted(1) |
-| D4 | I | Borel continuity and all-copy factorization |
-| D5 | I | thm:unrooted(2): Souslin-measurable colouring (literal diary hypotheses) |
+| D3 | V | finite colour transfer, thm:unrooted(1) |
+| D4 | V | Borel continuity and all-copy factorization |
+| D5 | V | thm:unrooted(2): Souslin-measurable colouring (literal diary hypotheses) |
 | E1 | V | generic poset: one-point types, countability and extension property |
-| E2 | I | prop:complete: construct a type-complete diary (including cited construction) |
+| E2 | V | prop:complete: construct a type-complete diary (including cited construction) |
 | E3 | V | lem:hereditary: type-complete levels of copies |
 | E4 | V | lem:word-amalg(1): rooted universality fixing finite leaves |
 | E5 | V | lem:word-amalg(2): countable extension respecting the prescribed subforest; block and sandwich argument |
@@ -791,3 +791,10 @@ rather than V until the new per-module audit reports the declarations.
 - Independent finite enumeration, not a formal proof: every subset of the 13 words of length at most two (8192 families), and every nested pair Z subset S (1594323 pairs), passed the general compression checks (injectivity, lex/strict-order/compatibility/prefix reflection, restriction of boring steps, hereditary recompression). Reproducible optional script added; no independent referee-agent claim. The test uses the actual definition of Interesting including the new-incompatibility disjunct, and tests arbitrary families, not just antichains. It does not replace Lean checking.
 - The batched audit passed its first run; elapsed overall CI runtime was 4m17s versus 9m34s on the previous run. These totals include builds, so they do not isolate audit savings. No changes to the allowed axiom set or clean-build policy.
 - 36/36 implemented (100%), 24/36 verified (66.7%); no whole-obligation promotion on this run. All fixes and new module boundaries await the next exact-head audit. Local Lean unavailable; manual adversarial inspection and finite regression testing only. Single batched push.
+
+## Thirty-eighth joint batch: exact unrooted theorems and base verified
+
+- Exact head 51f3c87160dc0a68f458605bcb080f82496119fd, run 46199588517: the target build failed in only GeneralRecompression, LevelStructure and NormalizedAction; the exact-head audit of the compiled modules succeeded. Promote E2: TypeCompleteBase (refinedOrderIso, refined_gap, refined_signature_cut, refined_typeComplete, refined_base, exists_typeComplete_base) compiled and audited with only propext, Classical.choice, Quot.sound. The base existence is independent of A4.
+- Promote B6: literal diary compatibility, compressed_relations_at_cut, shapeType_compatible_iff, diaryType_antichain, subdiary_of_type and the literal trace of a diary-type family are all checked. The arbitrary-family composition obligation B3 is distinct and remains pending. Promote C6: finiteMonoidColouring and souslinMonoidColouring audited, using the fat-tree Souslin closure, associatedMap_continuous and fat_cone_cover. Promote D3/D4/D5 for the unrooted assertions: finite_diary_ramsey_exact and souslin_diary_ramsey_exact, with parameter_cone and parameter_continuous, compiled and passed audit. In particular, the exact unrooted Ramsey theorems do not import the rooted copy-space transfer or A.3(2). The relative-domain rooted endpoints are still pending under F5/F7; the exact general source synchronization interface D2 still awaits checking.
+- TailAgreement.normalized_tail_eq_of_approx and CopyPullback.pullback_copy/pullback_approx also passed. Fix the next blocker NormalizedAction: give the absolute image of tailNodes an explicit typed equality, package the action on absolute words in hval, fix the indentation of the membership proof and use hval in the image and root equations. These repairs retain the original theorem statements. GeneralRecompression: use a typed calc for monotonicity and strict increase, transport a membership by the set equality without rewriting the subtype, give the four if guards explicitly, and use congrArg on the induction hypothesis rather than rewriting through shape/relativeShape aliases. LevelStructure: remove two redundant rfl after getElem_ofFn. Proactively make the terminal empty-level argument in RootedTraceSource use an explicit length bound. No claim of validation of these fixes until the next build.
+- 36/36 implemented (100%); 30/36 verified (83.3%). The six remaining obligations are A5/A7, B3, D2, F5/F7. In particular the main diary Ellentuck endpoint and rooted relative-domain Ramsey theorem are not yet kernel verified, even though the base and independent unrooted theorems are. Manual inspection only; no independent referee agents or local Lean. One batch.

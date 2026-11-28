@@ -22,10 +22,11 @@ theorem compressionHeight_mono (S : Set Word) : Monotone (compressionHeight S) :
 theorem compressionHeight_lt_of_interesting {S : Set Word} {n m : Nat}
     (h : Interesting S n) (hnm : n < m) :
     compressionHeight S n < compressionHeight S m := by
-  have he := compressionHeight_succ S n
-  rw [if_pos h] at he
-  have hm := compressionHeight_mono S (Nat.succ_le_of_lt hnm)
-  omega
+  calc
+    compressionHeight S n < compressionHeight S (n+1) := by
+      rw [compressionHeight_succ,if_pos h]
+      omega
+    _ ≤ compressionHeight S m := compressionHeight_mono S (Nat.succ_le_of_lt hnm)
 
 theorem shape_length_eq_height (S : Set Word) (w : Word) :
     (shape S w).length = compressionHeight S w.length := by
@@ -110,8 +111,8 @@ noncomputable def compressedLevelIso {S Z : Set Word} (hZ : Z ⊆ S) (n : Nat) :
       (congrArg (fun z : level (shape S '' Z) (compressionHeight S n) => z.val) he)
   have hsurj : Function.Surjective f := by
     intro y
-    have hm := y.property
-    rw [level_compression_image hZ] at hm
+    have hm : y.val ∈ shape S '' level Z n :=
+      (level_compression_image hZ n).le y.property
     obtain ⟨x,hx,he⟩ := hm
     exact ⟨⟨x,hx⟩,Subtype.ext he⟩
   have hr (x y : level Z n) : PairRelations x.val y.val (f x).val (f y).val :=
@@ -246,12 +247,23 @@ theorem general_shape_subset_transfer {S Z : Set Word} (hZ : Z ⊆ S)
         rw [relativeShape_append_letter,hlen]
         by_cases hz : Interesting Z n
         · have hz' := (interesting_at_compressionHeight hZ hI).mp hz
-          rw [if_pos (Or.inr hz),if_pos (Or.inr hz'),hh]
+          rw [if_pos (show n < 0 ∨ Interesting Z n from Or.inr hz),
+            if_pos (show compressionHeight S n < 0 ∨
+              Interesting (shape S '' Z) (compressionHeight S n) from Or.inr hz')]
+          exact congrArg (fun t : Word => t ++ [letterAt w n]) hh
         · have hz' : ¬ Interesting (shape S '' Z) (compressionHeight S n) :=
             fun h => hz ((interesting_at_compressionHeight hZ hI).mpr h)
-          rw [if_neg (by simp [hz]),if_neg (by simp [hz']),hh]
+          rw [if_neg (show ¬ (n < 0 ∨ Interesting Z n) from
+              fun h => h.elim (Nat.not_lt_zero _) hz),
+            if_neg (show ¬ (compressionHeight S n < 0 ∨
+              Interesting (shape S '' Z) (compressionHeight S n)) from
+              fun h => h.elim (Nat.not_lt_zero _) hz')]
+          exact hh
       · have hz := boring_subset hZ hI
-        rw [if_neg (by simp [hI]),if_neg (by simp [hz])]
+        rw [if_neg (show ¬ (n < 0 ∨ Interesting S n) from
+            fun h => h.elim (Nat.not_lt_zero _) hI),
+          if_neg (show ¬ (n < 0 ∨ Interesting Z n) from
+            fun h => h.elim (Nat.not_lt_zero _) hz)]
         exact hh
   have he := h w.length le_rfl
   rwa [List.take_of_length_le le_rfl] at he

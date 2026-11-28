@@ -465,12 +465,10 @@ theorem full_boring_iff_nonexpansive (n : Nat) (e : Word → Letter) :
       apply List.ext_getElem (by simp [show u.length = n from hu])
       intro i hi hj
       rw [List.getElem_ofFn]
-      rfl
     have hV : List.ofFn V = v := by
       apply List.ext_getElem (by simp [show v.length = n from hv])
       intro i hi hj
       rw [List.getElem_ofFn]
-      rfl
     have h := hne U V
     change (e (List.ofFn V)).val ≤ (e (List.ofFn U)).val+delta U V at h
     rw [← wordDelta_ofFn,hU,hV] at h

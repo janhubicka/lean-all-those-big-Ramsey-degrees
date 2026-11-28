@@ -45,8 +45,10 @@ theorem RootedTraceSource.level_compatible {S : Set Word} {l : Nat}
       · exact (boringAppendAt_step ih he).1
     · have hempty : level S (n+1) = ∅ :=
         level_empty_of_short (fun w hw => by
-          by_contra! h
-          exact hlong ⟨w,hw,by omega⟩)
+          have h : w.length ≤ n := by
+            by_contra! h
+            exact hlong ⟨w,hw,h⟩
+          omega)
       rw [hempty]
       intro _ h
       exact False.elim h
