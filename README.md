@@ -21,8 +21,10 @@ CI uses a single job and cached mathlib; do not push per lemma. See [validation 
 | `ShapeCoordinates` | root retention, copied coordinates, non-expansiveness of suffix projections |
 | `GapDuplication` | `RootedWord.duplicate`, `isometric_m3` (audited) |
 | `GapDeletion` | `deletionMap`, `shape_distance_ge`, `deletion_isometric` |
+| `FatComposition` | `compositionBase`, `aligned_partialMap`, `associatedMap_of_aligned_rows` |
+| `FatConeCover` | `exists_composition_row`, `fat_cone_cover` (pending check) |
 | `FatRows` | `rowExtension_child`, `mergeRows`, `mergeRows_reduces` (pending check) |
-| `BlockInsertion` | `extend_image_letter`, `exists_block_insertion` (pending check) |
+| `BlockInsertion` | `extend_image_letter`, `exists_block_insertion` (audited) |
 | `InsertionDescription` | `HasInsertionData`, `isometric_iff_insertionData`, `image_cut_isometric` |
 | `RootedMonoid` | `factor_last_gap`, `isometric_m2`, `isometricSMTree` (audited) |
 | `GapInsertion` | `wordDelta_insert`, `RootedWord.gapMap`, `gap_isometric`, `gap_skipsOnly` (pending check) |

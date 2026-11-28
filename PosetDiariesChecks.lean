@@ -139,3 +139,15 @@ import PosetDiariesFatTrees
 -- audit-module: PosetDiariesFatTrees.BlockInsertion
 #print axioms PosetDiariesFatTrees.RootedWord.extend_image_letter
 #print axioms PosetDiariesFatTrees.RootedWord.exists_block_insertion
+
+-- audit-module: PosetDiariesFatTrees.FatComposition
+#print axioms PosetDiariesFatTrees.RootedWord.partialMap_interval
+#print axioms PosetDiariesFatTrees.RootedWord.compositionCuts_strict
+#print axioms PosetDiariesFatTrees.RootedWord.compositionBase_level
+#print axioms PosetDiariesFatTrees.RootedWord.aligned_partialMap
+#print axioms PosetDiariesFatTrees.RootedWord.associatedMap_of_aligned_rows
+
+-- audit-module: PosetDiariesFatTrees.FatConeCover
+#print axioms PosetDiariesFatTrees.RootedWord.compositionBase_isometric
+#print axioms PosetDiariesFatTrees.RootedWord.exists_composition_row
+#print axioms PosetDiariesFatTrees.RootedWord.fat_cone_cover

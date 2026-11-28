@@ -11,11 +11,11 @@ close that premise. The status of imported declarations is audited separately.
 |---|---:|---:|---:|
 | A. Ternary words and boring extensions | 5/7 (71.4%) | 5/7 (71.4%) | 7 |
 | B. Diaries and shape maps | 2/6 (33.3%) | 2/6 (33.3%) | 6 |
-| C. Rooted successor monoid and fat images | 4/6 (66.7%) | 3/6 (50.0%) | 6 |
+| C. Rooted successor monoid and fat images | 5/6 (83.3%) | 4/6 (66.7%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 0/5 | 0/5 | 5 |
 | E. Generic poset and type-complete levels | 0/5 | 0/5 | 5 |
 | F. Copy space and abstract Ellentuck | 0/7 | 0/7 | 7 |
-| **Overall** | **11/36 (30.6%)** | **10/36 (27.8%)** | **36** |
+| **Overall** | **12/36 (33.3%)** | **11/36 (30.6%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -35,10 +35,10 @@ close that premise. The status of imported declarations is audited separately.
 | B5 | O | lem:lift(2): extension of rooted equal-shape maps |
 | B6 | O | cited poset-diary representation and relative embedding-type bridge |
 | C1 | V | def:stree: rooted forest, levels, successor operation |
-| C2 | I | prop:monoid: insertion maps and closed monoid M1 |
+| C2 | V | prop:monoid: insertion maps and closed monoid M1 |
 | C3 | V | prop:monoid: M2 skip decomposition |
 | C4 | V | prop:monoid: M3 duplication |
-| C5 | O | lem:cone-cover: canonical fat maps and cone coverage |
+| C5 | I | lem:cone-cover: canonical fat maps and cone coverage |
 | C6 | O | thm:shaperamseyN, thm:shapeborel: finite action and Borel/Baire transfer |
 | D1 | O | lem:sync: interval/prefix and block coding |
 | D2 | O | lem:sync: root retention and exact embedding-type conclusion |
@@ -300,3 +300,17 @@ rather than V until the new per-module audit reports the declarations.
   associated-map equality and Borel pullback still need to be connected.
   No completion of C5 is claimed merely from the reduction or upstream
   surjectivity.
+
+## Twelfth joint batch
+- Run 46172295788 at 4a8ebcd7fd52825bf165380f4de09b71e38b6b60:
+  InsertionDescription and BlockInsertion compiled and passed the exact-head
+  module audits, including isometric_iff_insertionData, image_cut_isometric,
+  and exists_block_insertion. Promote C2 to V. The entire concrete monoid
+  proposition is now checked. FatRows alone failed on arithmetic normalization
+  of i.succ versus i+1 and reduction-witness constructor syntax.
+- Fix FatRows and add FatComposition: the partial-product invariant and
+  associated-map equality under aligned rows, independently of the metric.
+- FatConeCover chooses these rows using intermediate-cut isometry and the
+  audited finite block insertion theorem, and combines reduction with
+  associated-map equality. C5 is written, pending compilation/audit.
+- C6 (finite action and Borel-to-Baire transfer) remains open.

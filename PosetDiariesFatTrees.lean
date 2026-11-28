@@ -16,3 +16,5 @@ import PosetDiariesFatTrees.RootedMonoid
 import PosetDiariesFatTrees.InsertionDescription
 import PosetDiariesFatTrees.FatRows
 import PosetDiariesFatTrees.BlockInsertion
+import PosetDiariesFatTrees.FatComposition
+import PosetDiariesFatTrees.FatConeCover

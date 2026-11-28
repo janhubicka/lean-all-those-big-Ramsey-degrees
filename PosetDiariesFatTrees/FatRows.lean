@@ -68,7 +68,7 @@ noncomputable def mergeRows (U : FatTree H) (φ : Nat → Nat)
     intro i
     have h := FatTree.tailCoordinateRow_end H U (φ i)
       (φ (i+1)-φ i-1) (r i) (hr i)
-    have hlt := hφ (Nat.lt_succ_self i)
+    have hlt : φ i < φ (i+1) := hφ (Nat.lt_succ_self i)
     have he : φ i + (φ (i+1)-φ i-1) + 1 = φ (i+1) := by omega
     rw [he] at h
     exact h
@@ -81,7 +81,10 @@ theorem mergeRows_reduces (U : FatTree H) (φ : Nat → Nat)
     (hr : ∀ i, (r i).topLevel H = U.cut (φ i) + (φ (i+1)-φ i-1)) :
     FatTree.Reduces H (mergeRows H U φ hφ h0 r hr) U := by
   let V := mergeRows H U φ hφ h0 r hr
-  refine ⟨{ index := φ, index_strict := hφ, cut_eq := fun _ => rfl,
+  refine ⟨{
+    index := φ
+    index_strict := hφ
+    cut_eq := fun _ => rfl
     lift_subset := ?_ }⟩
   intro i z hz
   change z ∈ V.oneLift H i (TreeLevel (T := RootedWord A) (V.cut i)) at hz
@@ -89,7 +92,7 @@ theorem mergeRows_reduces (U : FatTree H) (φ : Nat → Nat)
   have hx' : LevelTree.lev x = U.cut (φ i) := hx
   obtain ⟨c,rfl⟩ := covBy_child_exists hcover
   let k := φ (i+1)-φ i-1
-  have hlt := hφ (Nat.lt_succ_self i)
+  have hlt : φ i < φ (i+1) := hφ (Nat.lt_succ_self i)
   have he : φ i + k + 1 = φ (i+1) := by dsimp [k]; omega
   obtain ⟨y,hy,hxy⟩ := FatTree.tailCoordinateRow_range H U (φ i) k (r i) (hr i) x hx'
   have hyLev : LevelTree.lev y = U.cut (φ i+k) :=
