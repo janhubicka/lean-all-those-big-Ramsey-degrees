@@ -11,11 +11,11 @@ close that premise. The status of imported declarations is audited separately.
 |---|---:|---:|---:|
 | A. Ternary words and boring extensions | 5/7 (71.4%) | 5/7 (71.4%) | 7 |
 | B. Diaries and shape maps | 2/6 (33.3%) | 2/6 (33.3%) | 6 |
-| C. Rooted successor monoid and fat images | 1/6 (16.7%) | 1/6 (16.7%) | 6 |
+| C. Rooted successor monoid and fat images | 2/6 (33.3%) | 1/6 (16.7%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 0/5 | 0/5 | 5 |
 | E. Generic poset and type-complete levels | 0/5 | 0/5 | 5 |
 | F. Copy space and abstract Ellentuck | 0/7 | 0/7 | 7 |
-| **Overall** | **8/36 (22.2%)** | **8/36 (22.2%)** | **36** |
+| **Overall** | **9/36 (25.0%)** | **8/36 (22.2%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -37,7 +37,7 @@ close that premise. The status of imported declarations is audited separately.
 | C1 | V | def:stree: rooted forest, levels, successor operation |
 | C2 | O | prop:monoid: insertion maps and closed monoid M1 |
 | C3 | O | prop:monoid: M2 skip decomposition |
-| C4 | O | prop:monoid: M3 duplication |
+| C4 | I | prop:monoid: M3 duplication |
 | C5 | O | lem:cone-cover: canonical fat maps and cone coverage |
 | C6 | O | thm:shaperamseyN, thm:shapeborel: finite action and Borel/Baire transfer |
 | D1 | O | lem:sync: interval/prefix and block coding |
@@ -222,3 +222,19 @@ rather than V until the new per-module audit reports the declarations.
   and the one-skipped-level range. This is a shared intermediate for M2/M3;
   neither is yet counted as complete.
 - The new insertion proofs are not yet audited.
+
+## Eighth joint batch
+- Run 46169858879 at c63272b30daf2ae0972b3d163cf64e0bcb374e94
+  compiled and axiom-audited SandwichExtension. The finite-control
+  amalgamation step is now checked. E5 still requires the word-specific
+  finite set and countable recursion.
+- GapInsertion was the only failing module: three elaboration/tactic
+  errors (unnecessary unfolding in the supremum comparison, nil case of
+  append_insertIdx, and a redundant tactic). Corrected.
+- ShapeCoordinates proves root retention and copied coordinates of
+  arbitrary upstream shape maps, independent of the monoid axioms.
+  It supplies the missing converse of the isometric monoid description
+  at the local coordinate level and the ingredients for deletion.
+- GapDuplication implements the literal M3 field (C4, pending audit).
+  The monoid's exact equivalence and M2 remain open.
+- No new verified obligation is claimed pending the next audit.

@@ -48,7 +48,8 @@ theorem wordDelta_insert {u v : Word} {m : Nat} (hlen : u.length = v.length)
       exact (wordDelta_coordinate (u := u) (v := v) (i := i-1)
         (by omega) (by omega)).trans (le_max_left _ _)
   · apply max_le
-    · unfold wordDelta at *
+    · change (Finset.range (min u.length v.length)).sup
+        (fun i => coord v i - coord u i) ≤ wordDelta (u.insertIdx m a) (v.insertIdx m b)
       apply Finset.sup_le_iff.mpr
       intro i hi
       have hin := Finset.mem_range.mp hi
@@ -65,7 +66,7 @@ theorem wordDelta_insert {u v : Word} {m : Nat} (hlen : u.length = v.length)
           (by omega) (by omega)
         rw [coord_insert_after u a (show m < i+1 by omega),
           coord_insert_after v b (show m < i+1 by omega)] at hk
-        simpa using hk
+        simpa only [Nat.add_sub_cancel] using hk
     · have h := wordDelta_coordinate
         (u := u.insertIdx m a) (v := v.insertIdx m b) (i := m)
         (by omega) (by omega)
@@ -91,7 +92,7 @@ theorem insertIdx_append_of_le (u v : Word) (a : Letter) {m : Nat}
 theorem append_insertIdx (u v : Word) (a : Letter) (m : Nat) :
     (u ++ v).insertIdx (u.length + m) a = u ++ v.insertIdx m a := by
   induction u with
-  | nil => rfl
+  | nil => simp
   | cons c u ih =>
     simp [Nat.succ_add, ih]
 
@@ -146,7 +147,6 @@ theorem gap_child_le (m : Nat) (e : RootedWord A → Letter)
       rw [he, List.insertIdx_length_self]
       exact List.prefix_append _ _
     · rw [gap_eq_below m e (child x c) (by omega)]
-      exact le_rfl
 
 def gapMap (m : Nat) (e : RootedWord A → Letter) : AmbientShape (A := A) where
   toFun := gapFun m e

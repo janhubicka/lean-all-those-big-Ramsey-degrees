@@ -102,3 +102,12 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.RootedWord.gapMap
 #print axioms PosetDiariesFatTrees.RootedWord.gap_isometric
 #print axioms PosetDiariesFatTrees.RootedWord.gap_skipsOnly
+
+-- audit-module: PosetDiariesFatTrees.ShapeCoordinates
+#print axioms PosetDiariesFatTrees.RootedWord.shape_root
+#print axioms PosetDiariesFatTrees.RootedWord.shape_copied
+#print axioms PosetDiariesFatTrees.RootedWord.shape_copy_coord
+#print axioms PosetDiariesFatTrees.RootedWord.suffix_projection_nonexpansive
+
+-- audit-module: PosetDiariesFatTrees.GapDuplication
+#print axioms PosetDiariesFatTrees.RootedWord.isometric_m3
