@@ -389,3 +389,28 @@ rather than V until the new per-module audit reports the declarations.
   event/shape preservation, and lifting to close those units.
 - No new complete obligation counted. The two new modules and repairs
   are pending the exact-head audit.
+
+## Fifteenth joint batch
+
+- Run 46177267173 at 3db64dab7a24cd4500c1713e592f975de9803be0:
+  PrefixSynchronisation and PrefixDistances compiled and passed their
+  independent module audits, including synchronise_intervals and
+  isometric_prec_iff. TripleRepetition failed on nil length arithmetic
+  and injectivity coercion; FatConeCover failed on one level rewrite.
+  Correct all three issues in this batch.
+- MetricRelations: terminal word distances for arbitrary unequal-length
+  rooted words are invariant; compatibility, lex order and prefix
+  order are preserved and reflected. This reuses the audited matching
+  of prefix-distance pairs and works without compatibility for the
+  individual relations.
+- LevelTransport: compatible leaves have compatible prefix levels.
+  Construct the bijection from a source prefix level to any intermediate
+  image cut and prove it is a LevelIso for all three relations.
+- InterestingTransport: conjugate the two consecutive level structures
+  via these isomorphisms, and account for leaf levels. Skipped levels
+  are not interesting and copied levels are interesting iff their
+  source levels are. No case analysis of diary events is needed here.
+- B4 still requires the exact compressed-word equality from this
+  interesting-level correspondence; B5 (lifting) and D2 (synchronised
+  diary transition comparison) remain open. The new proofs are pending
+  compilation and audit. No larger ledger obligation promoted.

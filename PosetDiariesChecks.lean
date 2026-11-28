@@ -183,3 +183,23 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.RootedWord.source_prefixDistances
 #print axioms PosetDiariesFatTrees.RootedWord.target_prefixDistances
 #print axioms PosetDiariesFatTrees.RootedWord.isometric_prec_iff
+
+-- audit-module: PosetDiariesFatTrees.MetricRelations
+#print axioms PosetDiariesFatTrees.compatible_iff_wordDelta
+#print axioms PosetDiariesFatTrees.lexLT_iff_prefixDistances
+#print axioms PosetDiariesFatTrees.RootedWord.shape_reflect_prefix
+#print axioms PosetDiariesFatTrees.RootedWord.isometric_lex_iff
+#print axioms PosetDiariesFatTrees.RootedWord.isometric_wordDelta
+#print axioms PosetDiariesFatTrees.RootedWord.isometric_compatible_iff
+
+-- audit-module: PosetDiariesFatTrees.LevelTransport
+#print axioms PosetDiariesFatTrees.compatible_level
+#print axioms PosetDiariesFatTrees.RootedWord.absoluteLevelEquiv
+#print axioms PosetDiariesFatTrees.RootedWord.cutLevelMap_bijective
+#print axioms PosetDiariesFatTrees.RootedWord.cutLevelIso
+
+-- audit-module: PosetDiariesFatTrees.InterestingTransport
+#print axioms PosetDiariesFatTrees.interesting_iff_of_compatible
+#print axioms PosetDiariesFatTrees.RootedWord.skipped_not_interesting
+#print axioms PosetDiariesFatTrees.RootedWord.copied_interesting_iff
+#print axioms PosetDiariesFatTrees.RootedWord.interesting_image_iff

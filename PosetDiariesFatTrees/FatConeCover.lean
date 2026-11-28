@@ -250,6 +250,7 @@ theorem fat_cone_cover (U : FatTree M) (K : MMap M) :
       have hsucc : φ (i+1) = SMTree.levelMap M K.map i+1 := compositionCuts_succ M K i
       dsimp [a,k]
       omega
+    change (FatTree.partialMap M U a (K x)).tail.length = U.cut a+k
     rw [← levelMap_tail_eq M,hK',FatTree.partialMap_level_tail M U a k]
   rw [FatTree.tailMap_apply_at_level M U a k _ ht,
     partialMap_interval M U a (k+1) (K x),he]

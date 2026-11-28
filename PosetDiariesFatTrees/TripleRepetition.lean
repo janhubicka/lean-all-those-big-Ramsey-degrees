@@ -30,7 +30,7 @@ theorem repeatThree_injective : Function.Injective repeatThree := by
     intro v h
     have hl := congrArg List.length h
     simp only [repeatThree_length] at hl
-    have hv : v.length = 0 := by omega
+    have hv : v.length = 0 := by simp at hl; omega
     exact (List.length_eq_zero_iff.mp hv).symm
   | cons a u ih =>
     intro v h
@@ -67,7 +67,7 @@ theorem repeatThree_delta {u v : Word} (hlen : u.length = v.length) :
         wordDelta (a::u) (b::v)
       rw [wordDelta_cons (by simp [hr]), wordDelta_cons (by simp [hr]),
         wordDelta_cons hr, ih hlen', wordDelta_cons hlen']
-      simp [max_assoc]
+      simp
 
 theorem repeatThree_prec (u v : Word) :
     wordPrec (repeatThree u) (repeatThree v) ↔ wordPrec u v := by
@@ -123,8 +123,9 @@ def tripleMap : AmbientShape (A := A) where
   injective' := by
     intro x y h
     apply RootedWord.ext
-    · exact congrArg RootedWord.root h
-    · exact repeatThree_injective (congrArg RootedWord.tail h)
+    · have hr := congrArg (fun z : RootedWord A => z.root) h
+      exact hr
+    · exact repeatThree_injective (congrArg (fun z : RootedWord A => z.tail) h)
   level_preserving' := by
     intro x y h
     change x.tail.length = y.tail.length at h

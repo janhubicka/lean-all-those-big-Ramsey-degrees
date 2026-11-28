@@ -23,3 +23,6 @@ import PosetDiariesFatTrees.FiniteLeafWitnesses
 import PosetDiariesFatTrees.PrefixSynchronisation
 import PosetDiariesFatTrees.TripleRepetition
 import PosetDiariesFatTrees.PrefixDistances
+import PosetDiariesFatTrees.MetricRelations
+import PosetDiariesFatTrees.LevelTransport
+import PosetDiariesFatTrees.InterestingTransport

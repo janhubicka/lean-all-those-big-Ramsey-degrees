@@ -69,4 +69,12 @@ The revised manuscript isolates `lem:rooted-transfer` and `thm:rooted-silver` fr
 | `TripleRepetition` | `RootedWord.tripleMap`, `triple_mem`, `triple_prec_iff` |
 | `PrefixDistances` | `wordPrec_iff_prefixDistances`, `source_prefixDistances`, `target_prefixDistances`, `isometric_prec_iff` |
 
-The latter two modules await compilation/audit.
+`PrefixDistances` and `PrefixSynchronisation` passed the audit at 3db64dab7a24cd4500c1713e592f975de9803be0. `TripleRepetition` has two local errors corrected, pending the next build.
+
+| Module | Interface |
+|---|---|
+| `MetricRelations` | `isometric_lex_iff`, `isometric_wordDelta`, `isometric_compatible_iff` |
+| `LevelTransport` | `absoluteLevelEquiv`, `cutLevelMap_bijective`, `cutLevelIso` |
+| `InterestingTransport` | `skipped_not_interesting`, `copied_interesting_iff`, `interesting_image_iff` |
+
+The three latter modules await compilation/audit; the exact compressed-word identity is still to be connected.
