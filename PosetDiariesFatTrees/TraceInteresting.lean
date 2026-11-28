@@ -27,20 +27,23 @@ theorem traceStep_interesting_iff {S : Set Word} (hc : PairwiseCompatible S)
   | none =>
     exact ⟨fun hi => False.elim (h hi),fun hn => False.elim (hn rfl)⟩
   | some k =>
-    refine ⟨fun _ h' => by cases h',fun _ => ?_⟩
-    cases k with
-    | leaf =>
-      by_contra hn
-      have hcard := boring_card hn
-      have hleaf := leafEvent_card (show leafEvent _ _ from h)
-      omega
-    | split =>
-      by_contra hn
-      have hcard := boring_card hn
-      have hsplit := splitEvent_card (show splitEvent _ _ from h)
-      omega
-    | newPerp => exact relationAt_interesting hc (Or.inl h)
-    | newPrec => exact relationAt_interesting hc (Or.inr h)
+    constructor
+    · intro _ h'
+      cases h'
+    · intro _
+      cases k with
+      | leaf =>
+        by_contra hn
+        have hcard := boring_card hn
+        have hleaf := leafEvent_card (show leafEvent _ _ from h)
+        omega
+      | split =>
+        by_contra hn
+        have hcard := boring_card hn
+        have hsplit := splitEvent_card (show splitEvent _ _ from h)
+        omega
+      | newPerp => exact relationAt_interesting hc (Or.inl h)
+      | newPrec => exact relationAt_interesting hc (Or.inr h)
 
 /-- Compressing one trace step either retains its new letter or
 deletes it, as indicated by the trace. This lemma avoids any appeal

@@ -672,3 +672,11 @@ rather than V until the new per-module audit reports the declarations.
 - New modules await compilation/audit. D2 remains open; no complete
   unit other than B5 promoted. Manual adversarial review only,
   not independent referee or local Lean execution.
+
+## Twenty-fourth joint batch: exact event letters and compression
+
+- Run 46183128174 at 6651649c16bfde46e3ce7586239802e69bd8f43b: the per-module audit ran, but StepTransport (dependent substitution and inverse-image simplification), TraceInteresting (Option constructor proof syntax), and BoringIntervals (dependent endpoint equality) failed to compile. Fix all three together; dependent modules were not built. No new obligation promoted to V.
+- StepRigidity: for two nonboring steps with commuting level isomorphisms, the cardinality change distinguishes leaf/split/relation. In a split, the unique parent with two children and their lexicographic order determine the letters. In a relation step the unique newly resolved pair is transported; its forward directed distance is 1 (new-perp) or 2 (new-prec). The parents then identify the designated pair and the level isomorphism transports the exact label formula. No event-label equality is assumed.
+- SynchronisedCompression joins the selected interval counts, isolation of the interesting step and the local letter comparison with the generic compression theorem. Each leaf's own interval contains exactly one interesting level, its actual target leaf length; therefore its final unfinished interval contains no retained coordinate. No separate finite maximal-leaf argument is needed for this endpoint.
+- The single rooted map has injectivity, exact coded-order reflection, rootwise containment in the original map and the relative-shape conclusion for all source families admitting the required traces. Target trace existence uses the external literal-diary subset theorem as an explicit premise. The manuscript's source hypotheses must still be translated into traces, compatibility must be linked to the cited diary facts, and the prefix-splicing clause must be formalized. D2 remains O in the original 36-unit ledger; the new conditional endpoint is written but not yet checked.
+- Manual adversarial proof review only. Local Lean and independent referee agents are unavailable in this environment. No new axiom or proof placeholder introduced.

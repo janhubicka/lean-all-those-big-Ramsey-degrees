@@ -184,3 +184,12 @@ at `44735147e04ada03d3398cf45f8e997441926890`.
 
 The new modules await verification. The external literal subdiary
 theorem is a premise of the subset endpoint, not an axiom.
+
+### Exact letters and relative compression
+
+| Module | Main interface |
+|---|---|
+| `StepRigidity` | `split_step_letters`, `RelationStepData`, `relation_step_letters`, `diary_step_letters` |
+| `SynchronisedCompression` | `Synchronised.J_injective`, `selected_interval_letter`, `selected_relativeShape`, `exists_rooted_compression` |
+
+The new endpoint recovers exact relative shapes for a single rooted map, uniformly over source families with literal traces. The external literal-diary subset theorem is an explicit premise of `exists_rooted_compression`. Source trace construction from the manuscript's hypotheses and the prefix-splicing conclusion still have to be connected. All new declarations await kernel checks. The three failures from run 46183128174 are repaired in the same batch.

@@ -73,7 +73,10 @@ theorem level_eq_childrenBy (S : Set Word) (n : Nat) :
       change w.take n ++ [letterAt w n] = w
       rw [letterAt_get w n h]
       exact hlast
-    exact ⟨x,letterAt w n,he.symm ▸ hw,he⟩
+    have hm : x.val ++ [letterAt w n] ∈ level S (n+1) := by
+      rw [he]
+      exact hw
+    exact ⟨x,letterAt w n,hm,he⟩
   · rintro ⟨x,c,h,rfl⟩
     exact h
 
@@ -133,9 +136,13 @@ theorem transport_leaf {S T : Set Word} {n m : Nat}
     have hh := (e.related_iff W U).mp (hr U.val U.property hn)
     simpa only [heq] using hh
   · rw [← childrenBy_leaf W']
-    apply e.transport_children h (fun x c => x ≠ W ∧ c = 1) _
+    apply e.transport_children h (fun x c => x ≠ W ∧ c = 1)
+      (fun x c => x ≠ W' ∧ c = 1)
     · intro x c
-      simp only [e.equiv.injective.eq_iff]
+      change (x ≠ W ∧ c = 1) ↔ (e.equiv x ≠ e.equiv W ∧ c = 1)
+      have heq : e.equiv x = e.equiv W ↔ x = W :=
+        ⟨e.equiv.injective,congrArg e.equiv⟩
+      rw [heq]
     · rw [childrenBy_leaf W]
       exact he
 
@@ -154,7 +161,9 @@ theorem transport_split {S T : Set Word} {n m : Nat}
     change ((x = W ∧ (c=1 ∨ c=2)) ∨ (x ≠ W ∧ c = splitLetter W.val x.val)) ↔
       ((e.equiv x = e.equiv W ∧ (c=1 ∨ c=2)) ∨
         (e.equiv x ≠ e.equiv W ∧ c = splitLetter (e.equiv W).val (e.equiv x).val))
-    simp only [e.splitLetter_eq W x,e.equiv.injective.eq_iff]
+    have heq : e.equiv x = e.equiv W ↔ x = W :=
+      ⟨e.equiv.injective,congrArg e.equiv⟩
+    rw [e.splitLetter_eq W x,heq]
   · rw [childrenBy_split W]
     exact he
 

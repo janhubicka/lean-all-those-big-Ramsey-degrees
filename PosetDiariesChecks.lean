@@ -358,3 +358,15 @@ import PosetDiariesFatTrees
 -- audit-module: PosetDiariesFatTrees.BoringIntervals
 #print axioms PosetDiariesFatTrees.boring_interval_iso
 #print axioms PosetDiariesFatTrees.isolate_interesting_step
+
+-- audit-module: PosetDiariesFatTrees.StepRigidity
+#print axioms PosetDiariesFatTrees.split_step_letters
+#print axioms PosetDiariesFatTrees.relationStepData_of_event
+#print axioms PosetDiariesFatTrees.relation_step_letters
+#print axioms PosetDiariesFatTrees.diary_step_letters
+
+-- audit-module: PosetDiariesFatTrees.SynchronisedCompression
+#print axioms PosetDiariesFatTrees.RootedWord.Synchronised.J_injective
+#print axioms PosetDiariesFatTrees.RootedWord.Synchronised.selected_interval_letter
+#print axioms PosetDiariesFatTrees.RootedWord.Synchronised.selected_relativeShape
+#print axioms PosetDiariesFatTrees.RootedWord.exists_rooted_compression

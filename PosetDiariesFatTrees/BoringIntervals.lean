@@ -53,8 +53,8 @@ theorem boring_between_iso (S : Set Word) {a b : Nat} (hab : a ≤ b)
     (h : ∀ i, a ≤ i → i < b → ¬ Interesting S i) :
     ∃ e : LevelIso (level S a) (level S b),
       ∀ x, e.equiv.symm x = levelAncestor S a b hab x := by
-  have he := boring_interval_iso S a (b-a) (fun i hi hj => h i hi (by omega))
-  simpa only [Nat.add_sub_of_le hab] using he
+  obtain ⟨m,rfl⟩ := Nat.exists_eq_add_of_le hab
+  exact boring_interval_iso S a m h
 
 /-- The ancestor maps commute after isolating the sole interesting
 step, even if there are arbitrarily many boring coordinates before

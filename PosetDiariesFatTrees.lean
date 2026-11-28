@@ -53,3 +53,6 @@ import PosetDiariesFatTrees.StepTransport
 import PosetDiariesFatTrees.AmbientTrace
 import PosetDiariesFatTrees.DiaryTrace
 import PosetDiariesFatTrees.BoringIntervals
+
+import PosetDiariesFatTrees.StepRigidity
+import PosetDiariesFatTrees.SynchronisedCompression
