@@ -11,11 +11,11 @@ close that premise. The status of imported declarations is audited separately.
 |---|---:|---:|---:|
 | A. Ternary words and boring extensions | 4/7 (57.1%) | 0/7 | 7 |
 | B. Diaries and shape maps | 1/6 (16.7%) | 0/6 | 6 |
-| C. Rooted successor monoid and fat images | 0/6 | 0/6 | 6 |
+| C. Rooted successor monoid and fat images | 1/6 (16.7%) | 0/6 | 6 |
 | D. Synchronisation and unrooted Ramsey | 0/5 | 0/5 | 5 |
 | E. Generic poset and type-complete levels | 0/5 | 0/5 | 5 |
 | F. Copy space and abstract Ellentuck | 0/7 | 0/7 | 7 |
-| **Overall** | **5/36 (13.9%)** | **0/36 (0%)** | **36** |
+| **Overall** | **6/36 (16.7%)** | **0/36 (0%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -34,7 +34,7 @@ close that premise. The status of imported declarations is audited separately.
 | B4 | O | lem:lift(1): shape preservation under ambient maps |
 | B5 | O | lem:lift(2): extension of rooted equal-shape maps |
 | B6 | O | cited poset-diary representation and relative embedding-type bridge |
-| C1 | O | def:stree: rooted forest, levels, successor operation |
+| C1 | I | def:stree: rooted forest, levels, successor operation |
 | C2 | O | prop:monoid: insertion maps and closed monoid M1 |
 | C3 | O | prop:monoid: M2 skip decomposition |
 | C4 | O | prop:monoid: M3 duplication |
@@ -104,3 +104,27 @@ referee agent was available; the checks above are manual review obligations.
 
 The first full build was started on fbcd87055fd5ca2720e56e0df1ced84cfce9909b.
 This batch is unverified; do not promote any proof until exact-head CI and audit.
+
+## Third joint batch
+
+- CI 46166446103: upstream modules built, local WordDistance failed at
+  the coordinate lower bound (stuck OrderBot metavariable in Finset.le_sup).
+  The finite set and coordinate function are now explicit. No axiom audit ran.
+- A5–A7: LevelPairs formalizes the distance-pair classification, compatible
+  pair invariants, and the pairwise iff for non-expansive appending. These
+  remain open at the obligation level until the list-word/finite-level bridge,
+  lex order and full boring-level definition are connected.
+- C1: RootedWords now identifies the finite-root suffix forest with the
+  absolute cone, preserving prefix order and relative height. Written, pending
+  check.
+- Synchronisation D2: its statement must allow boring source levels (the
+  applications use F[E] and F[S], not just diaries). In each such interval
+  the endpoint level structures agree; without a leaf or splitting, no new
+  relation can appear, so no interesting level occurs. General conclusion
+  is equality of relative embedding types, not the original uncompressed word.
+- The full-level claim in lem:lift(2) is not an instance of its compatible
+  antichain hypothesis; it is unnecessary for the stated main theorems and
+  needs a separate argument or removal.
+- CI caches the resolved package/build directory even after a local proof
+  failure, to avoid recompiling the unchanged successor and Ramsey-space
+  dependencies in every batch. No mathematical validation status upgraded.

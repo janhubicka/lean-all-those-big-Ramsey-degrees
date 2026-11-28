@@ -40,3 +40,12 @@ import Mathlib.ModelTheory.Order
 #print axioms PosetDiariesFatTrees.OneType.extensionOrder
 #print axioms PosetDiariesFatTrees.OneType.ofPoint
 #check PosetDiariesFatTrees.OneType.OnePointExtensionProperty
+
+#print axioms PosetDiariesFatTrees.delta_eq_two_iff
+#print axioms PosetDiariesFatTrees.levelCompatible_iff_delta
+#print axioms PosetDiariesFatTrees.levelPrec_iff_delta
+#print axioms PosetDiariesFatTrees.compatible_pair_cases
+#print axioms PosetDiariesFatTrees.compatible_pair_invariants
+#print axioms PosetDiariesFatTrees.boring_pair_iff
+#print axioms PosetDiariesFatTrees.RootedWord.absolute_prefix
+#print axioms PosetDiariesFatTrees.rootedConeEquiv

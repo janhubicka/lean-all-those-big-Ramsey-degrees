@@ -18,6 +18,8 @@ CI uses a single job and cached mathlib; do not push per lemma. See [validation 
 | `PosetDiariesFatTrees.Upstream` | targeted imports of the external finite/Borel successor and abstract Ellentuck theorems and mathlib order-language API |
 | `PosetDiariesChecks.lean` | source and upstream declaration dependency audit |
 | `WordOrder` | `Word`, `wordPrec`, `wordLE`, `codedWordOrder`, `wordPrec_take_right/left`, `coordLE`, `compatible`, `lexLT` |
+| `LevelPairs` | `levelCompatible_iff_delta`, `compatible_pair_cases`, `compatible_pair_invariants`, `boring_pair_iff` |
+| `RootedWords` | `rootedConeEquiv`, `RootedWord.absolute_prefix`, absolute-word length |
 | `AppendDistance` | `delta_snoc`, `delta_snoc_eq_iff`, `delta_snoc_nonexpansive` |
 | `DiaryEvents` | `prefixClosure`, `level`, four event predicates, `IsDiary` |
 | `RootedTree` | `RootedWord`, prefix partial order, `LevelTree`, `sTree` |

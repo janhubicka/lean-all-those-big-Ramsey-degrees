@@ -16,7 +16,8 @@ def delta {n : Nat} (u v : LevelWord n) : Nat :=
 theorem coordinate_le_delta {n : Nat} (u v : LevelWord n) (i : Fin n) :
     (v i).val - (u i).val ≤ delta u v := by
   unfold delta
-  exact Finset.le_sup (Finset.mem_univ i)
+  exact Finset.le_sup (s := Finset.univ)
+    (f := fun j : Fin n => (v j).val - (u j).val) (Finset.mem_univ i)
 
 theorem delta_self {n : Nat} (u : LevelWord n) : delta u u = 0 := by
   apply Nat.le_antisymm

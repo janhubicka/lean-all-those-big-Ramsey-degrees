@@ -27,7 +27,8 @@ jobs:
           set -euo pipefail
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
+        id: lean-cache
         with:
           path: |
             .lake
@@ -36,11 +37,13 @@ jobs:
           restore-keys: |
             poset-lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Resolve pinned dependencies
+        id: resolve
         run: |
           set -euo pipefail
           lean --version
           if [ ! -f lake-manifest.json ]; then lake update; fi
       - name: Get mathlib cache
+        id: mathlib-cache
         run: lake exe cache get
       - name: Build poset-diaries target
         run: lake build PosetDiariesFatTrees
@@ -63,6 +66,13 @@ jobs:
               unexpected = {a.strip() for a in axioms.split(",") if a.strip()} - allowed
               assert not unexpected, unexpected
           PY
+      - uses: actions/cache/save@v4
+        if: always() && steps.resolve.outcome == 'success' && steps.mathlib-cache.outcome == 'success' && steps.lean-cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            .lake
+            lake-manifest.json
+          key: ${{ steps.lean-cache.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

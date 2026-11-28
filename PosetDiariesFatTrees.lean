@@ -1,6 +1,6 @@
 import PosetDiariesFatTrees.BoringExtension
-import PosetDiariesFatTrees.AppendDistance
+import PosetDiariesFatTrees.LevelPairs
 import PosetDiariesFatTrees.DiaryEvents
-import PosetDiariesFatTrees.RootedTree
+import PosetDiariesFatTrees.RootedWords
 import PosetDiariesFatTrees.OneTypes
 import PosetDiariesFatTrees.Upstream
