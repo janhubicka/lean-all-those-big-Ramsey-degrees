@@ -17,7 +17,12 @@ CI uses a single job and cached mathlib; do not push per lemma. See [validation 
 | `PosetDiariesFatTrees.BoringExtension` | `extensionNat`, `extensionNat_agrees`, `extensionNat_nonexpansive`, `exists_nonexpansive_extension` |
 | `PosetDiariesFatTrees.Upstream` | targeted imports of the external finite/Borel successor and abstract Ellentuck theorems and mathlib order-language API |
 | `PosetDiariesChecks.lean` | source and upstream declaration dependency audit |
-| Planned WordOrder / Diaries | prefix, word partial order, compatibility, diary events, shape deletion |
+| `WordOrder` | `Word`, `wordPrec`, `wordLE`, `codedWordOrder`, `wordPrec_take_right/left`, `coordLE`, `compatible`, `lexLT` |
+| `AppendDistance` | `delta_snoc`, `delta_snoc_eq_iff`, `delta_snoc_nonexpansive` |
+| `DiaryEvents` | `prefixClosure`, `level`, four event predicates, `IsDiary` |
+| `RootedTree` | `RootedWord`, prefix partial order, `LevelTree`, `sTree` |
+| `OneTypes` | `OneType`, `extensionOrder`, `ofPoint`, `Realizes`, `OnePointExtensionProperty` |
+| Planned Shapes | interesting levels, shape deletion and lifting |
 | Planned RootedMonoid / Synchronisation | concrete `STree`, `SMTree`, lifting and rooted synchronisation |
 | Planned TypeComplete / RootedAmalgamation | finite types, existence and hereditary completeness, bounding words |
 | Planned CopySpace / Ramsey | concrete approximations, A1–A4, closedness, finite/Borel and Ellentuck endpoints |

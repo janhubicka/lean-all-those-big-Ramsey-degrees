@@ -9,13 +9,13 @@ close that premise. The status of imported declarations is audited separately.
 
 | Track | Implemented | Verified | Units |
 |---|---:|---:|---:|
-| A. Ternary words and boring extensions | 2/7 (28.6%) | 0/7 | 7 |
-| B. Diaries and shape maps | 0/6 | 0/6 | 6 |
+| A. Ternary words and boring extensions | 4/7 (57.1%) | 0/7 | 7 |
+| B. Diaries and shape maps | 1/6 (16.7%) | 0/6 | 6 |
 | C. Rooted successor monoid and fat images | 0/6 | 0/6 | 6 |
 | D. Synchronisation and unrooted Ramsey | 0/5 | 0/5 | 5 |
 | E. Generic poset and type-complete levels | 0/5 | 0/5 | 5 |
 | F. Copy space and abstract Ellentuck | 0/7 | 0/7 | 7 |
-| **Overall** | **2/36 (5.6%)** | **0/36 (0%)** | **36** |
+| **Overall** | **5/36 (13.9%)** | **0/36 (0%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -23,12 +23,12 @@ close that premise. The status of imported declarations is audited separately.
 |---|---|---|
 | A1 | I | def:delta: finite level distance, zero/triangle/bound |
 | A2 | I | lem:extend: clipped minimum extension, including empty domain |
-| A3 | O | def:word-prec and eq:short-word: order laws, prefix truncation |
-| A4 | O | def:word-elt, def:comp: coordinate order and compatibility |
+| A3 | I | def:word-prec and eq:short-word: order laws, prefix truncation |
+| A4 | I | def:word-elt, def:comp: coordinate order and compatibility |
 | A5 | O | prop:orders: linear extensions, mixed transitivity, compatible cases |
 | A6 | O | eq:delta-iso: append isometry and pair distance classification |
 | A7 | O | lem:boring and rem:polymorphism: exact equivalence on compatible sets; clarify full-level wording |
-| B1 | O | def:posetdiary: exact four diary events |
+| B1 | I | def:posetdiary: exact four diary events |
 | B2 | O | def:interesting: interesting levels and shape deletion |
 | B3 | O | shape maps, uniqueness, embeddings and composition |
 | B4 | O | lem:lift(1): shape preservation under ambient maps |
@@ -91,3 +91,16 @@ the actual commit and audit output.
 
 Initial status: implementation only, no successful build. No separate
 referee agent was available; the checks above are manual review obligations.
+
+## Second joint implementation batch
+
+- A3: coded order, transitivity/antisymmetry, both short-word truncation equivalences.
+- A4: coordinate order and compatibility/relatedness definitions.
+- A5 (partial, still O): mixed transitivity and lex extension proved for the named relations; remaining compatible pair classification and exact level-order packaging.
+- A6 (partial, still O): exact append-distance identity and non-expansive isometry; remaining compatible pair classification.
+- B1: four diary events, prefix closure and exact-one event definition.
+- C1 (partial, still O): full generic finite-root suffix forest and STree instance written; still need the equivalence with the manuscript's absolute words.
+- E1 (partial, still O): the pair-of-sets type interface, actual one-point partial order, type of a point and one-point extension predicate; still need converse representation and countable generic-poset bridge.
+
+The first full build was started on fbcd87055fd5ca2720e56e0df1ced84cfce9909b.
+This batch is unverified; do not promote any proof until exact-head CI and audit.

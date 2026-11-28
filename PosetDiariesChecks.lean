@@ -21,3 +21,22 @@ import Mathlib.ModelTheory.Order
 #check FirstOrder.Language.partialOrderTheory
 #check FirstOrder.Language.IsFraisseLimit
 #check FirstOrder.Language.IsUltrahomogeneous.extend_embedding
+
+#print axioms PosetDiariesFatTrees.wordPrec_trans
+#print axioms PosetDiariesFatTrees.wordLE_antisymm
+#print axioms PosetDiariesFatTrees.codedWordOrder
+#print axioms PosetDiariesFatTrees.wordPrec_take_right
+#print axioms PosetDiariesFatTrees.wordPrec_take_left
+#print axioms PosetDiariesFatTrees.coordLE_antisymm
+#print axioms PosetDiariesFatTrees.wordPrec_coordLE_trans
+#print axioms PosetDiariesFatTrees.coordLE_wordPrec_trans
+#print axioms PosetDiariesFatTrees.wordPrec_lexLT
+#print axioms PosetDiariesFatTrees.coordLE_lex_or_eq
+#print axioms PosetDiariesFatTrees.compatible_prec_coordLE
+#print axioms PosetDiariesFatTrees.delta_snoc
+#print axioms PosetDiariesFatTrees.delta_snoc_nonexpansive
+#print axioms PosetDiariesFatTrees.IsDiary
+#print axioms PosetDiariesFatTrees.RootedWord.sTree
+#print axioms PosetDiariesFatTrees.OneType.extensionOrder
+#print axioms PosetDiariesFatTrees.OneType.ofPoint
+#check PosetDiariesFatTrees.OneType.OnePointExtensionProperty
