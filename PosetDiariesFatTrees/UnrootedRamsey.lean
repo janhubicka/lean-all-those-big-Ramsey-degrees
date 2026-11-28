@@ -195,17 +195,14 @@ theorem pullback_shapeInto {E S Y : Set Word}
     · rintro ⟨_,⟨x,rfl⟩,rfl⟩
       refine ⟨q.val x,⟨x,rfl⟩,?_⟩
       rw [← hf x,h.property.1 (f x)]
-      rfl
     · rintro ⟨_,⟨x,rfl⟩,rfl⟩
       refine ⟨g x,⟨x,rfl⟩,?_⟩
       rw [← hf x,h.property.1 (f x)]
-      rfl
   have hg : ShapePreserving E g := by
     intro x
     rw [shape_subset_transfer hcS hU (g x) ⟨x,rfl⟩,he]
     have hx : shape S (g x) = shape (Set.range h.val) (q.val x) := by
       rw [← hf x,h.property.1 (f x)]
-      rfl
     rw [hx,← shape_subset_transfer (range_compatible hcY h) hV (q.val x) ⟨x,rfl⟩]
     exact q.property.1 x
   exact ⟨⟨g,hg,fun x => (f x).property⟩,hf⟩
@@ -237,6 +234,7 @@ theorem parameter_cone {E S Y : Set Word}
     exact he x
   change (F.map (G (unrootedNode x.val))).absolute = _
   rw [hh]
+  rfl
 
 def widenTarget {E Y Z : Set Word} (h : Y ⊆ Z) (g : ShapeInto E Y) : ShapeInto E Z :=
   ⟨g.val,g.property.1,fun x => h (g.property.2 x)⟩

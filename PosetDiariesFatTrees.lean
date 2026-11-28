@@ -112,3 +112,10 @@ import PosetDiariesFatTrees.DiaryCompatibility
 import PosetDiariesFatTrees.CompressionReflection
 import PosetDiariesFatTrees.LevelStructure
 import PosetDiariesFatTrees.RootedTraceSource
+
+import PosetDiariesFatTrees.CompatibilityBasics
+import PosetDiariesFatTrees.BoringPairRelations
+import PosetDiariesFatTrees.GeneralPairCompression
+import PosetDiariesFatTrees.GeneralRecompression
+import PosetDiariesFatTrees.GeneralShapeMaps
+import PosetDiariesFatTrees.MainTheorem

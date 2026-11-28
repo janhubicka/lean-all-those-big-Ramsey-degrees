@@ -1,6 +1,6 @@
 import PosetDiariesFatTrees.AssembledDiary
 import PosetDiariesFatTrees.DoubledTypes
-import PosetDiariesFatTrees.CopyEllentuck
+import PosetDiariesFatTrees.CopyAmalgamationAxioms
 
 /-! The doubled coding and coherent diary refinement produce a
 type-complete base. Repetition of every one-point type gives the
@@ -128,7 +128,9 @@ theorem refined_gap (hP : OnePointExtensionProperty P) (i : Nat) :
   have hp := refined_postLeaf_prefix_eq e (Nat.lt_succ_self i)
     (lt_trans (Nat.lt_succ_self i) hk) (fun a ha => ht a (by omega))
   rw [he,List.take_of_length_le le_rfl] at hp
-  have hpre : refined e (i+1) <+: refined e k := hp.symm ▸ List.take_prefix _ _
+  have hpre : refined e (i+1) <+: refined e k := by
+    rw [hp]
+    exact List.take_prefix _ _
   have hEq := imageLeaf_prefixAntichain (doubled_source e) _ ⟨i+1,rfl⟩ _ ⟨k,rfl⟩ hpre
   have hEq' := refined_injective e hEq
   omega
@@ -205,14 +207,5 @@ theorem exists_typeComplete_base :
     ∃ s : Nat → Word, ∃ X₀ : Copy s, DiaryBase s := by
   exact ⟨refined GenericPoset.enumeration,refined_basePoint GenericPoset.enumeration,
     refined_base GenericPoset.enumeration GenericPoset.extensionProperty⟩
-
-/-- End-to-end existence version of the manuscript's main theorem.
-This depends only on the concrete construction and the imported
-abstract Ellentuck theorem. -/
-theorem exists_poset_diary_ramsey_space :
-    ∃ s : Nat → Word, ∃ X₀ : Copy s,
-      DiaryBase s ∧ RamseySpace.IsTopologicalRamseySpaceTextbook (S := Sys X₀) := by
-  obtain ⟨s,X₀,h⟩ := exists_typeComplete_base
-  exact ⟨s,X₀,h,ellentuck_of_compatible_base X₀ h⟩
 
 end PosetDiariesFatTrees.DoubledCode

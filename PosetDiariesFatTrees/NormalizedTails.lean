@@ -63,8 +63,10 @@ theorem lift_normalized (hl : ∀ a ∈ A, a.length = l)
   have hshape (z : S) :
       relativeShape (targetWords g) l (g z).absolute = z.val.absolute := by
     rw [hT,← normalized_absolute hl T (g z),(hg z).2]
-  have hr (z : S) : (g z).root = z.val.root :=
-    congrArg (fun x : RootedWord A => x.root) (hg z).2
+  have hr (z : S) : (g z).root = z.val.root := by
+    have he : (normalizedNode T l (g z)).root = z.val.root :=
+      congrArg (fun x : RootedWord A => x.root) (hg z).2
+    exact he
   obtain ⟨G,hG,hagree⟩ := lift_compressed g hl hshape hr (by rwa [hT])
   refine ⟨G,hG,?_⟩
   intro x hx

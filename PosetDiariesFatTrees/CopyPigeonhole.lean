@@ -115,7 +115,8 @@ theorem pigeonhole_of_transfer {n d : Nat} {a : (Sys X₀).Approx n}
     change approx (n+1) X = b at hb
     rw [hb] at he
     by_contra hn
-    simp [c,hn,h] at he
+    simp [c,hn] at he
+    exact he h
   · right
     apply Set.disjoint_left.mpr
     rintro b ⟨X,hX,hb⟩ hbO
@@ -123,6 +124,7 @@ theorem pigeonhole_of_transfer {n d : Nat} {a : (Sys X₀).Approx n}
     change c (approx (n+1) X) = c (approx (n+1) Q) at he
     change approx (n+1) X = b at hb
     rw [hb] at he
-    simp [c,hbO,h] at he
+    simp [c,hbO] at he
+    exact h he
 
 end PosetDiariesFatTrees.CopySpace

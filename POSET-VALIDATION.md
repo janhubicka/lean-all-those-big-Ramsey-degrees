@@ -10,12 +10,12 @@ close that premise. The status of imported declarations is audited separately.
 | Track | Implemented | Verified | Units |
 |---|---:|---:|---:|
 | A. Ternary words and boring extensions | 7/7 (100%) | 5/7 (71.4%) | 7 |
-| B. Diaries and shape maps | 5/6 (83.3%) | 4/6 (66.7%) | 6 |
+| B. Diaries and shape maps | 6/6 (100%) | 4/6 (66.7%) | 6 |
 | C. Rooted successor monoid and fat images | 6/6 (100%) | 5/6 (83.3%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 5/5 (100%) | 1/5 (20.0%) | 5 |
-| E. Generic poset and type-complete levels | 5/5 (100%) | 3/5 (60.0%) | 5 |
+| E. Generic poset and type-complete levels | 5/5 (100%) | 4/5 (80.0%) | 5 |
 | F. Copy space and abstract Ellentuck | 7/7 (100%) | 5/7 (71.4%) | 7 |
-| **Overall** | **35/36 (97.2%)** | **23/36 (63.9%)** | **36** |
+| **Overall** | **36/36 (100%)** | **24/36 (66.7%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -30,7 +30,7 @@ close that premise. The status of imported declarations is audited separately.
 | A7 | I | lem:boring and rem:polymorphism: exact equivalence on compatible sets; clarify full-level wording |
 | B1 | V | def:posetdiary: exact four diary events |
 | B2 | V | def:interesting: interesting levels and shape deletion |
-| B3 | O | shape maps, uniqueness, embeddings and composition |
+| B3 | I | shape maps, uniqueness, embeddings and composition |
 | B4 | V | lem:lift(1): shape preservation under ambient maps |
 | B5 | V | lem:lift(2): extension of rooted equal-shape maps |
 | B6 | I | cited poset-diary representation and relative embedding-type bridge |
@@ -45,7 +45,7 @@ close that premise. The status of imported declarations is audited separately.
 | D3 | I | finite colour transfer, thm:unrooted(1) |
 | D4 | I | Borel continuity and all-copy factorization |
 | D5 | I | thm:unrooted(2): Souslin-measurable colouring (literal diary hypotheses) |
-| E1 | I | generic poset: one-point types, countability and extension property |
+| E1 | V | generic poset: one-point types, countability and extension property |
 | E2 | I | prop:complete: construct a type-complete diary (including cited construction) |
 | E3 | V | lem:hereditary: type-complete levels of copies |
 | E4 | V | lem:word-amalg(1): rooted universality fixing finite leaves |
@@ -773,3 +773,12 @@ rather than V until the new per-module audit reports the declarations.
 - LevelStructure packages the two level partial orders, lex totality and extensions, mixed laws via the existing WordOrder lemmas, and the three disjoint compatible cases (A5 I). It proves the literal set-level boring-extension criterion (A7 I), the equivalence with polymorphisms of the directed reflexive path, and the full-level converse: each coordinatewise unit-step pair is compatible, and boring preserves its two distances, forcing preservation of the path. Conversely non-expansive append preserves all relations and compatibility for arbitrary pairs, including incompatible pairs, by retaining any old witness of strict comparison and reflecting a new terminal extreme witness to an old coordinate.
 - RootedTraceSource derives compatibility and the literal trace from the manuscript's source conditions, including the last singleton and empty levels. rooted_synchronisation has the actual target diary-type and root hypotheses, no extra compatibility premise. splice_full_conclusion derives all lower prefix levels, fixed short leaves, absence of a leaf at the cut, the interesting-level decomposition, and exact full shape type after replacing the tail. D2 I. The unrooted Ramsey endpoints now have the literal diary assumptions. Same-target replacement calls rooted_universality directly, so the independent rooted Ramsey proof does not even use the protected word amalgamation construction in the identical-target case.
 - 35/36 implemented (97.2%), 23/36 verified (63.9%). These are proof code counts, not full kernel verification; the new interfaces are uncompiled. The remaining open implementation is general shape preservation/composition for arbitrary incompatible word families. Manual adversarial review only, no independent referee agents/local Lean. One joint push.
+
+## Thirty-sixth joint batch: unrestricted compression and general shape maps
+
+- Run 46197787525 at d0bfc36b5daa3c93a68672838a5bdd55ffd6b8f7: GenericPoset, DoubledCode, DoubledTypes, DiaryCompatibility and SouslinTransfer compiled and passed their exact-head allowed-axiom checks. GenericPoset.extensionProperty proves the countable generic poset without an additional existence premise; promote E1. The doubled coding and even-level cardinalities, compatibility of literal diaries, and fat-tree continuity/Souslin homogeneity are checked, but their complete downstream obligations E2/B6/C6 remain pending. Four failing modules: CompressionReflection (explicit symm-equivalence projections and incorrect namespace), UnrootedRamsey (three redundant rfl and one missing rfl), CopyPigeonhole (explicit contradiction after simp), NormalizedTails (typed projection of normalized node). Repairs included.
+- GeneralPairCompression proves the exact relation invariant at every common prefix cut, even on incompatible pairs. Strict order after appending is old strict order or a new extreme with coordinatewise ordered parents. The compatible case recovers both distances from the invariant; in the incompatible case incompatibility persists under prefix extension. BoringPairRelations separates the natural parent isomorphism consequences from the diary-specific compatibility result. CompressionReflection uses the new general pair lemma as a short corollary, removing its duplicated inductive argument.
+- GeneralRecompression counts retained levels before each cut, identifies the exact image of every restricted prefix level, gives the corresponding LevelIso and shows a skipped level of the original family remains skipped in any subfamily. At retained levels both level isomorphisms and new incompatibility (using the actual parent map), as well as leaf occurrence, agree. An induction on the prefix length yields general_shape_subset_transfer. GeneralShapeMaps proves the prefix, lex, strict coded-order, and oriented compatibility equivalences at arbitrary word lengths, and general_comp for unrestricted shape maps. The existing injectivity, length and unique-range theorems complete B3 at the proof-code level. B3 I; no new V until kernel checks.
+- TypeCompleteBase is decoupled from the final Ellentuck proof; MainTheorem imports the existence construction and CopyEllentuck and retains the same public existential endpoint name. This makes E2 build independently of remaining A4 elaboration work. README and audit grouping updated.
+- CI audit overhead: the previous workflow started Lean once per compiled module (over 100). The batched audit starts one invocation per 12, parses each expected declaration and checks the unchanged allowed axiom set; any error, missing name or disallowed axiom triggers isolated per-module retries. Modules with #check are always isolated. No relaxation of the clean local build or placeholder check. This implementation has not yet run on CI.
+- 36/36 implemented (100%), 24/36 verified (66.7%). The last implementation milestone is complete at the source-code level, not a theorem-verification claim. There are 12 unverified obligations and potential elaboration failures in the new proofs. Manual review only; independent referees/local Lean unavailable. One large joint commit.

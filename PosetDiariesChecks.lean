@@ -626,7 +626,6 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.DoubledCode.refined_typeComplete
 #print axioms PosetDiariesFatTrees.DoubledCode.refined_base
 #print axioms PosetDiariesFatTrees.DoubledCode.exists_typeComplete_base
-#print axioms PosetDiariesFatTrees.DoubledCode.exists_poset_diary_ramsey_space
 
 -- audit-module: PosetDiariesFatTrees.SouslinTransfer
 #print axioms PosetDiariesFatTrees.SouslinMeasurable.minimal
@@ -669,8 +668,6 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.diary_compatible
 
 -- audit-module: PosetDiariesFatTrees.CompressionReflection
-#print axioms PosetDiariesFatTrees.boring_pair_preserved
-#print axioms PosetDiariesFatTrees.boring_pair_distance
 #print axioms PosetDiariesFatTrees.compressed_lex_at_cut
 #print axioms PosetDiariesFatTrees.compressed_cut_reflect
 #print axioms PosetDiariesFatTrees.shapeType_compatible_iff
@@ -697,3 +694,41 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.RootedWord.rooted_synchronisation
 #print axioms PosetDiariesFatTrees.CodedPoset.splice_type_of_relative
 #print axioms PosetDiariesFatTrees.CodedPoset.splice_full_conclusion
+
+-- audit-module: PosetDiariesFatTrees.CompatibilityBasics
+#print axioms PosetDiariesFatTrees.compatible_self
+#print axioms PosetDiariesFatTrees.compatible_of_commonCut
+#print axioms PosetDiariesFatTrees.family_compatible_of_levels
+
+-- audit-module: PosetDiariesFatTrees.BoringPairRelations
+#print axioms PosetDiariesFatTrees.boring_pair_preserved
+#print axioms PosetDiariesFatTrees.boring_pair_distance
+
+-- audit-module: PosetDiariesFatTrees.GeneralPairCompression
+#print axioms PosetDiariesFatTrees.PairRelations.distance
+#print axioms PosetDiariesFatTrees.PairRelations.append
+#print axioms PosetDiariesFatTrees.boring_relations
+#print axioms PosetDiariesFatTrees.compressed_relations_at_cut
+#print axioms PosetDiariesFatTrees.compressed_level_relations
+
+-- audit-module: PosetDiariesFatTrees.GeneralRecompression
+#print axioms PosetDiariesFatTrees.shape_length_eq_height
+#print axioms PosetDiariesFatTrees.level_compression_image
+#print axioms PosetDiariesFatTrees.compressedLevelIso
+#print axioms PosetDiariesFatTrees.boring_subset
+#print axioms PosetDiariesFatTrees.interesting_at_compressionHeight
+#print axioms PosetDiariesFatTrees.general_shape_subset_transfer
+
+-- audit-module: PosetDiariesFatTrees.GeneralShapeMaps
+#print axioms PosetDiariesFatTrees.shape_general_prefix_iff
+#print axioms PosetDiariesFatTrees.shape_general_prec_iff
+#print axioms PosetDiariesFatTrees.shape_general_compatible_iff
+#print axioms PosetDiariesFatTrees.shape_general_lex_iff
+#print axioms PosetDiariesFatTrees.ShapePreserving.general_prec_iff
+#print axioms PosetDiariesFatTrees.ShapePreserving.general_prefix_iff
+#print axioms PosetDiariesFatTrees.ShapePreserving.general_lex_iff
+#print axioms PosetDiariesFatTrees.ShapePreserving.general_compatible_iff
+#print axioms PosetDiariesFatTrees.ShapePreserving.general_comp
+
+-- audit-module: PosetDiariesFatTrees.MainTheorem
+#print axioms PosetDiariesFatTrees.DoubledCode.exists_poset_diary_ramsey_space
