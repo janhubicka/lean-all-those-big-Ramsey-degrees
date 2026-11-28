@@ -91,3 +91,8 @@ import PosetDiariesFatTrees
 #check FirstOrder.Language.partialOrderTheory
 #check FirstOrder.Language.IsFraisseLimit
 #check FirstOrder.Language.IsUltrahomogeneous.extend_embedding
+
+-- audit-module: PosetDiariesFatTrees.SandwichExtension
+#print axioms PosetDiariesFatTrees.OneType.relations_from_bounds
+#print axioms PosetDiariesFatTrees.OneType.fresh_from_bounds
+#print axioms PosetDiariesFatTrees.OneType.realize_over_bounded_domain

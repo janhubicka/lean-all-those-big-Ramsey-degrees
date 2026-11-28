@@ -186,3 +186,21 @@ dependent Fin.snoc API to be specified explicitly; the correction is now
 applied in all three affected local modules. A1 and A2 have compilation
 evidence on that earlier head, but their axiom audit did not run. Retain I
 rather than V until the new per-module audit reports the declarations.
+
+## Sixth joint batch
+
+- Run 46167753211 at d02568b883777fd11a6157b746050fb4e35d9162 compiled
+  WordOrder, DiaryEvents, WordBlocks and Shapes (in addition to the earlier
+  WordDistance/BoringExtension compilation evidence). A1–A4, B1, B2 now
+  have compile evidence; no module-level axiom report on this head.
+- Corrected RootedTree prefix induction (shadowed hypotheses), explicit
+  length of the intermediate cut, and finite-level extensionality.
+- Corrected OneTypes.ofExtension to use the supplied partial order explicitly
+  rather than typeclass inference for the sum's unrelated default order.
+- E5: SandwichExtension implements finite control over an arbitrary old
+  embedded domain. It deduces both directions of every comparison and
+  freshness of the new image from finitely many constraints, using the
+  one-point extension property on the finite image. The actual countable
+  construction and word-specific witnesses still need to be connected.
+- No new completed obligation is counted for the partial E5 implementation.
+- Manuscript mixed-transitivity correction: 737df4371618481171989b62651d94f672943cb4.

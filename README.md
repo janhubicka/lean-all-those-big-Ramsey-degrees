@@ -19,6 +19,7 @@ CI uses a single job and cached mathlib; do not push per lemma. See [validation 
 | `PosetDiariesChecks.lean` | source and upstream declaration dependency audit |
 | `WordOrder` | `Word`, `wordPrec`, `wordLE`, `codedWordOrder`, `wordPrec_take_right/left`, `coordLE`, `compatible`, `lexLT` |
 | `WordMetric` | list/tuple distance agreement, projection, `compatible_lex_pair_cases`, and identity/composition/fusion of `RootedWord.isometricMaps` |
+| `SandwichExtension` | `OneType.HasBounds`, `relations_from_bounds`, `fresh_from_bounds`, `realize_over_bounded_domain` (finite control of infinite domain) |
 | `TypeTransfer` | `OneType.imageType`, `realize_over_embedding`, `extend_finite_embedding` |
 | `LevelBridge` | finite-coordinate/list comparison and `boring_word_pair_iff` |
 | `WordBlocks` | `wordPrec_append_iff`, `rooted_framed_prec_iff`, `block_sandwich` |

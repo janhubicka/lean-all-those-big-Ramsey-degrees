@@ -45,11 +45,11 @@ theorem prefix_commonPrefix {u v w : Word} (hu : w <+: u) (hv : w <+: v) :
       cases v with
       | nil => simp at hv
       | cons c v =>
-        obtain ⟨hab, hu⟩ := List.cons_prefix_cons.mp hu
-        obtain ⟨hac, hv⟩ := List.cons_prefix_cons.mp hv
+        obtain ⟨hab, hpu⟩ := List.cons_prefix_cons.mp hu
+        obtain ⟨hac, hpv⟩ := List.cons_prefix_cons.mp hv
         subst b
         subst c
-        simp [commonPrefix, ih hu hv]
+        simp [commonPrefix, ih hpu hpv]
 
 @[ext] structure RootedWord (R : Type*) where
   root : R
@@ -91,11 +91,12 @@ theorem cover_length {a b : RootedWord R} (h : a ⋖ b) :
   by_contra he
   have hn : a.tail.length + 1 < b.tail.length := by omega
   let c := cut b (a.tail.length + 1)
-  have hc := cut_length b (n := a.tail.length + 1) hn.le
+  have hc : c.tail.length = a.tail.length + 1 :=
+    cut_length b (n := a.tail.length + 1) hn.le
   have hac : a ≤ c := by
     refine ⟨(le_iff.mp h.lt.le).1, ?_⟩
     exact List.prefix_of_prefix_length_le (le_iff.mp h.lt.le).2
-      (le_iff.mp (cut_le b (a.tail.length + 1))).2 (by omega)
+      (le_iff.mp (show c ≤ b from cut_le b _)).2 (by omega)
   have hcb : c ≤ b := cut_le b _
   have hac' : a < c := lt_of_le_of_ne hac (fun e => by
     have hh := congrArg (fun x : RootedWord R => x.tail.length) e
@@ -114,7 +115,9 @@ theorem level_finite [Finite R] (n : Nat) :
   change a.tail.length = n at ha
   let w : LevelWord n := fun i => a.tail[i.val]'(by have hi := i.isLt; omega)
   refine ⟨(a.root, w), ?_⟩
-  apply RootedWord.ext rfl
+  change (⟨a.root, List.ofFn w⟩ : RootedWord R) = a
+  apply RootedWord.ext
+  · rfl
   change List.ofFn w = a.tail
   apply List.ext_getElem (by simpa using ha.symm)
   intro i hi hj

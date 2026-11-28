@@ -102,30 +102,29 @@ instance [Finite P] : Finite (OneType P) :=
   Finite.of_injective (fun t : OneType P => (t.lower, t.upper))
     (fun _ _ h => ext_sets (congrArg Prod.fst h) (congrArg Prod.snd h))
 
-/-- Recover the two sets from an actual one-point extension. -/
+/-- Recover the two sets from an actual one-point extension. Use its
+explicit order, not the unrelated instance of the order on a sum. -/
 def ofExtension (Q : PartialOrder (P ⊕ Unit))
     (h : ∀ a b : P, @LE.le _ Q.toPreorder.toLE (.inl a) (.inl b) ↔ a ≤ b) :
-    OneType P := by
-  letI : PartialOrder (P ⊕ Unit) := Q
-  refine
-    { lower := {a | (Sum.inl a : P ⊕ Unit) ≤ Sum.inr ()}
-      upper := {a | (Sum.inr () : P ⊕ Unit) ≤ Sum.inl a}
-      lower_closed := ?_
-      upper_closed := ?_
-      cross := ?_ }
-  · intro a b hab hb
-    change (Sum.inl b : P ⊕ Unit) ≤ Sum.inr () at hb
-    exact le_trans ((h a b).mpr hab) hb
-  · intro a b hab ha
-    change (Sum.inr () : P ⊕ Unit) ≤ Sum.inl a at ha
-    exact le_trans ha ((h a b).mpr hab)
-  · intro a ha b hb
-    change (Sum.inl a : P ⊕ Unit) ≤ Sum.inr () at ha
-    change (Sum.inr () : P ⊕ Unit) ≤ Sum.inl b at hb
-    refine lt_of_le_of_ne ((h a b).mp (le_trans ha hb)) ?_
+    OneType P where
+  lower := {a | @LE.le _ Q.toPreorder.toLE (.inl a) (.inr ())}
+  upper := {a | @LE.le _ Q.toPreorder.toLE (.inr ()) (.inl a)}
+  lower_closed := by
+    intro a b hab hb
+    exact @Preorder.le_trans _ Q.toPreorder (.inl a) (.inl b) (.inr ())
+      ((h a b).mpr hab) hb
+  upper_closed := by
+    intro a b hab ha
+    exact @Preorder.le_trans _ Q.toPreorder (.inr ()) (.inl a) (.inl b)
+      ha ((h a b).mpr hab)
+  cross := by
+    intro a ha b hb
+    refine lt_of_le_of_ne ((h a b).mp
+      (@Preorder.le_trans _ Q.toPreorder (.inl a) (.inr ()) (.inl b) ha hb)) ?_
     intro e
     subst b
-    have he : (Sum.inl a : P ⊕ Unit) = Sum.inr () := le_antisymm ha hb
+    have he : (Sum.inl a : P ⊕ Unit) = Sum.inr () :=
+      @PartialOrder.le_antisymm _ Q (.inl a) (.inr ()) ha hb
     cases he
 
 theorem ofExtension_extension (t : OneType P) :
@@ -136,7 +135,6 @@ theorem extension_ofExtension (Q : PartialOrder (P ⊕ Unit))
     (h : ∀ a b : P, @LE.le _ Q.toPreorder.toLE (.inl a) (.inl b) ↔ a ≤ b)
     (a b : P ⊕ Unit) :
     (ofExtension Q h).extensionLE a b ↔ @LE.le _ Q.toPreorder.toLE a b := by
-  letI : PartialOrder (P ⊕ Unit) := Q
   cases a with
   | inl a =>
     cases b with
@@ -146,7 +144,9 @@ theorem extension_ofExtension (Q : PartialOrder (P ⊕ Unit))
     cases a
     cases b with
     | inl b => exact Iff.rfl
-    | inr b => cases b; exact ⟨fun _ => le_rfl, fun _ => trivial⟩
+    | inr b =>
+      cases b
+      exact ⟨fun _ => @Preorder.le_refl _ Q.toPreorder (.inr ()), fun _ => trivial⟩
 
 def Realizes {W : Set P} (t : OneType W) (x : P) : Prop :=
   x ∉ W ∧ ∀ a : W,

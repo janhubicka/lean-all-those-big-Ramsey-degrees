@@ -9,3 +9,4 @@ import PosetDiariesFatTrees.LevelBridge
 import PosetDiariesFatTrees.Shapes
 import PosetDiariesFatTrees.WordMetric
 import PosetDiariesFatTrees.TypeTransfer
+import PosetDiariesFatTrees.SandwichExtension
