@@ -10,12 +10,12 @@ close that premise. The status of imported declarations is audited separately.
 | Track | Implemented | Verified | Units |
 |---|---:|---:|---:|
 | A. Ternary words and boring extensions | 5/7 (71.4%) | 5/7 (71.4%) | 7 |
-| B. Diaries and shape maps | 4/6 (66.7%) | 3/6 (50.0%) | 6 |
+| B. Diaries and shape maps | 4/6 (66.7%) | 4/6 (66.7%) | 6 |
 | C. Rooted successor monoid and fat images | 5/6 (83.3%) | 5/6 (83.3%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 1/5 (20.0%) | 1/5 (20.0%) | 5 |
 | E. Generic poset and type-complete levels | 0/5 | 0/5 | 5 |
 | F. Copy space and abstract Ellentuck | 0/7 | 0/7 | 7 |
-| **Overall** | **15/36 (41.7%)** | **14/36 (38.9%)** | **36** |
+| **Overall** | **15/36 (41.7%)** | **15/36 (41.7%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -32,7 +32,7 @@ close that premise. The status of imported declarations is audited separately.
 | B2 | V | def:interesting: interesting levels and shape deletion |
 | B3 | O | shape maps, uniqueness, embeddings and composition |
 | B4 | V | lem:lift(1): shape preservation under ambient maps |
-| B5 | I | lem:lift(2): extension of rooted equal-shape maps |
+| B5 | V | lem:lift(2): extension of rooted equal-shape maps |
 | B6 | O | cited poset-diary representation and relative embedding-type bridge |
 | C1 | V | def:stree: rooted forest, levels, successor operation |
 | C2 | V | prop:monoid: insertion maps and closed monoid M1 |
@@ -638,3 +638,37 @@ rather than V until the new per-module audit reports the declarations.
 - All new proof code awaits the exact-head build/audit; no complete
   obligation promoted. Manual adversarial review only. Independent
   referee agents and local Lean are unavailable.
+
+## Twenty-third joint batch: literal trace representation
+
+- Run 46182524189 at 44735147e04ada03d3398cf45f8e997441926890:
+  ConverseLifting, UnrootedLifting, SynchronisedLevels, EventLabelTransport,
+  IntervalRelations, EndpointComparison, SourceBoundary,
+  SynchronisedBoundaries and SelectedCardinality passed their exact-head
+  module audits. In particular lift_compressed is checked; promote B5
+  to V. The selected-level isomorphisms, natural ancestor commutation,
+  selected leaf/split/relation counts and hereditary compression
+  transfer are checked. TraceInteresting alone failed on the
+  Option.noConfusion tactic; use constructor cases instead.
+- StepTransport expresses the literal diary formulas in terms of
+  admitted child letters. A level isomorphism preserving child
+  incidence transports every event, including all side conditions.
+- AmbientTrace proves that at a copied coordinate the ambient
+  isometric map preserves child incidence. At skipped coordinates
+  the verified InterestingTransport theorem applies. This gives
+  the literal trace of an ambient image.
+- DiaryTrace obtains the full trace of a literal diary, including its
+  finite final leaf and all empty levels beyond it. Converse lifting
+  then supplies the trace of a compatible family whose compression
+  is a diary. The subset version keeps the literal-diary subdiary
+  theorem (Observation 6.5) as an explicit premise; no external
+  axiom is declared. This is part of B6; not all of B6 is checked.
+- BoringIntervals identifies the natural ancestor map with the inverse
+  of the composite level isomorphism through a boring interval.
+  Isolate a unique interesting step by comparing the two actual
+  adjacent levels, with commuting parents, to the source step.
+  The remaining local rigidity statement must recover the event kind
+  and designated vertices from this diagram, and hence the letters.
+- New modules await compilation/audit. D2 remains open; no complete
+  unit other than B5 promoted. Manual adversarial review only,
+  not independent referee or local Lean execution.

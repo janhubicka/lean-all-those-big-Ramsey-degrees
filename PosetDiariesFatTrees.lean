@@ -49,3 +49,7 @@ import PosetDiariesFatTrees.TraceInteresting
 import PosetDiariesFatTrees.UnrootedLifting
 import PosetDiariesFatTrees.IntervalTrace
 import PosetDiariesFatTrees.TraceCompression
+import PosetDiariesFatTrees.StepTransport
+import PosetDiariesFatTrees.AmbientTrace
+import PosetDiariesFatTrees.DiaryTrace
+import PosetDiariesFatTrees.BoringIntervals

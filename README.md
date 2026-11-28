@@ -168,3 +168,19 @@ New modules await CI. The subdiary bridge explicitly depends on the
 literal-diary subdiary theorem; the interval compression theorem
 explicitly requires equality of retained letters and the final cut
 condition. These are not yet the completed concrete synchronisation.
+
+### Literal traces and isolation of the interesting step
+
+The converse lift, compression subset transfer, selected-level
+isomorphisms and all three selected event counts passed the audit
+at `44735147e04ada03d3398cf45f8e997441926890`.
+
+| Module | Main interface |
+|---|---|
+| StepTransport | `LevelIso.RespectsChildren`, `LevelIso.transport_event` |
+| AmbientTrace | `copied_child_prefix_iff`, `copied_event`, `exists_image_trace` |
+| DiaryTrace | `exists_literal_trace`, `exists_trace_of_diary_type`, `exists_trace_of_subset_diary_type` |
+| BoringIntervals | `boring_interval_iso`, `isolate_interesting_step` |
+
+The new modules await verification. The external literal subdiary
+theorem is a premise of the subset endpoint, not an axiom.

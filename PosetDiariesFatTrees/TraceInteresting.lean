@@ -27,7 +27,7 @@ theorem traceStep_interesting_iff {S : Set Word} (hc : PairwiseCompatible S)
   | none =>
     exact ⟨fun hi => False.elim (h hi),fun hn => False.elim (hn rfl)⟩
   | some k =>
-    refine ⟨fun _ h' => Option.noConfusion h',fun _ => ?_⟩
+    refine ⟨fun _ h' => by cases h',fun _ => ?_⟩
     cases k with
     | leaf =>
       by_contra hn

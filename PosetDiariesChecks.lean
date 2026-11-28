@@ -338,3 +338,23 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.compression_constant_interval
 #print axioms PosetDiariesFatTrees.compression_one_interval
 #print axioms PosetDiariesFatTrees.compression_of_selected_intervals
+
+-- audit-module: PosetDiariesFatTrees.StepTransport
+#print axioms PosetDiariesFatTrees.childrenBy_mem
+#print axioms PosetDiariesFatTrees.LevelIso.transport_event
+
+-- audit-module: PosetDiariesFatTrees.AmbientTrace
+#print axioms PosetDiariesFatTrees.RootedWord.copied_child_prefix_iff
+#print axioms PosetDiariesFatTrees.RootedWord.copiedLevelIso_respectsChildren
+#print axioms PosetDiariesFatTrees.RootedWord.copied_event
+#print axioms PosetDiariesFatTrees.RootedWord.exists_image_trace
+
+-- audit-module: PosetDiariesFatTrees.DiaryTrace
+#print axioms PosetDiariesFatTrees.diary_final_leaf
+#print axioms PosetDiariesFatTrees.exists_literal_trace
+#print axioms PosetDiariesFatTrees.exists_trace_of_diary_type
+#print axioms PosetDiariesFatTrees.exists_trace_of_subset_diary_type
+
+-- audit-module: PosetDiariesFatTrees.BoringIntervals
+#print axioms PosetDiariesFatTrees.boring_interval_iso
+#print axioms PosetDiariesFatTrees.isolate_interesting_step
