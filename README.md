@@ -204,3 +204,13 @@ The new endpoint recovers exact relative shapes for a single rooted map, uniform
 | `CopyEllentuck` | `ellentuck_of_concrete_axioms` (pinned `RamseySpace.abstractEllentuck_textbook`, with exact A.3.1, A.3.2, A.4 premises) |
 
 The source of truth for the abstract theorem is the pinned `lean-ramsey-space-todorcevic`; no duplicate Ellentuck proof. Copy points use the length-increasing enumeration with exact pointwise compression to the fixed diary. Connecting these enumerated points to the manuscript's set-of-leaves presentation and proving the complete-cut hypotheses remain explicit obligations. A.1/A.2 implementations await checks; the closedness and final endpoint are conditional, not credited as finished. The previous exact-head audit checked TraceInteresting and BoringIntervals; StepTransport, IntervalTrace and TraceCompression have local repairs in this batch.
+
+### Shape maps and hereditary type-completeness
+
+| Module | Main interface |
+|---|---|
+| `ShapeMaps` | `shape_prec_iff`, `shape_length_lt_iff`, `ShapePreserving.unique_of_range`, `exists_of_shapeType_eq`, `comp` (compatible ranges) |
+| `CopyHereditary` | `exists_copy_of_shapeType`, `copy_range_injective`, `copy_preservesPrec`, `completeCut_copy`, `copy_leaf_gap`, `completeCut_card` |
+| `CopyClosed` | `closed_of_baseCuts` (derives the hypotheses on every copy from the base alone) |
+
+The concrete endpoint now takes the base's complete comparison-signature cuts, rather than requiring hereditary completeness as a premise. The equality of the enumerated and set-of-leaves presentations is implemented. The base type construction and identification of signatures with all abstract one-point types remain to be joined. The new modules and repaired downstream CI errors await compilation. B3 remains open for the broader assertion on arbitrary (not assumed compatible) target families.

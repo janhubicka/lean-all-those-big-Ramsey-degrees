@@ -26,9 +26,8 @@ theorem last_of_child_eq {S : Set Word} {n : Nat} (x : level S (n+1))
     (a : Letter) (h : x.val = (levelParent S n x).val ++ [a]) :
     letterAt x.val n = a := by
   rw [h]
-  exact (by
-    have hp := (levelParent S n x).property.2
-    rw [← hp,letterAt_append_singleton])
+  have he := letterAt_append_singleton (levelParent S n x).val a
+  simpa only [(levelParent S n x).property.2] using he
 
 theorem lexLT_snoc_same {u : Word} {a b : Letter} (h : a.val < b.val) :
     lexLT (u ++ [a]) (u ++ [b]) := by
@@ -126,13 +125,11 @@ theorem split_step_letters {S T : Set Word} {n m : Nat}
     · have heq : x = x1 := by
         apply Subtype.ext
         rw [level_child_eq x,h,hx]
-        rfl
       rw [heq,hletters.1]
       exact last_of_child_eq x1 1 (by rw [hp1])
     · have heq : x = x2 := by
         apply Subtype.ext
         rw [level_child_eq x,h,hx]
-        rfl
       rw [heq,hletters.2]
       exact last_of_child_eq x2 2 (by rw [hp2])
   · have hsrc : (levelParent S n x).val ≠ w :=
@@ -143,7 +140,10 @@ theorem split_step_letters {S T : Set Word} {n m : Nat}
       rw [hcomm,← hW] at heq'
       exact h (e.equiv.injective heq')
     rw [splitLabel_off (split_child_label hw he x) hsrc,
-      splitLabel_off (split_child_label hv he' (f.equiv x)) htgt,hcomm,← hW]
+      splitLabel_off (split_child_label hv he' (f.equiv x)) htgt,hcomm]
+    change splitLetter W.val (levelParent S n x).val =
+      splitLetter V.val (e.equiv (levelParent S n x)).val
+    rw [← hW]
     exact (e.splitLetter_eq W (levelParent S n x)).symm
 
 noncomputable def relationLetter (b : Bool) (v w : Word) : Word → Letter :=
@@ -243,7 +243,10 @@ theorem relation_step_letters {S T : Set Word} {n m : Nat}
   intro x
   have h1 := last_of_child_eq x _ (appendBy_child_data d.children x)
   have h2 := last_of_child_eq (f.equiv x) _ (appendBy_child_data d'.children (f.equiv x))
-  rw [h1,h2,← hk,← hv,← hw,hcomm]
+  rw [h1,h2,← hk]
+  change relationLetter d.isPrec d.left.val d.right.val (levelParent S n x).val =
+    relationLetter d.isPrec d'.left.val d'.right.val (levelParent T m (f.equiv x)).val
+  rw [hv,hw,hcomm]
   cases h : d.isPrec
   · simpa [relationLetter,h] using (e.perpLetter_eq d.left d.right (levelParent S n x)).symm
   · simpa [relationLetter,h] using (e.precLetter_eq d.left d.right (levelParent S n x)).symm

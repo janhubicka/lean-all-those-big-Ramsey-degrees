@@ -13,9 +13,9 @@ close that premise. The status of imported declarations is audited separately.
 | B. Diaries and shape maps | 4/6 (66.7%) | 4/6 (66.7%) | 6 |
 | C. Rooted successor monoid and fat images | 5/6 (83.3%) | 5/6 (83.3%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 1/5 (20.0%) | 1/5 (20.0%) | 5 |
-| E. Generic poset and type-complete levels | 0/5 | 0/5 | 5 |
-| F. Copy space and abstract Ellentuck | 2/7 (28.6%) | 0/7 (0%) | 7 |
-| **Overall** | **17/36 (47.2%)** | **15/36 (41.7%)** | **36** |
+| E. Generic poset and type-complete levels | 1/5 (20.0%) | 0/5 (0%) | 5 |
+| F. Copy space and abstract Ellentuck | 3/7 (42.9%) | 0/7 (0%) | 7 |
+| **Overall** | **19/36 (52.8%)** | **15/36 (41.7%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -47,12 +47,12 @@ close that premise. The status of imported declarations is audited separately.
 | D5 | O | thm:unrooted(2): exact Borel statement |
 | E1 | O | generic poset: one-point types, countability and extension property |
 | E2 | O | prop:complete: construct a type-complete diary (including cited construction) |
-| E3 | O | lem:hereditary: type-complete levels of copies |
+| E3 | I | lem:hereditary: type-complete levels of copies |
 | E4 | O | lem:word-amalg(1): rooted universality fixing finite leaves |
 | E5 | O | lem:word-amalg(2): countable extension respecting the prescribed subforest; block and sandwich argument |
 | F1 | I | lem:axioms: typed approximations, A1 |
 | F2 | I | lem:axioms: A2, depth/terminal-level formula |
-| F3 | O | lem:axioms: closedness of the approximation image |
+| F3 | I | lem:axioms: closedness of the approximation image |
 | F4 | O | lem:a31-a4: A3.1 |
 | F5 | O | lem:a31-a4: A4 finite restriction and all extensions |
 | F6 | O | prop:a32: ordinary A3.2, no weakening |
@@ -689,3 +689,11 @@ rather than V until the new per-module audit reports the declarations.
 - CopyClosed uses the verified finite-leaf-witness argument to show that every recorded prefix in the limit really extends a leaf. It proves a shape locality lemma and the closed approximation-image criterion conditional on comparison preservation and hereditary CompleteCut. These are genuine remaining obligations, not axiom declarations. F3 remains O in the full ledger until the concrete cut hypotheses are discharged.
 - CopyEllentuck uses the pinned lean-ramsey-space-todorcevic exports: AbstractRamseySpace.ofPublishedAxioms, the equivalence between closed approximation image and Tychonoff closedness, and abstractEllentuck_textbook. The full published A.3.2 is required, including arbitrary A ≤ B with nonempty [a,A]. F7 remains O pending the other obligations. No abstract proof duplicated.
 - Implementation is 17/36 (47.2%), verification 15/36 (41.7%). The new A.1/A.2 proofs and the conditional closedness/endpoint are uncompiled. Manual adversarial inspection only; no independent agents or local Lean execution available. No per-lemma pushes.
+
+## Twenty-sixth joint batch: hereditary complete cuts and shape maps
+
+- Exact-head run 46184480718 at ae90d0faa001f24375d60f5286008be74a0e9f56: StepTransport, IntervalTrace and TraceCompression compiled and their audited declarations use only the ordinary allowed Lean axioms. In particular transport_event, selected_interesting_count and compression_of_selected_intervals passed. AmbientTrace (rewriting a cut length), StepRigidity (dependent index and coercion rewrites), and CopyApproximations (missing Shapes import) failed. All reported errors repaired in the present batch; downstream modules had not been built. No new V promotion.
+- ShapeMaps derives preservation/reflection of coded order, prefix, lex order and compatibility from simultaneous unrooted lifting on compatible families; length order, injection, range uniqueness and existence from equal compression are independent of compatibility. Composition uses hereditary recompression with both relevant ranges compatible. The unrestricted compatibility assertion for arbitrary target families is not yet formalized (B3 remains open).
+- CopyHereditary identifies the enumeration model with the manuscript's sets whose compression is the base diary. It derives comparison preservation, lifts all leaves simultaneously and transfers equality of prefixes at the cut after each leaf. CompleteCut, no leaves at those cuts and equality of level cardinalities follow; the comparison-signature range agrees exactly with that of the base. E3 I relative to the base type-completeness hypotheses (signature uniqueness, strict gap and compatibility). The construction of such a base and equivalence with all abstract one-point types are E1/E2, not assumed proved here.
+- CopyClosed now derives all per-copy complete-cut/comparison hypotheses from the base alone; the conditional closedness proof thus matches the mathematical lemma's intended dependencies. F3 I, pending compilation and joining the base construction. CopyEllentuck uses closed_of_baseCuts; still requires all three concrete amalgamation/pigeonhole premises of the published theorem.
+- 19/36 obligations implemented (52.8%), 15/36 verified (41.7%). No kernel-check claim for new code. One batched commit, no independent referee agents or local Lean available. Manual proof review only.

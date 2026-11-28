@@ -1,3 +1,4 @@
+import PosetDiariesFatTrees.Shapes
 import PosetDiariesFatTrees.FiniteLeafWitnesses
 import PosetDiariesFatTrees.PrefixSynchronisation
 import PosetDiariesFatTrees.Upstream

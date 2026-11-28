@@ -12,9 +12,9 @@ variable {s : Nat → Word} (X₀ : Copy s)
 system, conditional on the remaining concrete axioms. In particular
 A.3(2) is not replaced by the basic-member special case. -/
 theorem ellentuck_of_concrete_axioms
-    (hprec : ∀ X : Copy s, PreservesLeafPrec s X.val)
-    (hcomplete : ∀ (X : Copy s) (n : Nat), n ≠ 0 →
-      CompleteCut X.val n (leafCut X.val n))
+    (hs : StrictMono (fun i => (s i).length))
+    (hc : PairwiseCompatible (Set.range s))
+    (hbase : ∀ n, n ≠ 0 → CompleteCut s n (leafCut s n))
     (h31 : ∀ {n : Nat} (a : (Sys X₀).Approx n) (B : (Sys X₀).Point) {d : Nat},
       (finitization X₀).HasDepth a B d →
       ∀ ⦃A : (Sys X₀).Point⦄, A ∈ (Sys X₀).levelNeighborhood d B →
@@ -36,6 +36,6 @@ theorem ellentuck_of_concrete_axioms
   let R := AbstractRamseySpace.ofPublishedAxioms (finitization X₀) h31 h32 h4
   exact abstractEllentuck_textbook R
     ((Sys X₀).isTychonoffClosed_iff_isClosedApproximationImage.mpr
-      (closed_of_completeCuts X₀ hprec hcomplete))
+      (closed_of_baseCuts X₀ hs hc hbase))
 
 end PosetDiariesFatTrees.CopySpace

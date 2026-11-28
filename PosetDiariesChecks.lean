@@ -388,3 +388,25 @@ import PosetDiariesFatTrees
 
 -- audit-module: PosetDiariesFatTrees.CopyEllentuck
 #print axioms PosetDiariesFatTrees.CopySpace.ellentuck_of_concrete_axioms
+
+-- audit-module: PosetDiariesFatTrees.ShapeMaps
+#print axioms PosetDiariesFatTrees.shape_prec_iff
+#print axioms PosetDiariesFatTrees.shape_prefix_iff
+#print axioms PosetDiariesFatTrees.shape_length_lt_iff
+#print axioms PosetDiariesFatTrees.ShapePreserving.injective
+#print axioms PosetDiariesFatTrees.ShapePreserving.prec_iff
+#print axioms PosetDiariesFatTrees.ShapePreserving.unique_of_range
+#print axioms PosetDiariesFatTrees.ShapePreserving.exists_of_shapeType_eq
+#print axioms PosetDiariesFatTrees.ShapePreserving.comp
+
+-- audit-module: PosetDiariesFatTrees.CopyHereditary
+#print axioms PosetDiariesFatTrees.CopySpace.exists_copy_of_shapeType
+#print axioms PosetDiariesFatTrees.CopySpace.copy_range_injective
+#print axioms PosetDiariesFatTrees.CopySpace.copy_preservesPrec
+#print axioms PosetDiariesFatTrees.CopySpace.completeCut_copy
+#print axioms PosetDiariesFatTrees.CopySpace.copy_leaf_gap
+#print axioms PosetDiariesFatTrees.CopySpace.copy_root_no_leaf
+#print axioms PosetDiariesFatTrees.CopySpace.completeCut_card
+
+-- audit-module: PosetDiariesFatTrees.CopyClosed
+#print axioms PosetDiariesFatTrees.CopySpace.closed_of_baseCuts

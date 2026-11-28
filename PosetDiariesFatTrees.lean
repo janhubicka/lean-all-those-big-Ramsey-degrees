@@ -61,3 +61,6 @@ import PosetDiariesFatTrees.CopyApproximations
 import PosetDiariesFatTrees.CopyFinitization
 import PosetDiariesFatTrees.CopyClosed
 import PosetDiariesFatTrees.CopyEllentuck
+
+import PosetDiariesFatTrees.ShapeMaps
+import PosetDiariesFatTrees.CopyHereditary

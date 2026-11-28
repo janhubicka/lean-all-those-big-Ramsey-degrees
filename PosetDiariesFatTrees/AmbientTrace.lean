@@ -50,8 +50,10 @@ theorem copied_child_prefix_iff (F : AmbientShape (A := A)) (x y : RootedWord A)
     change letterAt ((F x).tail ++ [c]) (F x).tail.length =
       letterAt (F y).tail (F x).tail.length at he
     rw [letterAt_append_singleton,hcopy] at he
-    rw [he,← hcut]
-    exact child_prefix y hlt
+    rw [he]
+    have hh := child_prefix y hlt
+    rw [hcut] at hh
+    exact hh
   · intro h
     exact (shape_child F x c).trans (F.map_le_of_le h)
 

@@ -1,4 +1,5 @@
 import PosetDiariesFatTrees.CopyFinitization
+import PosetDiariesFatTrees.CopyHereditary
 import PosetDiariesFatTrees.CompressionTransport
 
 /-! Closedness is not automatic for recorded prefix trees. The
@@ -170,6 +171,15 @@ theorem closed_of_completeCuts
   refine ⟨X,?_⟩
   intro n
   exact (Subtype.ext (happrox n)).trans (hY n n le_rfl)
+
+/-- Closedness from the hypotheses on the base diary alone.
+The corresponding statements on all its copies are derived. -/
+theorem closed_of_baseCuts
+    (hs : StrictMono (fun i => (s i).length))
+    (hc : PairwiseCompatible (Set.range s))
+    (hbase : ∀ n, n ≠ 0 → CompleteCut s n (leafCut s n)) :
+    (Sys X₀).IsMetricallyClosed :=
+  closed_of_completeCuts X₀ (copy_preservesPrec hc) (completeCut_copy hs hc hbase)
 
 end CopySpace
 end PosetDiariesFatTrees
