@@ -173,13 +173,13 @@ theorem stem_cones_of_leFin {s : Nat → Word} (X₀ X Y : Copy s) {n d : Nat}
   | zero =>
     have hd : leafCut Y.val d = 0 := by simpa [leafCut] using hl.symm
     have hY0 : ([] : Word) ∈ level (Set.range Y.val) 0 := by
-      exact ⟨⟨Y.val 0,⟨0,rfl⟩,List.nil_prefix _⟩,rfl⟩
+      exact ⟨⟨Y.val 0,⟨0,rfl⟩,List.nil_prefix⟩,rfl⟩
     rw [hd]
     constructor
     · intro w hw
       exact False.elim (Nat.not_lt_zero _ hw.2)
     · intro w hw
-      exact ⟨[],hY0,List.nil_prefix _⟩
+      exact ⟨[],hY0,List.nil_prefix⟩
   | succ n =>
     have hd : d ≠ 0 := by
       intro he

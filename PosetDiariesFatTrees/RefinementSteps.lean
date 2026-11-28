@@ -71,6 +71,7 @@ theorem State.score_lt (f g : State B)
     (x y : B) (hxy : wordDelta (f.map x) (f.map y) < wordDelta (g.map x) (g.map y)) :
     f.score < g.score := by
   classical
+  letI := Fintype.ofFinite B
   unfold State.score
   exact Finset.sum_lt_sum (fun z _ => h z.1 z.2)
     ⟨(x,y),Finset.mem_univ _,hxy⟩
@@ -89,7 +90,7 @@ theorem State.extend_prefix (f : State B) (c : B → Letter) (hc) (hlex) (x : B)
 theorem extend_score (f : State B) (c : B → Letter) (hc) (hlex)
     (x y : B) (h : wordDelta (f.map x) (f.map y) < (c y).val-(c x).val) :
     f.score < (f.extend c hc hlex).score := by
-  apply f.score_lt _ _ x y
+  apply f.score_lt (f.extend c hc hlex) (x := x) (y := y)
   · intro u v
     rw [f.extend_dist c hc hlex]
     exact le_max_left _ _

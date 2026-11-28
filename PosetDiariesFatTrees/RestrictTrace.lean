@@ -257,6 +257,8 @@ theorem restricted_relation_step {Z S : Set Word} (h : Z ⊆ S)
           (a.property.2.trans b.property.2.symm) hab hc').mpr hr')
       have hnew : Resolved (a.val ++ [perpLetter v w a.val])
           (b.val ++ [perpLetter v w b.val]) := by
+        change Resolved (x.val.take n ++ [perpLetter v w (x.val.take n)])
+          (y.val.take n ++ [perpLetter v w (y.val.take n)])
         rw [← appendBy_child_data heZ x,← appendBy_child_data heZ y]
         exact hr
       obtain ⟨h₁,h₂⟩ := newPerp_pair_unique (fun u (hu : u ∈ level S n) => hu.2)
@@ -292,6 +294,8 @@ theorem restricted_relation_step {Z S : Set Word} (h : Z ⊆ S)
           (a.property.2.trans b.property.2.symm) hab hc').mpr hr')
       have hnew : Resolved (a.val ++ [precLetter v w a.val])
           (b.val ++ [precLetter v w b.val]) := by
+        change Resolved (x.val.take n ++ [precLetter v w (x.val.take n)])
+          (y.val.take n ++ [precLetter v w (y.val.take n)])
         rw [← appendBy_child_data heZ x,← appendBy_child_data heZ y]
         exact hr
       obtain ⟨h₁,h₂⟩ := newPrec_pair_unique (fun u (hu : u ∈ level S n) => hu.2)
@@ -328,11 +332,16 @@ theorem restricted_split_step {Z S : Set Word} (h : Z ⊆ S)
       · right
         rcases hc' with h₁ | h₂
         · left
+          change x.val = w ++ [1]
           rw [hx,hp,h₁]
         · right
+          change x.val = w ++ [2]
           rw [hx,hp,h₂]
       · left
-        exact ⟨p.val,⟨p.property,hp⟩,by rw [← hc']; exact hx.symm⟩
+        refine ⟨p.val,⟨p.property,hp⟩,?_⟩
+        change (levelParent Z n x).val ++ [splitLetter w (levelParent Z n x).val] = x.val
+        rw [← hc']
+        exact hx.symm
     · rintro (⟨p,⟨hp,hne⟩,rfl⟩ | rfl | rfl)
       · have hno : p ∉ Z := fun hp' => hleaf ⟨p,hp',hp.2⟩
         have hsome : ∃ u ∈ level Z (n+1), p <+: u := by
@@ -347,8 +356,10 @@ theorem restricted_split_step {Z S : Set Word} (h : Z ⊆ S)
           exact hh.symm
         have hl := splitLabel_off (hchild x) (by rwa [hp'])
         have hx := level_child_eq x
-        rw [hp',hl] at hx
-        exact hx ▸ hu
+        rw [hl,hp'] at hx
+        change p ++ [splitLetter w p] ∈ level Z (n+1)
+        rw [← hx]
+        exact hu
       · exact hb.1
       · exact hb.2
   · have hinj : Function.Injective (levelParent Z n) := by

@@ -593,3 +593,35 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.LevelRefinement.parent_range_without_leaf
 #print axioms PosetDiariesFatTrees.LevelRefinement.leaf_parentState_range
 #print axioms PosetDiariesFatTrees.LevelRefinement.refine_after_leaf
+
+-- audit-module: PosetDiariesFatTrees.RefinementSchedule
+#print axioms PosetDiariesFatTrees.LevelRefinement.Path.event_at
+#print axioms PosetDiariesFatTrees.LevelRefinement.Frame.distance
+#print axioms PosetDiariesFatTrees.LevelRefinement.exists_bridge
+#print axioms PosetDiariesFatTrees.LevelRefinement.height_leaves_strict
+#print axioms PosetDiariesFatTrees.LevelRefinement.exists_height_interval
+
+-- audit-module: PosetDiariesFatTrees.AssembledDiary
+#print axioms PosetDiariesFatTrees.LevelRefinement.frame_ancestor_prefix
+#print axioms PosetDiariesFatTrees.LevelRefinement.frame_level
+#print axioms PosetDiariesFatTrees.LevelRefinement.intermediate_level
+#print axioms PosetDiariesFatTrees.LevelRefinement.postLeaf_take
+#print axioms PosetDiariesFatTrees.LevelRefinement.actual_event
+#print axioms PosetDiariesFatTrees.LevelRefinement.imageLeaf_distance
+#print axioms PosetDiariesFatTrees.LevelRefinement.imageLeaf_prefixAntichain
+#print axioms PosetDiariesFatTrees.LevelRefinement.imageLeaf_prec
+#print axioms PosetDiariesFatTrees.LevelRefinement.imageLeaf_diary
+#print axioms PosetDiariesFatTrees.LevelRefinement.imageLeaf_fixed
+
+-- audit-module: PosetDiariesFatTrees.TypeCompleteBase
+#print axioms PosetDiariesFatTrees.DoubledCode.doubled_source
+#print axioms PosetDiariesFatTrees.DoubledCode.refinedOrderIso
+#print axioms PosetDiariesFatTrees.DoubledCode.refined_extension
+#print axioms PosetDiariesFatTrees.DoubledCode.refined_postLeaf_prefix_eq
+#print axioms PosetDiariesFatTrees.DoubledCode.repeat_type
+#print axioms PosetDiariesFatTrees.DoubledCode.refined_gap
+#print axioms PosetDiariesFatTrees.DoubledCode.refined_signature_cut
+#print axioms PosetDiariesFatTrees.DoubledCode.refined_typeComplete
+#print axioms PosetDiariesFatTrees.DoubledCode.refined_base
+#print axioms PosetDiariesFatTrees.DoubledCode.exists_typeComplete_base
+#print axioms PosetDiariesFatTrees.DoubledCode.exists_poset_diary_ramsey_space

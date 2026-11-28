@@ -8,7 +8,7 @@ namespace PosetDiariesFatTrees.CopySpace
 open RamseySpace CodedPoset RootedWord
 open scoped PosetDiariesFatTrees.CodedOrder
 
-structure DiaryBase (s : Nat → Word) where
+structure DiaryBase (s : Nat → Word) : Prop where
   strictLength : StrictMono (fun i => (s i).length)
   compatible : PairwiseCompatible (Set.range s)
   diary : IsDiary (Set.range s)

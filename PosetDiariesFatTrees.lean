@@ -99,3 +99,7 @@ import PosetDiariesFatTrees.RefinementSteps
 import PosetDiariesFatTrees.RefinementRelations
 import PosetDiariesFatTrees.RefinementTermination
 import PosetDiariesFatTrees.LeafRefinement
+
+import PosetDiariesFatTrees.RefinementSchedule
+import PosetDiariesFatTrees.AssembledDiary
+import PosetDiariesFatTrees.TypeCompleteBase

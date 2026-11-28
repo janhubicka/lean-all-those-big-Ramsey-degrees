@@ -144,9 +144,11 @@ theorem allExtension_realizes_subtype {W : Set P} (t : OneType W) :
       ∀ a : W,
         (a ∈ t.lower ↔ @LT.lt _ allExtensionOrder.toPreorder.toLT (.inl a.val) z) ∧
         (a ∈ t.upper ↔ @LT.lt _ allExtensionOrder.toPreorder.toLT z (.inl a.val)) := by
-  refine ⟨Sum.inr (extendType t),fun _ h => by cases h,?_⟩
-  intro a
-  exact ⟨(extendType_lower t a).symm.trans (allExtension_lower a.val _).symm,
-    (extendType_upper t a).symm.trans (allExtension_upper a.val _).symm⟩
+  refine ⟨Sum.inr (extendType t),?_,?_⟩
+  · intro x h
+    cases h
+  · intro a
+    exact ⟨(extendType_lower t a).symm.trans (allExtension_lower a.val _).symm,
+      (extendType_upper t a).symm.trans (allExtension_upper a.val _).symm⟩
 
 end PosetDiariesFatTrees.OneType

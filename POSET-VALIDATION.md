@@ -13,9 +13,9 @@ close that premise. The status of imported declarations is audited separately.
 | B. Diaries and shape maps | 4/6 (66.7%) | 4/6 (66.7%) | 6 |
 | C. Rooted successor monoid and fat images | 5/6 (83.3%) | 5/6 (83.3%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 1/5 (20.0%) | 1/5 (20.0%) | 5 |
-| E. Generic poset and type-complete levels | 4/5 (80.0%) | 3/5 (60.0%) | 5 |
-| F. Copy space and abstract Ellentuck | 6/7 (85.7%) | 3/7 (42.9%) | 7 |
-| **Overall** | **25/36 (69.4%)** | **21/36 (58.3%)** | **36** |
+| E. Generic poset and type-complete levels | 5/5 (100%) | 3/5 (60.0%) | 5 |
+| F. Copy space and abstract Ellentuck | 7/7 (100%) | 3/7 (42.9%) | 7 |
+| **Overall** | **27/36 (75.0%)** | **21/36 (58.3%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -46,7 +46,7 @@ close that premise. The status of imported declarations is audited separately.
 | D4 | O | Borel continuity and all-copy factorization |
 | D5 | O | thm:unrooted(2): exact Borel statement |
 | E1 | I | generic poset: one-point types, countability and extension property |
-| E2 | O | prop:complete: construct a type-complete diary (including cited construction) |
+| E2 | I | prop:complete: construct a type-complete diary (including cited construction) |
 | E3 | V | lem:hereditary: type-complete levels of copies |
 | E4 | V | lem:word-amalg(1): rooted universality fixing finite leaves |
 | E5 | V | lem:word-amalg(2): countable extension respecting the prescribed subforest; block and sandwich argument |
@@ -56,7 +56,7 @@ close that premise. The status of imported declarations is audited separately.
 | F4 | I | lem:a31-a4: A3.1 |
 | F5 | I | lem:a31-a4: A4 finite restriction and all extensions |
 | F6 | I | prop:a32: ordinary A3.2, no weakening |
-| F7 | O | thm:main: exact topological Ramsey-space theorem via abstract Ellentuck |
+| F7 | I | thm:main: exact topological Ramsey-space theorem via abstract Ellentuck |
 
 ## Parallel work boundaries
 
@@ -748,3 +748,11 @@ rather than V until the new per-module audit reports the declarations.
 - RefinementSteps shows that appending letters respecting the target distance bounds preserves State, and uses the sum over all ordered pairs as a bounded strictly increasing potential. Splitting any ordered collision at its first chosen endpoint is a literal split event and increases this potential. RefinementRelations proves the analogous distance-bound preservation for both relation events. Generalize the existing perpLetter_new_pair lemma to coordinatewise ordered pairs, leaving the original lemma as a wrapper. No new relation on a previously incompatible target pair is allowed.
 - RefinementTermination derives a finite path ending in a LevelIso by induction on the deficit between the target and current scores. parentState starts from the preceding level map (possibly noninjective when seen on children); refine_next_level applies the same termination argument. LeafRefinement gives the exact leaf-removal stage before refining the next level, with its range explicitly the neutral extensions of all other vertices. This is the finite construction needed in the modified Theorem 5.2. It is not yet the global coherent union on the doubled tree; E2 remains O until that assembly, type-completeness and actual base point are established.
 - 25/36 implemented (69.4%), 21/36 verified (58.3%). New code awaits kernel and axiom checks; manual proof review only, no independent referees or local Lean. Single batched push.
+
+## Thirty-third joint batch: coherent diary assembly and existence endpoint
+
+- Run 46191438765 at d71b2ada98284365d0924d1531240a973945920b: RootedReplacement, TraceCompressionDiary and RefinementSelection compiled and passed the exact-head audit. AllTypeExtension (nested refine syntax), RefinementSteps (finite product instance and argument order), RestrictTrace (dependent coercions), and CopySplicing (implicit nil_prefix) failed. Repair those errors in one batch; no promotions of whole obligations. Downstream modules remain unbuilt.
+- RefinementSchedule packages a complete frame at each source level and a finite path on the next level. If the source has a leaf, the first step is the explicit leaf removal; otherwise start with the parent range. Heights are weakly increasing and strictly increasing at every source leaf, hence unbounded. The construction uses classical choice of each finite refinement; there is no assumed infinite path.
+- AssembledDiary maps every source leaf to its frame image. Ancestor coherence follows by induction on source levels. The actual target prefix level at each frame height is exactly its range, and inside each interval after any leaf removal it is exactly the truncation range of the next frame. Consequently every actual step is a literal diary event, the full shape fixes every leaf, and comparison distances and lexicographic order are preserved. This verifies the intended construction at the level of proof code, not a kernel result.
+- TypeCompleteBase applies the assembly to the doubled coding of any countably enumerated generic poset. Transfer its extension property through the coded order isomorphism. Repeated realization of a type over earlier points (realize the type over the finite set including the point itself) prevents a leaf immediately after a leaf. The doubled-row identity and neutral append after a leaf give uniqueness of prefix signatures. Derive the cardinality definition via the existing root-type bijection. This implements E2. The base point is obtained from the fixed-shape property. The existential endpoint exists_poset_diary_ramsey_space applies ellentuck_of_compatible_base, without assuming a base, subdiary theorem or any of the concrete axioms. DiaryBase is a Prop because all its fields are proofs. F7 I, not V.
+- 27/36 implemented (75.0%), 21/36 verified (58.3%). This is the first end-to-end code for the existential main theorem; it remains unchecked and does not close the separate finite/infinite-dimensional unrooted theorem. Independent referee agents and local Lean not available. Manual adversarial review only; one joint push.

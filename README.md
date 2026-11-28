@@ -289,3 +289,13 @@ A concrete countable poset is constructed by iterating simultaneous realization 
 | `LeafRefinement` | `leaf_parentState_range`, `refine_after_leaf` |
 
 The finite refinement in Theorem 5.2 of the original diary paper now has proof code: split collisions, then resolve all missing perpendicularities (shortest lexicographic interval), then strict comparisons (longest interval). Each state maintains weak lex order and pointwise directed-distance upper bounds, and every step increases the sum of current distances. The path ends in an isomorphic level. At a leaf level the explicit neutral append on the surviving parents precedes the path, preserving its cardinality. The global assembly of these paths on the doubled tree and exact type-complete diary existence theorem remain open (E2). The preceding run verified closedness and rooted amalgamation; three downstream module errors are repaired in this batch.
+
+### Coherent assembly and the existence endpoint
+
+| Module | Main interface |
+|---|---|
+| `RefinementSchedule` | `Source`, `Frame`, `Bridge`, `frames`, `Path.event_at`, `exists_height_interval` |
+| `AssembledDiary` | `imageLeaf`, `frame_level`, `intermediate_level`, `postLeaf_take`, `actual_event`, `imageLeaf_diary` |
+| `TypeCompleteBase` | `refinedOrderIso`, `refined_gap`, `refined_typeComplete`, `exists_typeComplete_base`, `exists_poset_diary_ramsey_space` |
+
+Consecutive source levels may refine to the same height. Leaf removal alone gives strict growth at source leaf levels, hence the heights are unbounded. The actual tree of the constructed leaves is identified with frame ranges and with truncations of the next frame inside each interval. The post-leaf prefix is exactly the earlier frame's image of the source prefix followed by X. Repeating a type over the preceding points, by realizing the type over the finite set including the point itself, proves there is no leaf at the cut immediately after the previous leaf. Equality of signatures implies equality of the source doubled rows and hence equality of refined prefixes at the cut. This gives the literal type-complete base and the existential Ellentuck endpoint, with no extra combinatorial premise. `DiaryBase` is now a proposition (all fields are propositions). Both endpoints are newly implemented, not yet verified. The independent unrooted finite/infinite transfer remains open.
