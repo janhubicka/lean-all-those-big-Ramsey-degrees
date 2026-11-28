@@ -220,6 +220,7 @@ import PosetDiariesFatTrees
 
 -- audit-module: PosetDiariesFatTrees.BoringLevels
 #print axioms PosetDiariesFatTrees.lex_permutation_eq_id
+#print axioms PosetDiariesFatTrees.LevelIso.distance_pair
 #print axioms PosetDiariesFatTrees.LevelIso.distance
 #print axioms PosetDiariesFatTrees.boring_parent_eq
 #print axioms PosetDiariesFatTrees.boring_level_distance
@@ -475,6 +476,7 @@ import PosetDiariesFatTrees
 
 -- audit-module: PosetDiariesFatTrees.CopyAmalgamationAxioms
 #print axioms PosetDiariesFatTrees.CopySpace.replacement_between
+#print axioms PosetDiariesFatTrees.CopySpace.replacement_self
 #print axioms PosetDiariesFatTrees.CopySpace.depth_cut_eq
 #print axioms PosetDiariesFatTrees.CopySpace.exists_in_neighborhood_at_depth
 #print axioms PosetDiariesFatTrees.CopySpace.amalgamation_nonempty
@@ -649,8 +651,49 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.RootedWord.souslinMonoidColouring
 #print axioms PosetDiariesFatTrees.UnrootedRamsey.parameter_continuous
 #print axioms PosetDiariesFatTrees.UnrootedRamsey.souslin_diary_ramsey
+#print axioms PosetDiariesFatTrees.UnrootedRamsey.finite_diary_ramsey_exact
+#print axioms PosetDiariesFatTrees.UnrootedRamsey.souslin_diary_ramsey_exact
 #print axioms PosetDiariesFatTrees.CopySpace.transfer_fat_continuous
 #print axioms PosetDiariesFatTrees.CopySpace.fat_parameter_homogeneous
 #print axioms PosetDiariesFatTrees.CopySpace.rooted_transfer_exists
 #print axioms PosetDiariesFatTrees.CopySpace.rooted_finite_ramsey_local
 #print axioms PosetDiariesFatTrees.CopySpace.rooted_souslin_ramsey_local
+
+-- audit-module: PosetDiariesFatTrees.DiaryCompatibility
+#print axioms PosetDiariesFatTrees.compatible_append_of_conditions
+#print axioms PosetDiariesFatTrees.leafEvent_compatible
+#print axioms PosetDiariesFatTrees.splitEvent_compatible
+#print axioms PosetDiariesFatTrees.newPerpEvent_compatible
+#print axioms PosetDiariesFatTrees.newPrecEvent_compatible
+#print axioms PosetDiariesFatTrees.diary_level_compatible
+#print axioms PosetDiariesFatTrees.diary_compatible
+
+-- audit-module: PosetDiariesFatTrees.CompressionReflection
+#print axioms PosetDiariesFatTrees.boring_pair_preserved
+#print axioms PosetDiariesFatTrees.boring_pair_distance
+#print axioms PosetDiariesFatTrees.compressed_lex_at_cut
+#print axioms PosetDiariesFatTrees.compressed_cut_reflect
+#print axioms PosetDiariesFatTrees.shapeType_compatible_iff
+#print axioms PosetDiariesFatTrees.diaryType_compatible
+#print axioms PosetDiariesFatTrees.diaryType_antichain
+#print axioms PosetDiariesFatTrees.subdiary_of_type
+
+-- audit-module: PosetDiariesFatTrees.LevelStructure
+#print axioms PosetDiariesFatTrees.lexWordOrder
+#print axioms PosetDiariesFatTrees.coordinateWordOrder
+#print axioms PosetDiariesFatTrees.coded_le_lex
+#print axioms PosetDiariesFatTrees.coordinate_le_lex
+#print axioms PosetDiariesFatTrees.coded_le_coordinate
+#print axioms PosetDiariesFatTrees.compatible_order_cases
+#print axioms PosetDiariesFatTrees.boring_extension_iff
+#print axioms PosetDiariesFatTrees.nonexpansive_iff_preservesPath
+#print axioms PosetDiariesFatTrees.prec_append_iff_of_distance
+#print axioms PosetDiariesFatTrees.nonexpansive_full_levelIso
+#print axioms PosetDiariesFatTrees.full_boring_iff_nonexpansive
+
+-- audit-module: PosetDiariesFatTrees.RootedTraceSource
+#print axioms PosetDiariesFatTrees.RootedTraceSource.compatible
+#print axioms PosetDiariesFatTrees.RootedTraceSource.trace
+#print axioms PosetDiariesFatTrees.RootedWord.rooted_synchronisation
+#print axioms PosetDiariesFatTrees.CodedPoset.splice_type_of_relative
+#print axioms PosetDiariesFatTrees.CodedPoset.splice_full_conclusion

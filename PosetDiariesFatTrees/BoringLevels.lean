@@ -64,11 +64,11 @@ theorem lex_permutation_eq_id {B : Set Word} [Finite B] (e : B ≃ B)
 
 /-- A level isomorphism between compatible equal-length sets preserves
 the directed distance. Both orders, not just the coded order, matter. -/
-theorem LevelIso.distance {B C : Set Word} {n m : Nat}
+theorem LevelIso.distance_pair {B C : Set Word} {n m : Nat}
     (e : LevelIso B C) (hB : ∀ u ∈ B, u.length = n)
     (hC : ∀ u ∈ C, u.length = m)
-    (cB : PairwiseCompatible B) (cC : PairwiseCompatible C)
-    (x y : B) :
+    (x y : B) (cB : CompatiblePair x.val y.val)
+    (cC : CompatiblePair (e.equiv x).val (e.equiv y).val) :
     wordDelta (e.equiv x).val (e.equiv y).val = wordDelta x.val y.val := by
   have hl := (hB x.val x.property).trans (hB y.val y.property).symm
   have hl' := (hC (e.equiv x).val (e.equiv x).property).trans
@@ -78,9 +78,8 @@ theorem LevelIso.distance {B C : Set Word} {n m : Nat}
     (coordLE_iff_wordDelta hl.symm).symm.trans
       ((e.coord_iff y x).trans (coordLE_iff_wordDelta hl'.symm))
   rcases lexLT_trichotomy x.val y.val with h | h | h
-  · have hc := cB x.val x.property y.val y.property h
-    have hc' := cC (e.equiv x).val (e.equiv x).property
-      (e.equiv y).val (e.equiv y).property ((e.lex_iff x y).mp h)
+  · have hc := cB.1 h
+    have hc' := cC.1 ((e.lex_iff x y).mp h)
     have h2 : wordDelta x.val y.val = 2 ↔
         wordDelta (e.equiv x).val (e.equiv y).val = 2 :=
       (compatible_prec_iff_wordDelta hc).symm.trans
@@ -97,15 +96,25 @@ theorem LevelIso.distance {B C : Set Word} {n m : Nat}
   · have he : x = y := Subtype.ext h
     subst y
     rw [wordDelta_self,wordDelta_self]
-  · have hc := cB y.val y.property x.val x.property h
-    have hc' := cC (e.equiv y).val (e.equiv y).property
-      (e.equiv x).val (e.equiv x).property ((e.lex_iff y x).mp h)
+  · have hc := cB.2 h
+    have hc' := cC.2 ((e.lex_iff y x).mp h)
     have hb := ((compatible_iff_wordDelta _ _).mp hc).1
     have hb' := ((compatible_iff_wordDelta _ _).mp hc').1
     by_cases hz : wordDelta x.val y.val = 0
     · rw [hz,h0.mp hz]
     · have hz' := fun h' => hz (h0.mpr h')
       omega
+
+theorem LevelIso.distance {B C : Set Word} {n m : Nat}
+    (e : LevelIso B C) (hB : ∀ u ∈ B, u.length = n)
+    (hC : ∀ u ∈ C, u.length = m)
+    (cB : PairwiseCompatible B) (cC : PairwiseCompatible C)
+    (x y : B) :
+    wordDelta (e.equiv x).val (e.equiv y).val = wordDelta x.val y.val :=
+  e.distance_pair hB hC x y
+    ⟨cB _ x.property _ y.property,cB _ y.property _ x.property⟩
+    ⟨cC _ (e.equiv x).property _ (e.equiv y).property,
+      cC _ (e.equiv y).property _ (e.equiv x).property⟩
 
 /-- The natural parent map on prefix levels. -/
 def levelParent (S : Set Word) (n : Nat) : level S (n+1) → level S n :=

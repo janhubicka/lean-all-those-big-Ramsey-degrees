@@ -64,7 +64,7 @@ theorem lift_normalized (hl : ∀ a ∈ A, a.length = l)
       relativeShape (targetWords g) l (g z).absolute = z.val.absolute := by
     rw [hT,← normalized_absolute hl T (g z),(hg z).2]
   have hr (z : S) : (g z).root = z.val.root :=
-    congrArg RootedWord.root (hg z).2
+    congrArg (fun x : RootedWord A => x.root) (hg z).2
   obtain ⟨G,hG,hagree⟩ := lift_compressed g hl hshape hr (by rwa [hT])
   refine ⟨G,hG,?_⟩
   intro x hx
@@ -122,7 +122,9 @@ theorem normalized_fixed (hl : ∀ a ∈ A, a.length = l)
   refine ⟨hc',?_⟩
   rintro x ⟨y,hy,rfl⟩
   have h := relativeShape_isometric hl G hG _ hc' (normalizedNode T l y)
-  rw [he,hagree y hy,normalized_absolute hl] at h
+  rw [he,hagree y hy] at h
+  rw [normalized_absolute hl]
+  rw [normalized_absolute hl] at h
   exact h.symm
 
 end PosetDiariesFatTrees.RootedWord

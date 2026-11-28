@@ -107,3 +107,8 @@ import PosetDiariesFatTrees.TypeCompleteBase
 import PosetDiariesFatTrees.SouslinTransfer
 import PosetDiariesFatTrees.UnrootedRamsey
 import PosetDiariesFatTrees.DiaryRamseyTransfer
+
+import PosetDiariesFatTrees.DiaryCompatibility
+import PosetDiariesFatTrees.CompressionReflection
+import PosetDiariesFatTrees.LevelStructure
+import PosetDiariesFatTrees.RootedTraceSource

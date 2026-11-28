@@ -75,6 +75,37 @@ theorem replacement_between (P : DiaryBase s) (hsub : LiteralSubdiary)
     (fun x => (F (j x)).property) hprec (fun x => (hR x).1)
     (fun x => (hR x).2) hprot
 
+/-- Same-target replacement uses only rooted universality.
+This is the input for A.3(1) and the independent Ramsey theorem. -/
+theorem replacement_self (P : DiaryBase s) (hsub : LiteralSubdiary)
+    (Y : Copy s) (l : Nat) (hY : TypeComplete (Set.range Y.val) l) :
+    Nonempty (RootedReplacement (level (Set.range Y.val) l) l (Set.range Y.val)) := by
+  let A := level (Set.range Y.val) l
+  have hPY := copy_extensionProperty P.strictLength P.compatible P.extension Y
+  have huniq := (uniqueRootTypes_iff_card _ _ hPY).mpr hY.2
+  obtain ⟨F,_,hroot⟩ := rooted_universality (Set.range Y.val) l hPY huniq hY.1
+  letI : Finite A := finiteWordLevel (Set.range Y.val) l
+  letI : Nonempty A := by
+    obtain ⟨w,hw⟩ := level_nonempty_of_extension (Set.range Y.val) l hPY
+    exact ⟨⟨w,hw⟩⟩
+  have hl : ∀ a ∈ A, a.length = l := fun _ h => h.2
+  let f (x : RootedWord A) := (F x.absolute).val
+  have hf : Function.Injective f := fun _ _ he =>
+    absolute_injective hl (F.injective (Subtype.ext he))
+  have hR (x : RootedWord A) : x.root.val <+: f x ∧ l < (f x).length :=
+    hroot x.root.val x.root.property x.absolute (List.prefix_append _ _)
+  have hcY := copy_compatible P.compatible Y
+  have haY : PrefixAntichain (Set.range Y.val) := fun u hu v hv h =>
+    P.diary.1 u (Y.property.2.1 hu) v (Y.property.2.1 hv) h
+  have hDY : IsDiary (shapeType (Set.range Y.val)) := by
+    rw [copy_shapeType Y]
+    exact P.diary
+  obtain ⟨R,_⟩ := exists_replacement (B := A) (X := Set.range Y.val)
+    hl (fun _ h => h) hcY haY hDY hsub f hf (fun x => (F x.absolute).property)
+    (fun x y => embed_prec_iff F x.absolute y.absolute)
+    (fun x => (hR x).1) (fun x => (hR x).2) (fun x _ => (F x.absolute).property)
+  exact ⟨R⟩
+
 variable (X₀ : Copy s)
 
 theorem depth_cut_eq (X Y : Copy s) {n d : Nat}
@@ -112,7 +143,7 @@ theorem exists_in_neighborhood_at_depth (P : DiaryBase s) (hsub : LiteralSubdiar
   have hcut : leafCut X.val n = l := depth_cut_eq X₀ X Y hd'
   have ⟨hstem,hcones⟩ := stem_cones_of_leFin X₀ X Y hd'.1 hcut
   have hY := copy_cut P Y d
-  obtain ⟨R,_⟩ := replacement_between P hsub Y Y (fun _ h => h) l hY hY
+  obtain ⟨R⟩ := replacement_self P hsub Y l hY
   obtain ⟨Z,hZY,hvals,hlevels⟩ := splice_copy P.strictLength P.compatible
     P.diary.1 P.diary hsub X Y R hstem hcones
   have he : leafApprox Z.val n = leafApprox X.val n := by

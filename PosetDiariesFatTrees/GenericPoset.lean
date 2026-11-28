@@ -88,10 +88,14 @@ def stageLE (S : Stage) (a b : Label S.size) : Prop :=
 theorem next_le_old (S : Stage) (a b : Label S.size) :
     stageLE (next S) (Label.widen (size_lt_next S).le a)
       (Label.widen (size_lt_next S).le b) ↔ stageLE S a b := by
-  change @LE.le _ (@allExtensionOrder _ S.order).toPreorder.toLE
+  have ha : (stepEquiv S).symm (Label.widen (size_lt_next S).le a) = Sum.inl a := by
+    exact (Equiv.symm_apply_eq (stepEquiv S)).mpr (stepEquiv_old S a).symm
+  have hb : (stepEquiv S).symm (Label.widen (size_lt_next S).le b) = Sum.inl b := by
+    exact (Equiv.symm_apply_eq (stepEquiv S)).mpr (stepEquiv_old S b).symm
+  change @allExtensionLE _ S.order
     ((stepEquiv S).symm (Label.widen (size_lt_next S).le a))
     ((stepEquiv S).symm (Label.widen (size_lt_next S).le b)) ↔ _
-  rw [← stepEquiv_old S a,← stepEquiv_old S b,Equiv.symm_apply_apply,Equiv.symm_apply_apply]
+  rw [ha,hb]
   rfl
 
 noncomputable def stage : Nat → Stage
@@ -251,12 +255,10 @@ theorem extensionProperty : OnePointExtensionProperty Point := by
     change (w.val ≤ y ↔ _) at hl₁
     change (y ≤ w.val ↔ _) at hl₂
     have h₁ : @LT.lt _ (@allExtensionOrder _ S.order).toPreorder.toLT (.inl a) z ↔ w.val < y := by
-      rw [lt_iff_le_not_ge]
-      change (_ ∧ ¬ _) ↔ _
+      change (_ ∧ ¬ _) ↔ (_ ∧ ¬ _)
       exact (and_congr hl₁ hl₂.not).symm
     have h₂ : @LT.lt _ (@allExtensionOrder _ S.order).toPreorder.toLT z (.inl a) ↔ y < w.val := by
-      rw [lt_iff_le_not_ge]
-      change (_ ∧ ¬ _) ↔ _
+      change (_ ∧ ¬ _) ↔ (_ ∧ ¬ _)
       exact (and_congr hl₂ hl₁.not).symm
     exact ⟨(imageType_lower t g w).symm.trans ((hrel v).1.trans h₁),
       (imageType_upper t g w).symm.trans ((hrel v).2.trans h₂)⟩

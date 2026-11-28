@@ -65,7 +65,7 @@ theorem souslinMeasurable_isRamsey {S : ApproximationSystem.{u,v}}
   | openSet h =>
     exact isRamsey_of_isEllentuckOpen R C ((S.isOpen_ellentuck_iff _).mp h)
   | compl _ ih => exact IsRamsey.compl R ih
-  | iUnion V _ ih => exact isRamsey_iUnion R C V ih
+  | iUnion V _ ih => exact RamseySpace.CombinatorialForcing.isRamsey_iUnion R C V ih
   | operation A _ ih =>
     exact (TwoSorted.diagonal_isRamsey_iff R _).mp
       (TwoSorted.CombinatorialForcing.isRamsey_souslin

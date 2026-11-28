@@ -221,7 +221,7 @@ theorem concrete_pigeonhole {s : Nat → Word} (X₀ : Copy s)
       (copy_extensionProperty P.strictLength P.compatible P.extension Y)
     exact ⟨⟨w,hw⟩⟩
   have hcut := copy_cut P Y d
-  obtain ⟨R,_⟩ := replacement_between P hsub Y Y (fun _ h => h) l hcut hcut
+  obtain ⟨R⟩ := replacement_self P hsub Y l hcut
   obtain ⟨tr⟩ := concreteTransfer_of_replacement X₀ P hsub hl X Y n d
     (depth_cut_eq X₀ X Y hd') rfl hX.1 (aboveCut_cones _ _) R hd'
   have he := pigeonhole_of_transfer X₀ (isometricSMTree hl) P tr O

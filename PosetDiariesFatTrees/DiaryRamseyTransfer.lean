@@ -1,3 +1,4 @@
+import PosetDiariesFatTrees.CompressionReflection
 import PosetDiariesFatTrees.UnrootedRamsey
 import PosetDiariesFatTrees.TransferConstruction
 
@@ -216,7 +217,7 @@ theorem rooted_transfer_exists (P : DiaryBase s)
       (copy_extensionProperty P.strictLength P.compatible P.extension Y)
     exact ⟨⟨w,hw⟩⟩
   have hcut := copy_cut P Y d
-  obtain ⟨R,_⟩ := replacement_between P hsub Y Y (fun _ h => h) l hcut hcut
+  obtain ⟨R⟩ := replacement_self P hsub Y l hcut
   have ht := concreteTransfer_of_replacement X₀ P hsub hl X Y n d
     (depth_cut_eq X₀ X Y hd') rfl hX.1 (aboveCut_cones _ _) R hd'
   refine ⟨inferInstance,?_⟩
@@ -359,4 +360,31 @@ theorem rooted_finite_ramsey_local (P : DiaryBase s)
   exact rooted_finite_of_transfer_local X₀ _ P tr colour
 
 end CopySpace
+
+namespace UnrootedRamsey
+
+open CodedPoset
+open scoped PosetDiariesFatTrees.CodedOrder
+
+theorem finite_diary_ramsey_exact {E S Y : Set Word} [Finite E]
+    (hdE : IsDiary E) (hdS : IsDiary S)
+    (hdY : IsDiary (shapeType Y)) (hY : OneType.OnePointExtensionProperty Y)
+    {κ : Type*} [Fintype κ] (colour : ShapeInto E Y → κ) :
+    ∃ h : ShapeInto S Y, ∀ q q' : ShapeInto E (Set.range h.val),
+      colour (widenTarget (range_subset h) q) =
+        colour (widenTarget (range_subset h) q') :=
+  finite_diary_ramsey (diary_compatible hdE) hdE (diary_compatible hdS) hdS
+    (diaryType_compatible hdY) hdY (diaryType_antichain hdY) hY colour
+
+theorem souslin_diary_ramsey_exact {S Y : Set Word}
+    (hdS : IsDiary S) (hdY : IsDiary (shapeType Y)) (hY : OneType.OnePointExtensionProperty Y)
+    {κ : Type*} [Fintype κ] (colour : ShapeInto S Y → κ)
+    (hcolour : ∀ c, SouslinMeasurable (shapeTopology S Y) {h | colour h = c}) :
+    ∃ h : ShapeInto S Y, ∀ q q' : ShapeInto S (Set.range h.val),
+      colour (widenTarget (range_subset h) q) =
+        colour (widenTarget (range_subset h) q') :=
+  souslin_diary_ramsey (diary_compatible hdS) hdS (diaryType_compatible hdY)
+    (diaryType_antichain hdY) hdY hY colour hcolour
+
+end UnrootedRamsey
 end PosetDiariesFatTrees

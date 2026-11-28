@@ -9,13 +9,13 @@ close that premise. The status of imported declarations is audited separately.
 
 | Track | Implemented | Verified | Units |
 |---|---:|---:|---:|
-| A. Ternary words and boring extensions | 5/7 (71.4%) | 5/7 (71.4%) | 7 |
-| B. Diaries and shape maps | 4/6 (66.7%) | 4/6 (66.7%) | 6 |
+| A. Ternary words and boring extensions | 7/7 (100%) | 5/7 (71.4%) | 7 |
+| B. Diaries and shape maps | 5/6 (83.3%) | 4/6 (66.7%) | 6 |
 | C. Rooted successor monoid and fat images | 6/6 (100%) | 5/6 (83.3%) | 6 |
-| D. Synchronisation and unrooted Ramsey | 4/5 (80.0%) | 1/5 (20.0%) | 5 |
+| D. Synchronisation and unrooted Ramsey | 5/5 (100%) | 1/5 (20.0%) | 5 |
 | E. Generic poset and type-complete levels | 5/5 (100%) | 3/5 (60.0%) | 5 |
-| F. Copy space and abstract Ellentuck | 7/7 (100%) | 3/7 (42.9%) | 7 |
-| **Overall** | **31/36 (86.1%)** | **21/36 (58.3%)** | **36** |
+| F. Copy space and abstract Ellentuck | 7/7 (100%) | 5/7 (71.4%) | 7 |
+| **Overall** | **35/36 (97.2%)** | **23/36 (63.9%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -25,15 +25,15 @@ close that premise. The status of imported declarations is audited separately.
 | A2 | V | lem:extend: clipped minimum extension, including empty domain |
 | A3 | V | def:word-prec and eq:short-word: order laws, prefix truncation |
 | A4 | V | def:word-elt, def:comp: coordinate order and compatibility |
-| A5 | O | prop:orders: linear extensions, mixed transitivity, compatible cases |
+| A5 | I | prop:orders: linear extensions, mixed transitivity, compatible cases |
 | A6 | V | eq:delta-iso: append isometry and pair distance classification |
-| A7 | O | lem:boring and rem:polymorphism: exact equivalence on compatible sets; clarify full-level wording |
+| A7 | I | lem:boring and rem:polymorphism: exact equivalence on compatible sets; clarify full-level wording |
 | B1 | V | def:posetdiary: exact four diary events |
 | B2 | V | def:interesting: interesting levels and shape deletion |
 | B3 | O | shape maps, uniqueness, embeddings and composition |
 | B4 | V | lem:lift(1): shape preservation under ambient maps |
 | B5 | V | lem:lift(2): extension of rooted equal-shape maps |
-| B6 | O | cited poset-diary representation and relative embedding-type bridge |
+| B6 | I | cited poset-diary representation and relative embedding-type bridge |
 | C1 | V | def:stree: rooted forest, levels, successor operation |
 | C2 | V | prop:monoid: insertion maps and closed monoid M1 |
 | C3 | V | prop:monoid: M2 skip decomposition |
@@ -41,10 +41,10 @@ close that premise. The status of imported declarations is audited separately.
 | C5 | V | lem:cone-cover: canonical fat maps and cone coverage |
 | C6 | I | thm:shaperamseyN, thm:shapeborel: finite action and Borel/Baire transfer |
 | D1 | V | lem:sync: interval/prefix and block coding |
-| D2 | O | lem:sync: root retention and exact embedding-type conclusion |
+| D2 | I | lem:sync: root retention and exact embedding-type conclusion |
 | D3 | I | finite colour transfer, thm:unrooted(1) |
 | D4 | I | Borel continuity and all-copy factorization |
-| D5 | I | thm:unrooted(2): Souslin-measurable colouring (compatible diary interface) |
+| D5 | I | thm:unrooted(2): Souslin-measurable colouring (literal diary hypotheses) |
 | E1 | I | generic poset: one-point types, countability and extension property |
 | E2 | I | prop:complete: construct a type-complete diary (including cited construction) |
 | E3 | V | lem:hereditary: type-complete levels of copies |
@@ -53,9 +53,9 @@ close that premise. The status of imported declarations is audited separately.
 | F1 | V | lem:axioms: typed approximations, A1 |
 | F2 | V | lem:axioms: A2, depth/terminal-level formula |
 | F3 | V | lem:axioms: closedness of the approximation image |
-| F4 | I | lem:a31-a4: A3.1 |
+| F4 | V | lem:a31-a4: A3.1 |
 | F5 | I | lem:a31-a4: A4 finite restriction and all extensions |
-| F6 | I | prop:a32: ordinary A3.2, no weakening |
+| F6 | V | prop:a32: ordinary A3.2, no weakening |
 | F7 | I | thm:main: exact topological Ramsey-space theorem via abstract Ellentuck |
 
 ## Parallel work boundaries
@@ -764,3 +764,12 @@ rather than V until the new per-module audit reports the declarations.
 - UnrootedRamsey implements the literal shape-function type and its pointwise topology. Use one synchronized replacement into an arbitrary compatible target of diary type with the one-point extension property. Parameterize by the ambient word action; for a subcopy pull back its shape map through the reference image using hereditary recompression, then lift via the verified simultaneous converse lifting theorem. The finite parameter uses one evaluation per source leaf; finite sources have a common bounded level. Thus finite_diary_ramsey and souslin_diary_ramsey cover the compatible diary versions of the two main unrooted assertions. D3/D4/D5 I (the general literal-diary compatibility result remains B6 O).
 - DiaryRamseyTransfer packages the rooted parameter and its actual relative-domain colouring. Continuous pullback to fat trees uses finite determination of the recorded approximations, not the diary Ellentuck topology. The local finite endpoint colours the set r_m[[a,Y]]; the local infinite endpoint colours [a,Y] in its subspace approximation topology. The finite and infinite parts do not use ordinary diary A.3(2). C6 I, new topology and Souslin interfaces await compilation. D2 remains O for the exact manuscript source event/boring and compatibility hypotheses.
 - 31/36 implemented (86.1%), 21/36 verified (58.3%). These are proof-code completions at the stated compatible interfaces, not kernel results for the main theorems. Manual adversarial review only; no independent referees/local Lean. One batched push.
+
+## Thirty-fifth joint batch: literal diary compatibility and exact interfaces
+
+- Run 46196489627 at c8956ff4a2e072b91d31d0babdff278e442e75e8: CopyAmalgamationAxioms, including ordinary amalgamation_nonempty and amalgamation_refine, passed the exact-head allowed-axiom audit. The compatible_subdiary premise also passed at this head; promote F4/F6 (relative to DiaryBase, whose existence is tracked separately). AssembledDiary, including actual_event, imageLeaf_diary and imageLeaf_fixed, passed. Four errors remain: GenericPoset dependent order transport, SouslinTransfer namespace qualification, CopyPigeonhole explicit typed approximation coercions, NormalizedTails projection and normalization rewrites. Repair them in this batch. No further V promotions.
+- DiaryCompatibility proves local compatibility of each diary event. For new-perp only the designated ordered pair may be inverted among coordinatewise ordered parents; those endpoints are unrelated, not already strictly ordered. For new-prec, the extreme letters lie in the coordinatewise lower/upper cones of the endpoints, and monotonicity holds on coordinatewise ordered pairs. Split and leaf preserve compatibility by direct append bounds. Induction from the empty root gives compatibility of the whole diary.
+- CompressionReflection strengthens LevelIso.distance to distance_pair and proves lex orientation at arbitrary common prefix cuts. When the compressed family is compatible, induction on each pair of prefixes gives both distance equalities and compatibility: at a skipped coordinate use the exact boring parent isomorphism and the exclusion of new incompatibility; at a retained coordinate both pairs append the same letters. Compatibility and the antichain property therefore follow from diary type. This supplies the formerly cited compatibility/representation bridge and general subdiary assertion for diary types; B6 I. The general composition theorem on arbitrary incompatible families remains B3 O; the compatible restriction and uniqueness interfaces were previously proved.
+- LevelStructure packages the two level partial orders, lex totality and extensions, mixed laws via the existing WordOrder lemmas, and the three disjoint compatible cases (A5 I). It proves the literal set-level boring-extension criterion (A7 I), the equivalence with polymorphisms of the directed reflexive path, and the full-level converse: each coordinatewise unit-step pair is compatible, and boring preserves its two distances, forcing preservation of the path. Conversely non-expansive append preserves all relations and compatibility for arbitrary pairs, including incompatible pairs, by retaining any old witness of strict comparison and reflecting a new terminal extreme witness to an old coordinate.
+- RootedTraceSource derives compatibility and the literal trace from the manuscript's source conditions, including the last singleton and empty levels. rooted_synchronisation has the actual target diary-type and root hypotheses, no extra compatibility premise. splice_full_conclusion derives all lower prefix levels, fixed short leaves, absence of a leaf at the cut, the interesting-level decomposition, and exact full shape type after replacing the tail. D2 I. The unrooted Ramsey endpoints now have the literal diary assumptions. Same-target replacement calls rooted_universality directly, so the independent rooted Ramsey proof does not even use the protected word amalgamation construction in the identical-target case.
+- 35/36 implemented (97.2%), 23/36 verified (63.9%). These are proof code counts, not full kernel verification; the new interfaces are uncompiled. The remaining open implementation is general shape preservation/composition for arbitrary incompatible word families. Manual adversarial review only, no independent referee agents/local Lean. One joint push.

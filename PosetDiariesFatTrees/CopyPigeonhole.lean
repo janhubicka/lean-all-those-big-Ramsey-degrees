@@ -112,6 +112,7 @@ theorem pigeonhole_of_transfer {n d : Nat} {a : (Sys X₀).Approx n}
     rintro b ⟨X,hX,hb⟩
     have he := hmono X hX Q hQ
     change c (approx (n+1) X) = c (approx (n+1) Q) at he
+    change approx (n+1) X = b at hb
     rw [hb] at he
     by_contra hn
     simp [c,hn,h] at he
@@ -120,6 +121,7 @@ theorem pigeonhole_of_transfer {n d : Nat} {a : (Sys X₀).Approx n}
     rintro b ⟨X,hX,hb⟩ hbO
     have he := hmono X hX Q hQ
     change c (approx (n+1) X) = c (approx (n+1) Q) at he
+    change approx (n+1) X = b at hb
     rw [hb] at he
     simp [c,hbO,h] at he
 
