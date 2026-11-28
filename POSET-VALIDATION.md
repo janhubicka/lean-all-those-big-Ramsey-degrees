@@ -13,9 +13,9 @@ close that premise. The status of imported declarations is audited separately.
 | B. Diaries and shape maps | 4/6 (66.7%) | 4/6 (66.7%) | 6 |
 | C. Rooted successor monoid and fat images | 5/6 (83.3%) | 5/6 (83.3%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 1/5 (20.0%) | 1/5 (20.0%) | 5 |
-| E. Generic poset and type-complete levels | 3/5 (60.0%) | 1/5 (20.0%) | 5 |
+| E. Generic poset and type-complete levels | 4/5 (80.0%) | 2/5 (40.0%) | 5 |
 | F. Copy space and abstract Ellentuck | 6/7 (85.7%) | 2/7 (28.6%) | 7 |
-| **Overall** | **24/36 (66.7%)** | **18/36 (50.0%)** | **36** |
+| **Overall** | **25/36 (69.4%)** | **19/36 (52.8%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -45,9 +45,9 @@ close that premise. The status of imported declarations is audited separately.
 | D3 | O | finite colour transfer, thm:unrooted(1) |
 | D4 | O | Borel continuity and all-copy factorization |
 | D5 | O | thm:unrooted(2): exact Borel statement |
-| E1 | O | generic poset: one-point types, countability and extension property |
+| E1 | I | generic poset: one-point types, countability and extension property |
 | E2 | O | prop:complete: construct a type-complete diary (including cited construction) |
-| E3 | I | lem:hereditary: type-complete levels of copies |
+| E3 | V | lem:hereditary: type-complete levels of copies |
 | E4 | V | lem:word-amalg(1): rooted universality fixing finite leaves |
 | E5 | I | lem:word-amalg(2): countable extension respecting the prescribed subforest; block and sandwich argument |
 | F1 | V | lem:axioms: typed approximations, A1 |
@@ -731,3 +731,12 @@ rather than V until the new per-module audit reports the declarations.
 - CopyPullback pulls arbitrary subcopies back through a map between two copies using hereditary recompression, not merely the coded-order embedding. Pullback preserves the smaller approximation under pointwise root retention and stem fixation. NormalizedAction proves the intermediate ambient image has the same relative shape, same roots and same compressed type. Thus the intermediate tail has the required trace by the explicit subdiary premise, even if it is outside the target. TransferCopies uses the single actual tail map to construct the enumerated copy and exact finite stem.
 - TransferConstruction constructs ConcreteTransfer for any finite depth: use a reference X in [a,Y]; normalize its tail; map it by F and the replacement. For the large cone use F acting on the actual tail of Y (compose with a lift of Y's normalized tail). Pull any member of that cone back to Y, preserve its approximation, and lift the common normalized tail by G. Then its image is exactly the parameter copy for F composed with G. LeafFinitary follows by one evaluation at the fixed normalized node for each reference leaf. The existing finite Ramsey transfer yields concrete_pigeonhole; F5 I, pending checks and the cited premise. CopyEllentuck now has an endpoint taking only DiaryBase and LiteralSubdiary, no A.3 or A.4 premises. F7 not credited until the existence and subdiary obligations are discharged. D2 remains open for exact manuscript source hypotheses and B6.
 - 24/36 implemented (66.7%), 18/36 verified (50.0%). New code awaits kernel checking; no claim of a fully checked Ellentuck theorem. No independent referee agents or local compilation available. Manual adversarial inspection only. One larger joint push.
+
+## Thirty-first joint batch: countable generic poset, doubled coding, and subdiary restriction
+
+- Run 46188608934 at 3bec8e4fbe1fae7ee1117b8e793fc877deff8181: CopyPoset (including copy_typeComplete) and PrefixSplicing (including splice_shape) compiled and passed the exact-head allowed-axiom audit. Promote E3 to V. CopyClosed failed on unfolding the limit enumeration in StrictMono; RootedAmalgamation failed on enumeration simp, implicit root parameters and encodeForest_append simp. Repair all reported errors. Downstream normalized-tail and axiom modules were unbuilt, so no promotions for them.
+- AllTypeExtension realizes every one-point type at once, comparing two new distinct points only by forced comparison through an old point. Extend types from a subset by downward/upward closure. GenericPoset iterates finite labelled stages, retaining all old labels and their order, and takes the induced order on a separate wrapper of Nat. The finite-subset argument realizes any type in the next stage. E1 I; no kernel-check claim. This avoids assuming existence of a countable generic poset or importing an unproved Fraisse-limit existence theorem.
+- DoubledCode and DoubledTypes implement the initial coding of the enumerated poset (cited Proposition 5.1), including compatibility, antichain, exact order and the active even-level prefix/type bijection used in the modified Theorem 5.2. The full event-by-event refinement into a diary, with explicit leaf-removal levels, remains E2 O. No assertion that the doubled code itself is a diary or already type-complete.
+- TraceCompressionDiary supplies the compression part of Observation 6.5: reverse transport at retained levels using the lifted ambient map, all levels below a leaf of the compressed family are retained, and the last finite level is singleton. Distinguish the two relation-event kinds by the directed distance of their unique newly resolved pair. StepRigidity now exports a stronger witness returning its actual kind; the old Nonempty interface is a wrapper, not a duplicate proof.
+- RestrictTrace proves a parent-bijection step with no new resolved pairs is boring. Restriction of a leaf/split/relatedness event either preserves the corresponding event or becomes boring. Thus a subset of a compatible literal diary compresses to a diary. The unrestricted compatibility assertion of Prop. 4.1 remains unproved; however the applications of the subdiary lemma all use compatible compressed source families, as derived by shapeType_pairwiseCompatible. Narrow the explicit LiteralSubdiary premise accordingly, and supply it via compatible_subdiary in ellentuck_of_compatible_base. This removes that premise at the new endpoint, pending compilation; B6 remains O for the broader cited structural claims and D2 for the exact hypotheses.
+- 25/36 implemented (69.4%), 19/36 verified (52.8%). New code is not kernel checked; F7 O until the base-diary existence and actual endpoint are verified. Manual review, no independent referees or local Lean. One large commit.

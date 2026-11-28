@@ -237,12 +237,28 @@ theorem shapeType_subset_transfer {Y Z : Set Word} (hc : PairwiseCompatible Y)
 /-- The exact remaining external combinatorial premise is the
 subdiary theorem for literal diaries (Observation 6.5). No assertion
 about compression of a general target is assumed. -/
+theorem shapeType_pairwiseCompatible (Y : Set Word) (hc : PairwiseCompatible Y) :
+    PairwiseCompatible (shapeType Y) := by
+  obtain ⟨F,hF,h⟩ := RootedWord.exists_unrooted_lift Y hc
+  rintro _ ⟨u,hu,rfl⟩ _ ⟨v,hv,rfl⟩ hlex
+  have he := (RootedWord.isometric_lex_iff RootedWord.emptyRoots_length F hF
+    (RootedWord.unrootedNode (shape Y u)) (RootedWord.unrootedNode (shape Y v))).mpr hlex
+  change lexLT (RootedWord.wordAction F (shape Y u))
+    (RootedWord.wordAction F (shape Y v)) at he
+  rw [h u hu,h v hv] at he
+  have hcomp := hc u hu v hv he
+  apply (RootedWord.isometric_compatible_iff RootedWord.emptyRoots_length F hF
+    (RootedWord.unrootedNode (shape Y u)) (RootedWord.unrootedNode (shape Y v))).mp
+  change compatible (RootedWord.wordAction F (shape Y u))
+    (RootedWord.wordAction F (shape Y v))
+  rwa [h u hu,h v hv]
+
 theorem subdiary_of_diary_type
-    (hsub : ∀ D : Set Word, IsDiary D → ∀ B : Set Word, B ⊆ D → IsDiary (shapeType B))
+    (hsub : ∀ D : Set Word, PairwiseCompatible D → IsDiary D → ∀ B : Set Word, B ⊆ D → IsDiary (shapeType B))
     {Y Z : Set Word} (hc : PairwiseCompatible Y) (hY : IsDiary (shapeType Y))
     (hZ : Z ⊆ Y) : IsDiary (shapeType Z) := by
   rw [shapeType_subset_transfer hc hZ]
-  apply hsub (shapeType Y) hY
+  apply hsub (shapeType Y) (shapeType_pairwiseCompatible Y hc) hY
   exact Set.image_mono hZ
 
 end PosetDiariesFatTrees

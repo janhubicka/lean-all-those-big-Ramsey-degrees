@@ -16,7 +16,7 @@ structure DiaryBase (s : Nat → Word) where
   cuts : ∀ n, TypeComplete (Set.range s) (leafCut s n)
 
 def LiteralSubdiary : Prop :=
-  ∀ D : Set Word, IsDiary D → ∀ E : Set Word, E ⊆ D → IsDiary (shapeType E)
+  ∀ D : Set Word, PairwiseCompatible D → IsDiary D → ∀ E : Set Word, E ⊆ D → IsDiary (shapeType E)
 
 variable {s : Nat → Word}
 

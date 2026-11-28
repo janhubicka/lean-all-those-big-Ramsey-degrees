@@ -263,3 +263,17 @@ The coded-poset scope is deliberately not global: the list order and the rooted 
 | `CopyEllentuck` | `ellentuck_of_diaryBase` (base existence data and literal subdiary premise) |
 
 Normalize the reference tail by retaining its actual root and compressing the suffix. Every pullback of a subcopy in the cone with the smaller stem has exactly the same normalized tail, so one ambient rooted map lifts it, giving the required factorization. No lexicographic rebasing map is needed. The pointwise parameter map uses a single evaluation of the monoid map per leaf, and the full approximation's finite dependence follows from finite leaf witnesses. The complete A.4 code is new and uncompiled. The endpoint still assumes the explicit literal-subdiary result and type-complete base data, not their existence proofs. In the preceding CI, the coded-order scope fixed RootedUniversality and RootTypes, and ProtectedBounds passed. E4 is now verified; the CopyPoset isomorphism coercions and PrefixSplicing final simplification are repaired here.
+
+### Generic poset, doubled coding and subdiary restriction
+
+| Module | Main interface |
+|---|---|
+| `AllTypeExtension` | `allExtensionOrder`, `extendType`, `allExtension_realizes_subtype` |
+| `GenericPoset` | `stage`, `stageEmbedding`, `extensionProperty`, `enumeration` |
+| `DoubledCode` | `code_prec_iff`, `code_prefixAntichain`, `code_compatible`, `activeRows_level` |
+| `DoubledTypes` | `activeType_bijective`, `even_level_without_leaf`, `code_related_to_active`, `even_level_card` |
+| `TraceCompressionDiary` | `event_kind_unique`, `trace_compression`, `shapeType_diary_of_trace` |
+| `RestrictTrace` | `boring_of_parent_bijective`, `restrict_trace`, `compatible_subdiary` |
+| `CopyEllentuck` | `ellentuck_of_compatible_base` (only the actual base existence data) |
+
+A concrete countable poset is constructed by iterating simultaneous realization of all one-point types over finite labelled stages. The doubled coding preserves and reflects the poset, is a compatible antichain, and at each even level the remaining prefixes after the unique leaf is removed are bijective with all abstract one-point types. The subsequent event refinement to the type-complete diary is not yet formalized. Subdiary restriction is implemented on compatible literal diaries; the needed compatibility of the compressed source family follows by ambient lifting. All downstream subdiary hypotheses have been narrowed to this version, so the new Ellentuck endpoint needs only DiaryBase and a point of the copy space. The stronger general claim that every literal diary is compatible remains separate (B6 open). The new modules are pending CI.

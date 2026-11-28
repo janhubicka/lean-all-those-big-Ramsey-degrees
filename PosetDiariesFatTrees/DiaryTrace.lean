@@ -138,7 +138,7 @@ theorem exists_trace_of_diary_type (Y : Set Word) (hc : PairwiseCompatible Y)
 to the literal compressed type of Y. This is the actual trace
 interface used for the image of a synchronised subset. -/
 theorem exists_trace_of_subset_diary_type
-    (hsub : ∀ D : Set Word, IsDiary D → ∀ B : Set Word, B ⊆ D → IsDiary (shapeType B))
+    (hsub : ∀ D : Set Word, PairwiseCompatible D → IsDiary D → ∀ B : Set Word, B ⊆ D → IsDiary (shapeType B))
     {Y Z : Set Word} (hc : PairwiseCompatible Y) (hD : IsDiary (shapeType Y))
     (hZ : Z ⊆ Y) :
     ∃ e : Nat → Option DiaryEvent, ∀ n, traceStep Z n (e n) :=

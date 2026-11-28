@@ -83,7 +83,7 @@ theorem exists_replacement {A Y X B : Set Word} {l : Nat}
     (hl : ∀ a ∈ A, a.length = l) (hBA : B ⊆ A)
     (hcY : PairwiseCompatible Y) (haY : PrefixAntichain Y)
     (hY : IsDiary (shapeType Y))
-    (hsub : ∀ D : Set Word, IsDiary D → ∀ E : Set Word, E ⊆ D → IsDiary (shapeType E))
+    (hsub : ∀ D : Set Word, PairwiseCompatible D → IsDiary D → ∀ E : Set Word, E ⊆ D → IsDiary (shapeType E))
     (f : RootedWord A → Word) (hf : Function.Injective f)
     (hfY : ∀ x, f x ∈ Y)
     (hprec : ∀ x y, wordPrec (f x) (f y) ↔ wordPrec x.absolute y.absolute)

@@ -86,3 +86,10 @@ import PosetDiariesFatTrees.CopyPullback
 import PosetDiariesFatTrees.NormalizedAction
 import PosetDiariesFatTrees.TransferCopies
 import PosetDiariesFatTrees.TransferConstruction
+
+import PosetDiariesFatTrees.AllTypeExtension
+import PosetDiariesFatTrees.GenericPoset
+import PosetDiariesFatTrees.DoubledCode
+import PosetDiariesFatTrees.DoubledTypes
+import PosetDiariesFatTrees.TraceCompressionDiary
+import PosetDiariesFatTrees.RestrictTrace

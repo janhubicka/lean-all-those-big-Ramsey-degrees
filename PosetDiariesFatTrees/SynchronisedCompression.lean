@@ -161,7 +161,7 @@ of the manuscript. A single J works for every such source family. -/
 theorem exists_rooted_compression {l : Nat} (hl : ∀ a ∈ A, a.length = l)
     (Y : Set Word) (hcY : PairwiseCompatible Y) (haY : PrefixAntichain Y)
     (hY : IsDiary (shapeType Y))
-    (hsub : ∀ D : Set Word, IsDiary D → ∀ B : Set Word, B ⊆ D → IsDiary (shapeType B))
+    (hsub : ∀ D : Set Word, PairwiseCompatible D → IsDiary D → ∀ B : Set Word, B ⊆ D → IsDiary (shapeType B))
     (f : RootedWord A → Word) (hf : Function.Injective f)
     (hfY : ∀ x, f x ∈ Y)
     (hprec : ∀ x y, wordPrec (f x) (f y) ↔ wordPrec x.absolute y.absolute)

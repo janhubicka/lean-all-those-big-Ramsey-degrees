@@ -1,4 +1,5 @@
 import PosetDiariesFatTrees.TransferConstruction
+import PosetDiariesFatTrees.RestrictTrace
 
 /-! The downstream endpoint uses the pinned abstract Ellentuck
 theorem exactly once. These hypotheses are the remaining concrete
@@ -70,5 +71,13 @@ theorem ellentuck_of_diaryBase
   apply ellentuck_from_pigeonhole X₀ P hsub
   intro n a B d hd O
   exact concrete_pigeonhole X₀ P hsub a B hd O
+
+/-- All applications of the cited subdiary assertion have compatible
+source families. The restriction theorem supplies exactly that
+version, so no external subdiary premise remains at this endpoint. -/
+theorem ellentuck_of_compatible_base
+    (P : DiaryBase s) :
+    IsTopologicalRamseySpaceTextbook (S := Sys X₀) :=
+  ellentuck_of_diaryBase X₀ P (fun D hc hD Z hZ => compatible_subdiary hc hD hZ)
 
 end PosetDiariesFatTrees.CopySpace

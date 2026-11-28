@@ -119,6 +119,7 @@ theorem closed_of_completeCuts
       (hcoh (i+1) n (i+1) le_rfl (by omega)) i (Nat.lt_succ_self _)
   have hy : StrictMono (fun i => (y i).length) := by
     intro i j hij
+    change (y i).length < (y j).length
     rw [hyval i (j+1) (by omega),hyval j (j+1) (by omega)]
     exact (Y (j+1)).property.1 hij
   have hsub : Set.range y ⊆ Set.range s := by

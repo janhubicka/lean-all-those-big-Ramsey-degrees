@@ -327,6 +327,7 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.RootedWord.exists_unrooted_lift
 #print axioms PosetDiariesFatTrees.shape_subset_transfer
 #print axioms PosetDiariesFatTrees.shapeType_subset_transfer
+#print axioms PosetDiariesFatTrees.shapeType_pairwiseCompatible
 #print axioms PosetDiariesFatTrees.subdiary_of_diary_type
 
 -- audit-module: PosetDiariesFatTrees.IntervalTrace
@@ -361,6 +362,7 @@ import PosetDiariesFatTrees
 
 -- audit-module: PosetDiariesFatTrees.StepRigidity
 #print axioms PosetDiariesFatTrees.split_step_letters
+#print axioms PosetDiariesFatTrees.relationStepData_of_labels_kind
 #print axioms PosetDiariesFatTrees.relationStepData_of_event
 #print axioms PosetDiariesFatTrees.relation_step_letters
 #print axioms PosetDiariesFatTrees.diary_step_letters
@@ -392,6 +394,7 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.CopySpace.ellentuck_of_concrete_axioms
 #print axioms PosetDiariesFatTrees.CopySpace.ellentuck_from_pigeonhole
 #print axioms PosetDiariesFatTrees.CopySpace.ellentuck_of_diaryBase
+#print axioms PosetDiariesFatTrees.CopySpace.ellentuck_of_compatible_base
 
 -- audit-module: PosetDiariesFatTrees.ShapeMaps
 #print axioms PosetDiariesFatTrees.shape_prec_iff
@@ -513,3 +516,45 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.CopySpace.normNode_eq_of_approx
 #print axioms PosetDiariesFatTrees.CopySpace.concreteTransfer_of_replacement
 #print axioms PosetDiariesFatTrees.CopySpace.concrete_pigeonhole
+
+-- audit-module: PosetDiariesFatTrees.AllTypeExtension
+#print axioms PosetDiariesFatTrees.OneType.forcedLT_trans
+#print axioms PosetDiariesFatTrees.OneType.allExtensionOrder
+#print axioms PosetDiariesFatTrees.OneType.extendType_lower
+#print axioms PosetDiariesFatTrees.OneType.extendType_upper
+#print axioms PosetDiariesFatTrees.OneType.allExtension_realizes_subtype
+
+-- audit-module: PosetDiariesFatTrees.GenericPoset
+#print axioms PosetDiariesFatTrees.GenericPoset.stage_size_strict
+#print axioms PosetDiariesFatTrees.GenericPoset.stage_le_iff
+#print axioms PosetDiariesFatTrees.GenericPoset.limitLE_at
+#print axioms PosetDiariesFatTrees.GenericPoset.stageEmbedding
+#print axioms PosetDiariesFatTrees.GenericPoset.extensionProperty
+
+-- audit-module: PosetDiariesFatTrees.DoubledCode
+#print axioms PosetDiariesFatTrees.DoubledCode.code_prec_iff
+#print axioms PosetDiariesFatTrees.DoubledCode.code_prefixAntichain
+#print axioms PosetDiariesFatTrees.DoubledCode.code_compatible
+#print axioms PosetDiariesFatTrees.DoubledCode.activeRows_level
+
+-- audit-module: PosetDiariesFatTrees.DoubledTypes
+#print axioms PosetDiariesFatTrees.DoubledCode.activeType_bijective
+#print axioms PosetDiariesFatTrees.DoubledCode.even_level_without_leaf
+#print axioms PosetDiariesFatTrees.DoubledCode.code_related_to_active
+#print axioms PosetDiariesFatTrees.DoubledCode.even_level_card
+
+-- audit-module: PosetDiariesFatTrees.TraceCompressionDiary
+#print axioms PosetDiariesFatTrees.relation_kinds_disjoint
+#print axioms PosetDiariesFatTrees.event_kind_unique
+#print axioms PosetDiariesFatTrees.trace_compression
+#print axioms PosetDiariesFatTrees.diary_of_fixed_trace
+#print axioms PosetDiariesFatTrees.shapeType_diary_of_trace
+
+-- audit-module: PosetDiariesFatTrees.RestrictTrace
+#print axioms PosetDiariesFatTrees.boring_of_parent_bijective
+#print axioms PosetDiariesFatTrees.restricted_boring
+#print axioms PosetDiariesFatTrees.restricted_leaf_step
+#print axioms PosetDiariesFatTrees.restricted_relation_step
+#print axioms PosetDiariesFatTrees.restricted_split_step
+#print axioms PosetDiariesFatTrees.restrict_trace
+#print axioms PosetDiariesFatTrees.compatible_subdiary

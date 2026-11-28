@@ -145,7 +145,7 @@ theorem framedWords_enumeration {A : Set Word} (hA : A.Nonempty) :
   · intro hw
     obtain ⟨i,hi⟩ := wordEnumeration_surjective w
     have h : wordEnumeration i ∈ framedWords A := hi.symm ▸ hw
-    exact ⟨i,by simp [q,h,hi]⟩
+    exact ⟨i,by change (if wordEnumeration i ∈ framedWords A then wordEnumeration i else a ++ framed []) = w; rw [if_pos h,hi]⟩
 
 /-- A map on a domain containing the short leaves respects root
 cones as soon as it fixes those leaves. This form is usable for
@@ -214,6 +214,7 @@ theorem extend_protected {X Y : Set Word} {l : Nat}
     rw [← hq]
     exact ⟨n,rfl⟩
   have hc := protected_stageControls
+    (A := level Y l) (B := level X l) (W := shortLeaves Y l)
     (fun _ ha => ha.2) (fun _ hb => hb.2) (fun _ hw => hw.2) q hq'
   obtain ⟨G,hG⟩ := extend_over_sequence q hY hc g₀
   let D := shortLeaves Y l ∪ protectedWords (level X l)
@@ -253,7 +254,7 @@ theorem encodeForest_append {l : Nat} {a : Word}
     have h := List.take_append_drop l (a ++ p)
     rw [ht] at h
     exact List.append_cancel_left h
-  simp [encodeForest,hlen,ht,hd]
+  rw [encodeForest,if_neg hlen,ht,hd]
 
 theorem encodeForest_long {A : Set Word} {l : Nat}
     (ha : ∀ a ∈ A, a.length = l) {w : Word} (hw : w ∈ coneWords A) :

@@ -164,7 +164,7 @@ structure RelationStepData (S : Set Word) (n : Nat) where
   unique_pair : (boundaryNew S n (n+1)).Subsingleton
   distance : wordDelta pair.1.val pair.2.val = if isPrec then 2 else 1
 
-theorem relationStepData_of_labels {S : Set Word} {n : Nat}
+theorem relationStepData_of_labels_kind {S : Set Word} {n : Nat}
     (hc : PairwiseCompatible S) (b : Bool) (v w : level S n)
     (hlex : lexLT v.val w.val) (hn : ¬ related v.val w.val)
     (he : level S (n+1) = appendBy (level S n) (relationLetter b v.val w.val))
@@ -172,7 +172,7 @@ theorem relationStepData_of_labels {S : Set Word} {n : Nat}
     (hlabels : if b then
       relationLetter b v.val w.val v.val = 0 ∧ relationLetter b v.val w.val w.val = 2
       else relationLetter b v.val w.val v.val = 2 ∧ relationLetter b v.val w.val w.val = 1) :
-    Nonempty (RelationStepData S n) := by
+    ∃ d : RelationStepData S n, d.isPrec = b := by
   let L := relationLetter b v.val w.val
   let x : level S (n+1) := ⟨v.val ++ [L v.val],he.ge ⟨v.val,v.property,rfl⟩⟩
   let y : level S (n+1) := ⟨w.val ++ [L w.val],he.ge ⟨w.val,w.property,rfl⟩⟩
@@ -190,12 +190,25 @@ theorem relationStepData_of_labels {S : Set Word} {n : Nat}
         L v.val = 2 ∧ L w.val = 1) at hlabels
       cases b <;> simp at hlabels <;> rw [hlabels.1,hlabels.2] <;> norm_num
   refine ⟨⟨b,v,w,he,(x,y),hp,parent_of_snoc v _ x.property,
-    parent_of_snoc w _ y.property,hsub,?_⟩⟩
+    parent_of_snoc w _ y.property,hsub,?_⟩,rfl⟩
   change wordDelta (v.val ++ [L v.val]) (w.val ++ [L w.val]) = _
   rw [wordDelta_append_letter hl,hd]
   change (if b then L v.val = 0 ∧ L w.val = 2 else
     L v.val = 2 ∧ L w.val = 1) at hlabels
   cases b <;> simp at hlabels <;> rw [hlabels.1,hlabels.2] <;> norm_num
+
+
+theorem relationStepData_of_labels {S : Set Word} {n : Nat}
+    (hc : PairwiseCompatible S) (b : Bool) (v w : level S n)
+    (hlex : lexLT v.val w.val) (hn : ¬ related v.val w.val)
+    (he : level S (n+1) = appendBy (level S n) (relationLetter b v.val w.val))
+    (hsub : (boundaryNew S n (n+1)).Subsingleton)
+    (hlabels : if b then
+      relationLetter b v.val w.val v.val = 0 ∧ relationLetter b v.val w.val w.val = 2
+      else relationLetter b v.val w.val v.val = 2 ∧ relationLetter b v.val w.val w.val = 1) :
+    Nonempty (RelationStepData S n) := by
+  obtain ⟨d,_⟩ := relationStepData_of_labels_kind hc b v w hlex hn he hsub hlabels
+  exact ⟨d⟩
 
 theorem relationStepData_of_event {S : Set Word} {n : Nat}
     (hc : PairwiseCompatible S) (h : RelationAt S n) :

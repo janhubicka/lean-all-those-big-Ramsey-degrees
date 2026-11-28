@@ -42,7 +42,7 @@ theorem aboveCut_cones (S : Set Word) (l : Nat) :
 
 theorem aboveCut_trace {S : Set Word} (l : Nat)
     (hc : PairwiseCompatible S) (hD : IsDiary (shapeType S))
-    (hsub : ∀ D : Set Word, IsDiary D → ∀ E : Set Word, E ⊆ D → IsDiary (shapeType E)) :
+    (hsub : ∀ D : Set Word, PairwiseCompatible D → IsDiary D → ∀ E : Set Word, E ⊆ D → IsDiary (shapeType E)) :
     ∃ e : Nat → Option DiaryEvent, ∀ n, traceStep (aboveCut S l) n (e n) :=
   exists_trace_of_subset_diary_type hsub hc hD (fun _ hw => hw.1)
 
@@ -52,7 +52,7 @@ prefix levels through the cut. -/
 theorem splice_copy {s : Nat → Word} (hs : StrictMono (fun i => (s i).length))
     (hc : PairwiseCompatible (Set.range s)) (ha : PrefixAntichain (Set.range s))
     (hD : IsDiary (Set.range s))
-    (hsub : ∀ D : Set Word, IsDiary D → ∀ E : Set Word, E ⊆ D → IsDiary (shapeType E))
+    (hsub : ∀ D : Set Word, PairwiseCompatible D → IsDiary D → ∀ E : Set Word, E ⊆ D → IsDiary (shapeType E))
     {A : Set Word} {l : Nat} (X Y : Copy s)
     (R : RootedReplacement A l (Set.range Y.val))
     (hstem : belowCut (Set.range X.val) l ⊆ Set.range Y.val)
