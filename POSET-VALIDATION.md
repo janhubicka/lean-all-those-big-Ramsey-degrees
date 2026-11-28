@@ -9,13 +9,13 @@ close that premise. The status of imported declarations is audited separately.
 
 | Track | Implemented | Verified | Units |
 |---|---:|---:|---:|
-| A. Ternary words and boring extensions | 7/7 (100%) | 5/7 (71.4%) | 7 |
+| A. Ternary words and boring extensions | 7/7 (100%) | 7/7 (100%) | 7 |
 | B. Diaries and shape maps | 6/6 (100%) | 5/6 (83.3%) | 6 |
 | C. Rooted successor monoid and fat images | 6/6 (100%) | 6/6 (100%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 5/5 (100%) | 4/5 (80.0%) | 5 |
 | E. Generic poset and type-complete levels | 5/5 (100%) | 5/5 (100%) | 5 |
 | F. Copy space and abstract Ellentuck | 7/7 (100%) | 5/7 (71.4%) | 7 |
-| **Overall** | **36/36 (100%)** | **30/36 (83.3%)** | **36** |
+| **Overall** | **36/36 (100%)** | **32/36 (88.9%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -25,9 +25,9 @@ close that premise. The status of imported declarations is audited separately.
 | A2 | V | lem:extend: clipped minimum extension, including empty domain |
 | A3 | V | def:word-prec and eq:short-word: order laws, prefix truncation |
 | A4 | V | def:word-elt, def:comp: coordinate order and compatibility |
-| A5 | I | prop:orders: linear extensions, mixed transitivity, compatible cases |
+| A5 | V | prop:orders: linear extensions, mixed transitivity, compatible cases |
 | A6 | V | eq:delta-iso: append isometry and pair distance classification |
-| A7 | I | lem:boring and rem:polymorphism: exact equivalence on compatible sets; clarify full-level wording |
+| A7 | V | lem:boring and rem:polymorphism: exact equivalence on compatible sets; clarify full-level wording |
 | B1 | V | def:posetdiary: exact four diary events |
 | B2 | V | def:interesting: interesting levels and shape deletion |
 | B3 | I | shape maps, uniqueness, embeddings and composition |
@@ -798,3 +798,10 @@ rather than V until the new per-module audit reports the declarations.
 - Promote B6: literal diary compatibility, compressed_relations_at_cut, shapeType_compatible_iff, diaryType_antichain, subdiary_of_type and the literal trace of a diary-type family are all checked. The arbitrary-family composition obligation B3 is distinct and remains pending. Promote C6: finiteMonoidColouring and souslinMonoidColouring audited, using the fat-tree Souslin closure, associatedMap_continuous and fat_cone_cover. Promote D3/D4/D5 for the unrooted assertions: finite_diary_ramsey_exact and souslin_diary_ramsey_exact, with parameter_cone and parameter_continuous, compiled and passed audit. In particular, the exact unrooted Ramsey theorems do not import the rooted copy-space transfer or A.3(2). The relative-domain rooted endpoints are still pending under F5/F7; the exact general source synchronization interface D2 still awaits checking.
 - TailAgreement.normalized_tail_eq_of_approx and CopyPullback.pullback_copy/pullback_approx also passed. Fix the next blocker NormalizedAction: give the absolute image of tailNodes an explicit typed equality, package the action on absolute words in hval, fix the indentation of the membership proof and use hval in the image and root equations. These repairs retain the original theorem statements. GeneralRecompression: use a typed calc for monotonicity and strict increase, transport a membership by the set equality without rewriting the subtype, give the four if guards explicitly, and use congrArg on the induction hypothesis rather than rewriting through shape/relativeShape aliases. LevelStructure: remove two redundant rfl after getElem_ofFn. Proactively make the terminal empty-level argument in RootedTraceSource use an explicit length bound. No claim of validation of these fixes until the next build.
 - 36/36 implemented (100%); 30/36 verified (83.3%). The six remaining obligations are A5/A7, B3, D2, F5/F7. In particular the main diary Ellentuck endpoint and rooted relative-domain Ramsey theorem are not yet kernel verified, even though the base and independent unrooted theorems are. Manual inspection only; no independent referee agents or local Lean. One batch.
+
+## Thirty-ninth joint batch: level structure verified, cone construction repairs and presentation bridge
+
+- Exact head fbb7cb38d1aa259e2dd981f27699cec919416308, run 46202854124: LevelStructure (lexWordOrder, coordinateWordOrder, coded_le_lex, coordinate_le_lex, coded_le_coordinate, compatible_order_cases, boring_extension_iff, nonexpansive_iff_preservesPath, nonexpansive_full_levelIso and full_boring_iff_nonexpansive) passed. The mixed transitivity laws in WordOrder were already checked. Promote A5/A7. GeneralRecompression passed (including general_shape_subset_transfer), but B3 still needs the GeneralShapeMaps endpoint. NormalizedAction and TransferCopies passed (normalizedAction_family, normalized_then_replace, exists_transferCopy, transferCopy_spec). No promotion of F5/F7.
+- Three failing module targets: GeneralShapeMaps (projection name shadowing raw compatible in PairRelations namespace, irreflexivity rather than Iff.rfl for a pair of equal leaves), RootedTraceSource (unfold membership in the short-length predicate), TransferConstruction (MMap.map/mem are the actual upstream fields, not val/property; explicit approximation equality before rewriting HasDepth). Repair all reported errors. Use the same explicit equality in DiaryRamseyTransfer to avoid the same downstream error, and simp only for the two stem/tail splice cases. Statements unchanged.
+- CopyTopology and CopyPresentation make explicit the presentation equivalence already used in the manuscript. SetCopies is the literal family of subsets with the prescribed compressed type, with range bijection and preservation of reduction. The shape-copy equivalence and topology bridge use exactly the existing finite-witness theorem: each recorded approximation depends on finitely many leaf evaluations, and each leaf depends on its next approximation. The two topologies are therefore homeomorphic. This additional presentation code awaits compilation and is independent of A4. No new obligation is counted for this refinement of the existing representation interface.
+- 36/36 implemented (100%); 32/36 verified (88.9%). Four obligations remain B3, D2, F5, F7. All new edits and the final rooted Ramsey endpoints await kernel verification. No independent referee agents or local Lean available; manual inspection only. One joint push.

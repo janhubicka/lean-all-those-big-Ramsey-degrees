@@ -29,19 +29,21 @@ theorem raw_compatible_implies_pair {u v : Word}
 theorem PairRelations.rawCompatible {u v U V : Word}
     (h : PairRelations u v U V)
     (hlen : u.length = v.length) (hlen' : U.length = V.length) :
-    compatible u v ↔ compatible U V := by
+    PosetDiariesFatTrees.compatible u v ↔ PosetDiariesFatTrees.compatible U V := by
   constructor
   · intro hc
     have hc' := raw_compatible_implies_pair hlen hc
     have hd := h.distance hlen hlen' hc'
     have hd' := h.swap.distance hlen.symm hlen'.symm (compatiblePair_symm.mp hc')
-    rw [compatible_iff_wordDelta,← hd,← hd']
+    apply (compatible_iff_wordDelta U V).mpr
+    rw [← hd,← hd']
     exact (compatible_iff_wordDelta _ _).mp hc
   · intro hc
     have hc' := raw_compatible_implies_pair hlen' hc
     have hd := h.symm.distance hlen' hlen hc'
     have hd' := h.symm.swap.distance hlen'.symm hlen.symm (compatiblePair_symm.mp hc')
-    rw [compatible_iff_wordDelta,← hd,← hd']
+    apply (compatible_iff_wordDelta u v).mpr
+    rw [← hd,← hd']
     exact (compatible_iff_wordDelta _ _).mp hc
 
 theorem shape_shorter_relations {S : Set Word} {u v : Word}
@@ -144,7 +146,9 @@ theorem shape_general_lex_shorter {S : Set Word} {u v : Word}
     have hp' : shape S u <+: shape S v := relativeShape_prefix hp
     by_cases huv : u = v
     · subst v
-      exact ⟨Iff.rfl,Iff.rfl⟩
+      have he : lexLT (shape S u) (shape S u) ↔ lexLT u u :=
+        ⟨fun h => False.elim (lexLT_ne h rfl),fun h => False.elim (lexLT_ne h rfl)⟩
+      exact ⟨he,he⟩
     · have hneq := fun he => huv (compression_injOn S hu hv he)
       have hlex := lexLT_of_proper_prefix hp huv
       have hlex' := lexLT_of_proper_prefix hp' hneq

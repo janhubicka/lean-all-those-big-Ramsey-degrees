@@ -99,16 +99,16 @@ theorem concreteTransfer_of_replacement {s : Nat → Word}
   have hYstem : belowCut (Set.range Y.val) l ⊆ Set.range Y.val :=
     fun _ hw => hw.1
   let π (F : MMap H) : Copy s :=
-    transferCopy P hsub hl X Y R hXstem hXcone F.val F.property
+    transferCopy P hsub hl X Y R hXstem hXcone F.map F.mem
   have hπ (F : MMap H) :
       reduction (π F) Y ∧
-      (∀ i, (π F).val i = transferWord hl R T F.val (X.val i)) ∧
+      (∀ i, (π F).val i = transferWord hl R T F.map (X.val i)) ∧
       ∀ k ≤ l, level (Set.range (π F).val) k = level (Set.range X.val) k :=
-    transferCopy_spec P hsub hl X Y R hXstem hXcone F.val F.property
+    transferCopy_spec P hsub hl X Y R hXstem hXcone F.map F.mem
   have hmaps (F : MMap H) :
       π F ∈ (Sys X₀).neighborhood (approx n X) Y := by
     refine ⟨(hπ F).1,Subtype.ext ?_⟩
-    exact transferCopy_approx P hsub hl X Y R hXstem hXcone F.val F.property n hXcut
+    exact transferCopy_approx P hsub hl X Y R hXstem hXcone F.map F.mem n hXcut
   have hfinite : LeafFinitary H π := by
     intro i
     let x := normNode hl T (X.val i)
@@ -118,9 +118,9 @@ theorem concreteTransfer_of_replacement {s : Nat → Word}
     by_cases hi : (X.val i).length < l
     · simp [transferWord,spliceMap,hi]
     · have he := hagree x (Nat.lt_succ_self _)
-      change F.val x = G.val x at he
+      change F.map x = G.map x at he
       simp only [transferWord,spliceMap,if_neg hi,normalizedAction]
-      change R.map (F.val x).absolute = R.map (G.val x).absolute
+      change R.map (F.map x).absolute = R.map (G.map x).absolute
       rw [he]
   have hcU : PairwiseCompatible U :=
     fun u hu v hv h => copy_compatible P.compatible Y u hu.1 v hv.1 h
@@ -131,21 +131,21 @@ theorem concreteTransfer_of_replacement {s : Nat → Word}
         (Sys X₀).neighborhood (approx n X) Z ⊆
           Set.range (fun G : MMap H => π (MMap.comp H F G)) := by
     let FK := MMap.comp H F K'
-    let Z := transferCopy P hsub hl Y Y R hYstem hYcone FK.val FK.property
-    have hZspec := transferCopy_spec P hsub hl Y Y R hYstem hYcone FK.val FK.property
+    let Z := transferCopy P hsub hl Y Y R hYstem hYcone FK.map FK.mem
+    have hZspec := transferCopy_spec P hsub hl Y Y R hYstem hYcone FK.map FK.mem
     have hZY : reduction Z Y := hZspec.1
     have hZapprox : approx d Z = approx d Y :=
-      Subtype.ext (transferCopy_approx P hsub hl Y Y R hYstem hYcone FK.val FK.property d hYcut)
+      Subtype.ext (transferCopy_approx P hsub hl Y Y R hYstem hYcone FK.map FK.mem d hYcut)
     have hZ : Z ∈ (Sys X₀).levelNeighborhood d Y := ⟨hZY,hZapprox⟩
     have hZv (i : Nat) :
-        Z.val i = spliceMap l (fun w => R.map (ambientActionWord hl F.val w)) (Y.val i) := by
+        Z.val i = spliceMap l (fun w => R.map (ambientActionWord hl F.map w)) (Y.val i) := by
       rw [hZspec.2.1 i]
       by_cases hi : (Y.val i).length < l
       · simp [transferWord,spliceMap,hi]
       · have hu : Y.val i ∈ U := ⟨⟨i,rfl⟩,by omega⟩
         simp only [transferWord,spliceMap,if_neg hi]
         apply congrArg R.map
-        exact normalizedAction_comp_of_lift hl U F.val K
+        exact normalizedAction_comp_of_lift hl U F.map K
           (hYcone hu) (hKagree _ hu)
     refine ⟨Z,hZ,amalgamation_nonempty X₀ P hsub _ Y hd hZ,?_⟩
     intro Q hQ
@@ -158,7 +158,7 @@ theorem concreteTransfer_of_replacement {s : Nat → Word}
     have habove (i : Nat) (hi : l ≤ (Y.val i).length) :
         l ≤ (Z.val i).length ∧ (Y.val i).take l = (Z.val i).take l := by
       have hm : Y.val i ∈ U := ⟨⟨i,rfl⟩,hi⟩
-      have hF := ambientActionWord_cone hl F.val (hYcone hm)
+      have hF := ambientActionWord_cone hl F.map (hYcone hm)
       rw [hZv i,spliceMap,if_neg (not_lt_of_ge hi)]
       exact ⟨(R.long _ hF.1).le,((R.root _ hF.1).trans hF.2).symm⟩
     have hQa := pullback_approx Y Z Q Q' e hQ'v hQv hQcut hshort
@@ -181,13 +181,13 @@ theorem concreteTransfer_of_replacement {s : Nat → Word}
     by_cases hi : i < n
     · have hx : (X.val i).length < l := hXcut ▸ leaf_before_cut X hi
       have hq : (Q'.val i).length < l := hQ'cut ▸ leaf_before_cut Q' hi
-      rw [transferWord,spliceMap,if_pos hx,spliceMap,if_pos hq]
+      simp only [transferWord,spliceMap,if_pos hx,if_pos hq]
       exact (leafApprox_eq_values Q'.property.1 X.property.1
         (congrArg (fun a : Approx s n => a.val) hQ'a) i hi).symm
     · have hx : l ≤ (X.val i).length := hXcut ▸ leaf_after_cut X (by omega)
       have hq : l ≤ (Q'.val i).length := hQ'cut ▸ leaf_after_cut Q' (by omega)
-      rw [transferWord,spliceMap,if_neg (not_lt_of_ge hx),
-        spliceMap,if_neg (not_lt_of_ge hq)]
+      simp only [transferWord,spliceMap,if_neg (not_lt_of_ge hx),
+        if_neg (not_lt_of_ge hq)]
       apply congrArg R.map
       have hnorm := normNode_eq_of_approx hl X Q' n i (by omega)
         hXcut hQ'cut hXcone hQ'cone
@@ -196,7 +196,7 @@ theorem concreteTransfer_of_replacement {s : Nat → Word}
       have hlift : (G (normNode hl T (X.val i))).absolute = Q'.val i := by
         rw [hnorm]
         exact hGagree _ hm
-      exact normalizedAction_comp_of_lift hl T F.val G
+      exact normalizedAction_comp_of_lift hl T F.map G
         (hQ'cone hm) hlift
   exact ⟨⟨π,hmaps,hfinite,hcover⟩⟩
 
@@ -211,7 +211,8 @@ theorem concrete_pigeonhole {s : Nat → Word} (X₀ : Copy s)
       ((Sys X₀).oneStepApproximations a Z ⊆ O ∨
         Disjoint ((Sys X₀).oneStepApproximations a Z) O) := by
   obtain ⟨X,hX⟩ := exists_in_neighborhood_at_depth X₀ P hsub a Y hd
-  have hd' : (finitization X₀).HasDepth (approx n X) Y d := by rwa [hX.2]
+  have hXa : approx n X = a := hX.2
+  have hd' : (finitization X₀).HasDepth (approx n X) Y d := hXa.symm ▸ hd
   let l := leafCut Y.val d
   let A := level (Set.range Y.val) l
   have hl : ∀ a ∈ A, a.length = l := fun _ ha => ha.2
@@ -225,6 +226,6 @@ theorem concrete_pigeonhole {s : Nat → Word} (X₀ : Copy s)
   obtain ⟨tr⟩ := concreteTransfer_of_replacement X₀ P hsub hl X Y n d
     (depth_cut_eq X₀ X Y hd') rfl hX.1 (aboveCut_cones _ _) R hd'
   have he := pigeonhole_of_transfer X₀ (isometricSMTree hl) P tr O
-  rwa [hX.2] at he
+  rwa [hXa] at he
 
 end PosetDiariesFatTrees.CopySpace

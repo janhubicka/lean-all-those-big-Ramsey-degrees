@@ -741,3 +741,12 @@ import PosetDiariesFatTrees
 -- audit-module: PosetDiariesFatTrees.ExactUnrootedRamsey
 #print axioms PosetDiariesFatTrees.UnrootedRamsey.finite_diary_ramsey_exact
 #print axioms PosetDiariesFatTrees.UnrootedRamsey.souslin_diary_ramsey_exact
+
+-- audit-module: PosetDiariesFatTrees.CopyPresentation
+#print axioms PosetDiariesFatTrees.CopySpace.setCopyEquiv
+#print axioms PosetDiariesFatTrees.CopySpace.setCopyEquiv_reduction
+#print axioms PosetDiariesFatTrees.CopySpace.shapeCopyEquiv
+#print axioms PosetDiariesFatTrees.CopySpace.copy_approx_finiteDetermination
+#print axioms PosetDiariesFatTrees.CopySpace.shapeCopyEquiv_continuous
+#print axioms PosetDiariesFatTrees.CopySpace.shapeCopyEquiv_symm_continuous
+#print axioms PosetDiariesFatTrees.CopySpace.shapeCopyHomeomorph

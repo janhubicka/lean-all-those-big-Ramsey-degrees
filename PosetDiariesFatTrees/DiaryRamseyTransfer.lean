@@ -1,3 +1,4 @@
+import PosetDiariesFatTrees.CopyTopology
 import PosetDiariesFatTrees.MonoidSouslin
 import PosetDiariesFatTrees.TransferConstruction
 import PosetDiariesFatTrees.RestrictTrace
@@ -16,11 +17,6 @@ universe a b
 variable {s : Nat → Word} (X₀ : Copy s)
 variable {T : Type a} {Label : Type b} [PartialOrder T] [LevelTree T]
 variable {S : STree T Label} (H : SMTree S)
-
-/-- Product topology of the literal recorded approximations. -/
-def approximationTopology : TopologicalSpace (Copy s) :=
-  TopologicalSpace.induced (fun X => fun n => approx n X)
-    (@Pi.topologicalSpace Nat (fun n => Approx s n) (fun _ => ⊥))
 
 theorem transfer_fat_continuous (P : DiaryBase s) (π : MMap H → Copy s)
     (hπ : LeafFinitary H π) :
@@ -123,7 +119,8 @@ theorem rooted_transfer_exists (P : DiaryBase s)
       Nonempty (ConcreteTransfer X₀ (isometricSMTree (fun _ (h : _ ∈ A) => h.2)) (d := d) a Y) := by
   let hsub : LiteralSubdiary := fun D hc hd Z hZ => compatible_subdiary hc hd hZ
   obtain ⟨X,hX⟩ := exists_in_neighborhood_at_depth X₀ P hsub a Y hd
-  have hd' : (finitization X₀).HasDepth (approx n X) Y d := by rwa [hX.2]
+  have hXa : approx n X = a := hX.2
+  have hd' : (finitization X₀).HasDepth (approx n X) Y d := hXa.symm ▸ hd
   let l := leafCut Y.val d
   let A := level (Set.range Y.val) l
   have hl : ∀ w ∈ A, w.length = l := fun _ h => h.2
@@ -136,7 +133,7 @@ theorem rooted_transfer_exists (P : DiaryBase s)
   have ht := concreteTransfer_of_replacement X₀ P hsub hl X Y n d
     (depth_cut_eq X₀ X Y hd') rfl hX.1 (aboveCut_cones _ _) R hd'
   refine ⟨inferInstance,?_⟩
-  rwa [hX.2] at ht
+  rwa [hXa] at ht
 
 theorem rooted_finite_ramsey (P : DiaryBase s)
     {n d m : Nat} (a : (Sys X₀).Approx n) (Y : Copy s)

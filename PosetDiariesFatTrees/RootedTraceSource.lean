@@ -191,7 +191,8 @@ theorem splice_type_of_relative {W T : Set Word} {l : Nat} (f : Word → Word)
       rcases hw with hw | hw
       · exact hw
       · have hh := hUl w hw
-        omega
+        change w.length < l at hlen
+        exact False.elim (not_lt_of_ge hh.le hlen)
     · intro hw
       exact ⟨Or.inl hw,hW w hw⟩
   · rintro ⟨w,hw,he⟩

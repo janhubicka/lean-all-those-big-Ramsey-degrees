@@ -123,3 +123,6 @@ import PosetDiariesFatTrees.MainTheorem
 import PosetDiariesFatTrees.MonoidSouslin
 import PosetDiariesFatTrees.UnrootedSouslin
 import PosetDiariesFatTrees.ExactUnrootedRamsey
+
+import PosetDiariesFatTrees.CopyTopology
+import PosetDiariesFatTrees.CopyPresentation

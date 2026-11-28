@@ -351,3 +351,12 @@ The finite compatible-diary Ramsey theorem, the normalized-tail lifting and the 
 ### Verification milestone (batch 38)
 
 At exact head `51f3c87160dc0a68f458605bcb080f82496119fd` (run 46199588517), the batched audit passed `DoubledCode.exists_typeComplete_base`, `UnrootedRamsey.finite_diary_ramsey_exact`, `UnrootedRamsey.souslin_diary_ramsey_exact`, `RootedWord.souslinMonoidColouring`, the general common-prefix relation invariant, diary-type compatibility/reflection and subdiary restriction, and the normalized-tail agreement and pullback lemmas. The existential base theorem and both exact unrooted Ramsey theorems are verified independently of the final diary Ellentuck endpoint. The relative-domain rooted transfer and A4 still await checking. See the validation ledger for the six remaining obligations. Batch 38 repairs all reported errors without weakening statements.
+
+### Set presentation and approximation topology
+
+| Module | Main interface |
+|---|---|
+| `CopyTopology` | `CopySpace.approximationTopology`, shared by the rooted Ramsey theorem and the presentation bridge |
+| `CopyPresentation` | `SetCopies`, `setCopyEquiv`, `shapeCopyEquiv`, `copy_approx_finiteDetermination`, `shapeCopyHomeomorph` |
+
+The set presentation is explicitly equivalent to the unique length-increasing enumeration and the inclusion order is preserved. The shape-map presentation has the same topology: finite leaf determination makes every recorded approximation continuous in the pointwise topology, and each leaf is determined by its next recorded approximation. These new interfaces are pending CI. The homeomorphism is independent of the remaining concrete A4 proof. Exact head fbb7cb3 checked the level-order and full boring-extension interfaces, unrestricted hereditary recompression, normalized action and the construction of parameter copies. The latest repairs address only local elaboration issues in GeneralShapeMaps, RootedTraceSource and TransferConstruction. The shared approximation topology is now defined once.
