@@ -10,12 +10,12 @@ close that premise. The status of imported declarations is audited separately.
 | Track | Implemented | Verified | Units |
 |---|---:|---:|---:|
 | A. Ternary words and boring extensions | 5/7 (71.4%) | 5/7 (71.4%) | 7 |
-| B. Diaries and shape maps | 3/6 (50.0%) | 2/6 (33.3%) | 6 |
+| B. Diaries and shape maps | 4/6 (66.7%) | 3/6 (50.0%) | 6 |
 | C. Rooted successor monoid and fat images | 5/6 (83.3%) | 5/6 (83.3%) | 6 |
-| D. Synchronisation and unrooted Ramsey | 0/5 | 0/5 | 5 |
+| D. Synchronisation and unrooted Ramsey | 1/5 (20.0%) | 1/5 (20.0%) | 5 |
 | E. Generic poset and type-complete levels | 0/5 | 0/5 | 5 |
 | F. Copy space and abstract Ellentuck | 0/7 | 0/7 | 7 |
-| **Overall** | **13/36 (36.1%)** | **12/36 (33.3%)** | **36** |
+| **Overall** | **15/36 (41.7%)** | **14/36 (38.9%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -31,8 +31,8 @@ close that premise. The status of imported declarations is audited separately.
 | B1 | V | def:posetdiary: exact four diary events |
 | B2 | V | def:interesting: interesting levels and shape deletion |
 | B3 | O | shape maps, uniqueness, embeddings and composition |
-| B4 | I | lem:lift(1): shape preservation under ambient maps |
-| B5 | O | lem:lift(2): extension of rooted equal-shape maps |
+| B4 | V | lem:lift(1): shape preservation under ambient maps |
+| B5 | I | lem:lift(2): extension of rooted equal-shape maps |
 | B6 | O | cited poset-diary representation and relative embedding-type bridge |
 | C1 | V | def:stree: rooted forest, levels, successor operation |
 | C2 | V | prop:monoid: insertion maps and closed monoid M1 |
@@ -40,7 +40,7 @@ close that premise. The status of imported declarations is audited separately.
 | C4 | V | prop:monoid: M3 duplication |
 | C5 | V | lem:cone-cover: canonical fat maps and cone coverage |
 | C6 | O | thm:shaperamseyN, thm:shapeborel: finite action and Borel/Baire transfer |
-| D1 | O | lem:sync: interval/prefix and block coding |
+| D1 | V | lem:sync: interval/prefix and block coding |
 | D2 | O | lem:sync: root retention and exact embedding-type conclusion |
 | D3 | O | finite colour transfer, thm:unrooted(1) |
 | D4 | O | Borel continuity and all-copy factorization |
@@ -445,3 +445,31 @@ rather than V until the new per-module audit reports the declarations.
 - C6 still needs the actual descriptive-set-theoretic transfer.
   The new modules await compilation/audit; D1 still needs the
   triple-repetition module to compile.
+
+## Seventeenth joint batch
+
+- Run 46178420784 at 1ee33e782e2c7f79e2b9c126997ec39a8c4d266e:
+  CompressionTransport and TripleRepetition passed module audits
+  (relativeShape_isometric, triple_mem, triple_prec_iff). Along with
+  earlier verified order/compatibility transport and prefix synchronisation,
+  these close B4 and D1. InsertionConstruction alone failed on two
+  dependent rewriting issues; PartialLifting was not built. Repair
+  both by reading ofFn through getElem? and using a separate equality
+  for the child prefix instead of rewriting the child label globally.
+- BoringLevels: natural parent map is the unique inverse of a level
+  isomorphism at a noninteresting level. Proof via predecessor ranks
+  in a finite lex order. Directed distance determined by the level
+  relations for compatible words, hence unchanged at boring levels.
+- CompressionDistance: equality of the compressed prefix distance
+  and the actual prefix distance, and the skipped-letter inequality.
+  These implement the simpler converse proof in the manuscript.
+- InterestingEnumeration: pad the interesting-level predicate by all
+  levels strictly above every genuine interesting level. The predicate
+  is then infinite, and Mathlib Nat.nth supplies its strictly increasing
+  enumeration uniformly for finite and infinite diaries.
+- ConverseLifting: recover heights, copied letters, and nonexpansive
+  gap inequalities from literal compressed-word equality; apply the
+  partial insertion theorem to obtain the exact ambient extension
+  (B5 I). The new modules are pending the next exact-head audit.
+- C6 remains open; D2 still requires the exact diary-transition
+  conclusion of synchronisation, and E4/F5 the rooted factorisation.

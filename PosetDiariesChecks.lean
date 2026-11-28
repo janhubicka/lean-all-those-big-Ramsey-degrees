@@ -217,3 +217,24 @@ import PosetDiariesFatTrees
 -- audit-module: PosetDiariesFatTrees.PartialLifting
 #print axioms PosetDiariesFatTrees.RootedWord.PartialInsertion.exists_gap_extension
 #print axioms PosetDiariesFatTrees.RootedWord.PartialInsertion.exists_isometric_extension
+
+-- audit-module: PosetDiariesFatTrees.BoringLevels
+#print axioms PosetDiariesFatTrees.lex_permutation_eq_id
+#print axioms PosetDiariesFatTrees.LevelIso.distance
+#print axioms PosetDiariesFatTrees.boring_parent_eq
+#print axioms PosetDiariesFatTrees.boring_level_distance
+
+-- audit-module: PosetDiariesFatTrees.CompressionDistance
+#print axioms PosetDiariesFatTrees.compressed_prefix_isometry
+#print axioms PosetDiariesFatTrees.skipped_letter_nonexpansive
+
+-- audit-module: PosetDiariesFatTrees.InterestingEnumeration
+#print axioms PosetDiariesFatTrees.paddedPred_infinite
+#print axioms PosetDiariesFatTrees.interestingHeight_strict
+#print axioms PosetDiariesFatTrees.retained_at_interesting_cut
+#print axioms PosetDiariesFatTrees.compression_at_interesting_cut
+
+-- audit-module: PosetDiariesFatTrees.ConverseLifting
+#print axioms PosetDiariesFatTrees.RootedWord.compressed_height
+#print axioms PosetDiariesFatTrees.RootedWord.compressed_gap_inequality
+#print axioms PosetDiariesFatTrees.RootedWord.lift_compressed

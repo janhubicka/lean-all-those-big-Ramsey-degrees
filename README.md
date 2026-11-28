@@ -86,3 +86,17 @@ The revised manuscript isolates `lem:rooted-transfer` and `thm:rooted-silver` fr
 | `PartialLifting` | `PartialInsertion.exists_gap_extension`, `exists_isometric_extension` |
 
 New declarations await compilation and audit. `PartialInsertion` is the sufficient-data interface; deriving it from compressed diary equality remains open.
+
+### Converse lifting
+
+The compression identity and triple repetition passed the audit at
+`1ee33e782e2c7f79e2b9c126997ec39a8c4d266e`.
+
+| Module | Main interface |
+|---|---|
+| BoringLevels | `boring_parent_eq`, `boring_level_distance` |
+| CompressionDistance | `compressed_prefix_isometry`, `skipped_letter_nonexpansive` |
+| InterestingEnumeration | `interestingHeight`, `compression_at_interesting_cut` |
+| ConverseLifting | `RootedWord.lift_compressed` |
+
+The converse-lifting endpoint is written and pending compilation/audit.

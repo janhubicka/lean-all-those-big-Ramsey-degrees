@@ -68,10 +68,8 @@ noncomputable def build (x : RootedWord A) : RootedWord A :=
 
 theorem build_read (x : RootedWord A) {j : Nat} (hj : j < D.height x.tail.length) :
     letterAt (D.build x).tail j = D.read x j := by
-  have h : j < (D.build x).tail.length := by rwa [D.build_length]
-  rw [letterAt_get _ _ h]
-  change (List.ofFn (fun i : Fin (D.height x.tail.length) => D.read x i.val))[j] = _
-  rw [List.getElem_ofFn]
+  change letterAt (List.ofFn (fun i : Fin (D.height x.tail.length) => D.read x i.val)) j = _
+  simp [letterAt,List.getElem?_ofFn,hj]
 
 theorem build_copy (x : RootedWord A) {i : Nat} (hi : i < x.tail.length) :
     letterAt (D.build x).tail (D.height i) = letterAt x.tail i := by
@@ -144,8 +142,19 @@ theorem build_child_le (x : RootedWord A) (c : Letter) :
     exact h.symm
   refine ⟨rfl,?_⟩
   change (D.build x).tail ++ [c] <+: (D.build (child x c)).tail
-  rw [← ht,← he,letterAt_get _ _ hi,List.take_append_getElem hi]
+  have hc' : (D.build (child x c)).tail[D.height x.tail.length] = c :=
+    (letterAt_get _ _ hi).symm.trans he
+  have hstep : (D.build x).tail ++ [c] =
+      (D.build (child x c)).tail.take (D.height x.tail.length+1) := by
+    calc
+      (D.build x).tail ++ [c] =
+          (D.build (child x c)).tail.take (D.height x.tail.length) ++
+            [(D.build (child x c)).tail[D.height x.tail.length]] := by rw [ht,hc']
+      _ = (D.build (child x c)).tail.take (D.height x.tail.length+1) :=
+        List.take_append_getElem hi
+  rw [hstep]
   exact List.take_prefix _ _
+
 
 noncomputable def toShapeMap : AmbientShape (A := A) where
   toFun := D.build

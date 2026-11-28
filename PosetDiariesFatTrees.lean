@@ -29,3 +29,7 @@ import PosetDiariesFatTrees.InterestingTransport
 import PosetDiariesFatTrees.CompressionTransport
 import PosetDiariesFatTrees.InsertionConstruction
 import PosetDiariesFatTrees.PartialLifting
+import PosetDiariesFatTrees.BoringLevels
+import PosetDiariesFatTrees.CompressionDistance
+import PosetDiariesFatTrees.InterestingEnumeration
+import PosetDiariesFatTrees.ConverseLifting
