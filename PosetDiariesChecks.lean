@@ -1,27 +1,18 @@
 import PosetDiariesFatTrees
-import SuccessorTree.ShapeFiniteRamsey
-import SuccessorTree.FatTree.BorelImage
-import RamseySpace.AbstractEllentuck
-import Mathlib.ModelTheory.Order
 
+-- audit-module: PosetDiariesFatTrees.WordDistance
 #print axioms PosetDiariesFatTrees.coordinate_le_delta
 #print axioms PosetDiariesFatTrees.delta_self
 #print axioms PosetDiariesFatTrees.delta_le_two
 #print axioms PosetDiariesFatTrees.delta_triangle
 #print axioms PosetDiariesFatTrees.delta_zero_iff
+
+-- audit-module: PosetDiariesFatTrees.BoringExtension
 #print axioms PosetDiariesFatTrees.extensionNat_agrees
 #print axioms PosetDiariesFatTrees.extensionNat_nonexpansive
 #print axioms PosetDiariesFatTrees.exists_nonexpansive_extension
-#print axioms SuccessorTree.SMTree.shapePreservingRamsey
-#print axioms SuccessorTree.SMTree.FatTree.associatedMap_ofShapeMap
-#print axioms SuccessorTree.SMTree.FatTree.fatImageHomogeneous_of_BaireFibres
-#print axioms RamseySpace.abstractEllentuck_textbook
-#check RamseySpace.AbstractRamseySpace.ofPublishedAxioms
-#check FirstOrder.Language.order
-#check FirstOrder.Language.partialOrderTheory
-#check FirstOrder.Language.IsFraisseLimit
-#check FirstOrder.Language.IsUltrahomogeneous.extend_embedding
 
+-- audit-module: PosetDiariesFatTrees.WordOrder
 #print axioms PosetDiariesFatTrees.wordPrec_trans
 #print axioms PosetDiariesFatTrees.wordLE_antisymm
 #print axioms PosetDiariesFatTrees.codedWordOrder
@@ -33,28 +24,70 @@ import Mathlib.ModelTheory.Order
 #print axioms PosetDiariesFatTrees.wordPrec_lexLT
 #print axioms PosetDiariesFatTrees.coordLE_lex_or_eq
 #print axioms PosetDiariesFatTrees.compatible_prec_coordLE
+
+-- audit-module: PosetDiariesFatTrees.AppendDistance
 #print axioms PosetDiariesFatTrees.delta_snoc
 #print axioms PosetDiariesFatTrees.delta_snoc_nonexpansive
+
+-- audit-module: PosetDiariesFatTrees.DiaryEvents
 #print axioms PosetDiariesFatTrees.IsDiary
+
+-- audit-module: PosetDiariesFatTrees.RootedTree
 #print axioms PosetDiariesFatTrees.RootedWord.sTree
+
+-- audit-module: PosetDiariesFatTrees.OneTypes
 #print axioms PosetDiariesFatTrees.OneType.extensionOrder
 #print axioms PosetDiariesFatTrees.OneType.ofPoint
-#check PosetDiariesFatTrees.OneType.OnePointExtensionProperty
+#print axioms PosetDiariesFatTrees.OneType.ofExtension_extension
+#print axioms PosetDiariesFatTrees.OneType.extension_ofExtension
 
+-- audit-module: PosetDiariesFatTrees.LevelPairs
 #print axioms PosetDiariesFatTrees.delta_eq_two_iff
 #print axioms PosetDiariesFatTrees.levelCompatible_iff_delta
 #print axioms PosetDiariesFatTrees.levelPrec_iff_delta
 #print axioms PosetDiariesFatTrees.compatible_pair_cases
 #print axioms PosetDiariesFatTrees.compatible_pair_invariants
 #print axioms PosetDiariesFatTrees.boring_pair_iff
+
+-- audit-module: PosetDiariesFatTrees.RootedWords
 #print axioms PosetDiariesFatTrees.RootedWord.absolute_prefix
 #print axioms PosetDiariesFatTrees.rootedConeEquiv
 
-#print axioms PosetDiariesFatTrees.OneType.ofExtension_extension
-#print axioms PosetDiariesFatTrees.OneType.extension_ofExtension
+-- audit-module: PosetDiariesFatTrees.WordBlocks
 #print axioms PosetDiariesFatTrees.wordPrec_append_iff
 #print axioms PosetDiariesFatTrees.rooted_framed_prec_iff
 #print axioms PosetDiariesFatTrees.block_sandwich
+
+-- audit-module: PosetDiariesFatTrees.LevelBridge
 #print axioms PosetDiariesFatTrees.boring_word_pair_iff
+
+-- audit-module: PosetDiariesFatTrees.Shapes
 #print axioms PosetDiariesFatTrees.relativeShape
 #print axioms PosetDiariesFatTrees.leaf_interesting
+
+-- audit-module: PosetDiariesFatTrees.WordMetric
+#print axioms PosetDiariesFatTrees.wordDelta_ofFn
+#print axioms PosetDiariesFatTrees.delta_project
+#print axioms PosetDiariesFatTrees.projection_nonexpansive
+#print axioms PosetDiariesFatTrees.wordDelta_take_le
+#print axioms PosetDiariesFatTrees.compatible_lex_pair_cases
+#print axioms PosetDiariesFatTrees.RootedWord.isometric_id
+#print axioms PosetDiariesFatTrees.RootedWord.isometric_comp
+#print axioms PosetDiariesFatTrees.RootedWord.isometric_fusion
+
+-- audit-module: PosetDiariesFatTrees.TypeTransfer
+#print axioms PosetDiariesFatTrees.OneType.imageType_lower
+#print axioms PosetDiariesFatTrees.OneType.imageType_upper
+#print axioms PosetDiariesFatTrees.OneType.realize_over_embedding
+#print axioms PosetDiariesFatTrees.OneType.extend_finite_embedding
+
+-- audit-module: PosetDiariesFatTrees.Upstream
+#print axioms SuccessorTree.SMTree.shapePreservingRamsey
+#print axioms SuccessorTree.SMTree.FatTree.associatedMap_ofShapeMap
+#print axioms SuccessorTree.SMTree.FatTree.fatImageHomogeneous_of_BaireFibres
+#print axioms RamseySpace.abstractEllentuck_textbook
+#check RamseySpace.AbstractRamseySpace.ofPublishedAxioms
+#check FirstOrder.Language.order
+#check FirstOrder.Language.partialOrderTheory
+#check FirstOrder.Language.IsFraisseLimit
+#check FirstOrder.Language.IsUltrahomogeneous.extend_embedding

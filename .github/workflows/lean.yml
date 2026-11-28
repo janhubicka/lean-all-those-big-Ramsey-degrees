@@ -6,6 +6,7 @@ on:
       - 'PosetDiariesFatTrees.lean'
       - 'PosetDiariesFatTrees/**'
       - 'PosetDiariesChecks.lean'
+      - 'scripts/poset_diaries_audit.py'
       - 'lakefile.toml'
       - 'lake-manifest.json'
       - 'lean-toolchain'
@@ -31,9 +32,9 @@ jobs:
         id: lean-cache
         with:
           path: |
-            .lake
+            .lake/packages
             lake-manifest.json
-          key: poset-lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ github.sha }}
+          key: poset-upstream-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}
           restore-keys: |
             poset-lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
       - name: Resolve pinned dependencies
@@ -46,31 +47,29 @@ jobs:
         id: mathlib-cache
         run: lake exe cache get
       - name: Build poset-diaries target
-        run: lake build PosetDiariesFatTrees
+        id: build
+        run: |
+          rm -rf .lake/build
+          lake build PosetDiariesFatTrees
       - name: Reject proof placeholders
+        if: always() && steps.resolve.outcome == 'success'
         run: |
           if grep -R -nE '^[[:space:]]*(axiom|opaque)[[:space:]]|(^|[[:space:]])(sorry|admit)([[:space:]]|$)' PosetDiariesFatTrees PosetDiariesFatTrees.lean PosetDiariesChecks.lean; then
             exit 1
           fi
-      - name: Audit local and imported statements
+      - name: Audit exact-head compiled modules
+        if: always() && steps.build.outcome != 'skipped' && steps.resolve.outcome == 'success' && steps.mathlib-cache.outcome == 'success'
         run: |
           set -euo pipefail
-          lake env lean PosetDiariesChecks.lean | tee poset-diaries-axioms.txt
-          python3 - <<'PY'
-          import re
-          from pathlib import Path
-          text = Path("poset-diaries-axioms.txt").read_text()
-          allowed = {"propext", "Classical.choice", "Quot.sound"}
-          assert "sorryAx" not in text, text
-          for axioms in re.findall(r"depends on axioms:\s*\[([^\]]*)\]", text, re.S):
-              unexpected = {a.strip() for a in axioms.split(",") if a.strip()} - allowed
-              assert not unexpected, unexpected
-          PY
+          python3 scripts/poset_diaries_audit.py | tee poset-diaries-axioms.txt
+      - name: Audit combined imports
+        if: steps.build.outcome == 'success'
+        run: lake env lean PosetDiariesChecks.lean
       - uses: actions/cache/save@v4
         if: always() && steps.resolve.outcome == 'success' && steps.mathlib-cache.outcome == 'success' && steps.lean-cache.outputs.cache-hit != 'true'
         with:
           path: |
-            .lake
+            .lake/packages
             lake-manifest.json
           key: ${{ steps.lean-cache.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@v4
@@ -79,5 +78,6 @@ jobs:
           name: poset-diaries-validation
           path: |
             poset-diaries-axioms.txt
+            poset-diaries-audit.json
             lake-manifest.json
           if-no-files-found: warn

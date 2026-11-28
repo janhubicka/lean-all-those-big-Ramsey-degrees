@@ -7,3 +7,5 @@ import PosetDiariesFatTrees.Upstream
 import PosetDiariesFatTrees.WordBlocks
 import PosetDiariesFatTrees.LevelBridge
 import PosetDiariesFatTrees.Shapes
+import PosetDiariesFatTrees.WordMetric
+import PosetDiariesFatTrees.TypeTransfer

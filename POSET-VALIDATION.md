@@ -3,19 +3,19 @@
 Baseline: manuscript main at 43c862790a9cea38717f1e59fa4230b325a1a19e.
 Counts are equal-weight proof obligations, not estimates of remaining effort.
 I = complete proof code written, pending check; V = exact statement checked on
-a successful commit with a transitive axiom audit; O = open. V also counts as
+an exact-head successful module build and transitive axiom audit; O = open. V also counts as
 implemented. A theorem conditional on an unproved manuscript premise does not
 close that premise. The status of imported declarations is audited separately.
 
 | Track | Implemented | Verified | Units |
 |---|---:|---:|---:|
-| A. Ternary words and boring extensions | 4/7 (57.1%) | 0/7 | 7 |
+| A. Ternary words and boring extensions | 5/7 (71.4%) | 0/7 | 7 |
 | B. Diaries and shape maps | 2/6 (33.3%) | 0/6 | 6 |
 | C. Rooted successor monoid and fat images | 1/6 (16.7%) | 0/6 | 6 |
 | D. Synchronisation and unrooted Ramsey | 0/5 | 0/5 | 5 |
 | E. Generic poset and type-complete levels | 0/5 | 0/5 | 5 |
 | F. Copy space and abstract Ellentuck | 0/7 | 0/7 | 7 |
-| **Overall** | **7/36 (19.4%)** | **0/36 (0%)** | **36** |
+| **Overall** | **8/36 (22.2%)** | **0/36 (0%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -26,7 +26,7 @@ close that premise. The status of imported declarations is audited separately.
 | A3 | I | def:word-prec and eq:short-word: order laws, prefix truncation |
 | A4 | I | def:word-elt, def:comp: coordinate order and compatibility |
 | A5 | O | prop:orders: linear extensions, mixed transitivity, compatible cases |
-| A6 | O | eq:delta-iso: append isometry and pair distance classification |
+| A6 | I | eq:delta-iso: append isometry and pair distance classification |
 | A7 | O | lem:boring and rem:polymorphism: exact equivalence on compatible sets; clarify full-level wording |
 | B1 | I | def:posetdiary: exact four diary events |
 | B2 | I | def:interesting: interesting levels and shape deletion |
@@ -147,3 +147,31 @@ This batch is unverified; do not promote any proof until exact-head CI and audit
   allows boring steps in the synchronisation lemma; its exact Lean endpoint
   must preserve the relative embedding type, not uncompressed source words.
 - This batch is implementation only; no completed axiom audit yet.
+
+## Fifth joint batch
+
+- A6: list/tuple distance agreement, exact append-distance identity, and
+  the three distance-pair cases for the actual lexicographically ordered
+  compatible words. Written, pending kernel check.
+- C2 (partial): `isometricMaps` is the family of upstream shape maps
+  preserving the directed distance on equal relative levels. Identity,
+  composition and fusion follow directly from the upstream ShapeMap API.
+  Coordinate projection and truncation inequalities are also written.
+  The equivalence to the insertion-defined monoid and M2/M3 remain open.
+- E1/E4/E5 (partial): transport one-point types along actual order
+  embeddings and construct the one-point extension with injectivity,
+  both order directions and incomparability reflection.
+- CI: preserve a dependency-keyed upstream cache, remove local cached
+  artifacts before building, and audit every exact-head compiled module
+  separately even if a different local module fails. The JSON artifact
+  records declarations checked, missing outputs and unexpected axioms.
+  Do not count not-built modules or missing declarations.
+- Review note: the manuscript's Proposition on mixed transitivity as
+  currently printed uses reflexive coded order in both displayed
+  implications. For u=v and v coordinatewise below w, the first
+  implication would falsely imply u coded-below w. Its valid version
+  uses strict coded order in the premise and conclusion. The existing
+  Lean strict mixed-transitivity lemmas have the correct form. Check
+  all manuscript uses; the synchronisation argument uses strict
+  comparison and only needs the strict laws.
+- All local code in this batch remains unverified.

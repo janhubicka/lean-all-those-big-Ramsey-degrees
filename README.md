@@ -18,6 +18,8 @@ CI uses a single job and cached mathlib; do not push per lemma. See [validation 
 | `PosetDiariesFatTrees.Upstream` | targeted imports of the external finite/Borel successor and abstract Ellentuck theorems and mathlib order-language API |
 | `PosetDiariesChecks.lean` | source and upstream declaration dependency audit |
 | `WordOrder` | `Word`, `wordPrec`, `wordLE`, `codedWordOrder`, `wordPrec_take_right/left`, `coordLE`, `compatible`, `lexLT` |
+| `WordMetric` | list/tuple distance agreement, projection, `compatible_lex_pair_cases`, and identity/composition/fusion of `RootedWord.isometricMaps` |
+| `TypeTransfer` | `OneType.imageType`, `realize_over_embedding`, `extend_finite_embedding` |
 | `LevelBridge` | finite-coordinate/list comparison and `boring_word_pair_iff` |
 | `WordBlocks` | `wordPrec_append_iff`, `rooted_framed_prec_iff`, `block_sandwich` |
 | `LevelPairs` | `levelCompatible_iff_delta`, `compatible_pair_cases`, `compatible_pair_invariants`, `boring_pair_iff` |
@@ -37,4 +39,4 @@ CI uses a single job and cached mathlib; do not push per lemma. See [validation 
 * lean-successors `3f5cbbb7342ba884420199737c431d57e0748df8`: `LevelTree`, `STree`, `ShapeMap`, `SMTree`; `shapePreservingRamsey`, `FatTree.associatedMap_ofShapeMap`, `fatImageHomogeneous_of_BaireFibres`. The last needs the concrete Borel-to-Baire pullback.
 * lean-ramsey-space-todorcevic `bb29d1f3f36ff37a35857247ca9fae581fa1fa43`: same revision as the successor dependency; `ApproximationSystem`, `Finitization`, `AbstractRamseySpace.ofPublishedAxioms`, `abstractEllentuck_textbook`.
 
-Only exact-statement, successful kernel-checked and dependency-audited results receive a verified manuscript marker. A relative proof explicitly lists its premises. Initial code is implemented but has not yet been built; no local verification is claimed.
+The per-module CI audit generates `poset-diaries-audit.json`. It checks only modules built from the exact checkout, even when another module fails. Only exact-statement, successful kernel-checked and dependency-audited results receive a verified manuscript marker. A relative proof explicitly lists its premises. Initial code is implemented but has not yet been built; no local verification is claimed.
