@@ -11,11 +11,11 @@ close that premise. The status of imported declarations is audited separately.
 |---|---:|---:|---:|
 | A. Ternary words and boring extensions | 5/7 (71.4%) | 5/7 (71.4%) | 7 |
 | B. Diaries and shape maps | 2/6 (33.3%) | 2/6 (33.3%) | 6 |
-| C. Rooted successor monoid and fat images | 2/6 (33.3%) | 1/6 (16.7%) | 6 |
+| C. Rooted successor monoid and fat images | 3/6 (50.0%) | 2/6 (33.3%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 0/5 | 0/5 | 5 |
 | E. Generic poset and type-complete levels | 0/5 | 0/5 | 5 |
 | F. Copy space and abstract Ellentuck | 0/7 | 0/7 | 7 |
-| **Overall** | **9/36 (25.0%)** | **8/36 (22.2%)** | **36** |
+| **Overall** | **10/36 (27.8%)** | **9/36 (25.0%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -36,8 +36,8 @@ close that premise. The status of imported declarations is audited separately.
 | B6 | O | cited poset-diary representation and relative embedding-type bridge |
 | C1 | V | def:stree: rooted forest, levels, successor operation |
 | C2 | O | prop:monoid: insertion maps and closed monoid M1 |
-| C3 | O | prop:monoid: M2 skip decomposition |
-| C4 | I | prop:monoid: M3 duplication |
+| C3 | I | prop:monoid: M2 skip decomposition |
+| C4 | V | prop:monoid: M3 duplication |
 | C5 | O | lem:cone-cover: canonical fat maps and cone coverage |
 | C6 | O | thm:shaperamseyN, thm:shapeborel: finite action and Borel/Baire transfer |
 | D1 | O | lem:sync: interval/prefix and block coding |
@@ -238,3 +238,22 @@ rather than V until the new per-module audit reports the declarations.
 - GapDuplication implements the literal M3 field (C4, pending audit).
   The monoid's exact equivalence and M2 remain open.
 - No new verified obligation is claimed pending the next audit.
+
+## Ninth joint batch
+
+- Run 46170765152 on 925da3be3498922ba5cf43cfda065580da8020d8
+  passed the full local target, placeholder check, per-module axiom audit
+  and combined-import audit. Promote C4 (M3) to V. Single-gap insertion,
+  copied-coordinate and finite-control amalgamation helpers are audited.
+- GapDeletion: delete a skipped coordinate, show the result is an
+  upstream ShapeMap, and prove isometry by the two inequalities:
+  deletion cannot increase distance, and a shape map copies every
+  source coordinate and root, so cannot decrease distance.
+- RootedMonoid: extend the removed-letter function from the image at
+  the last gap using the generic non-expansive extension theorem on the
+  subtype of nodes at a fixed level. The literal upstream M2 and full
+  SMTree constructor are written, pending checks (C3 I). C2 remains
+  open until the explicit insertion-data equivalence is proved.
+- Do not count the concrete SMTree as verified until the new build and
+  audit pass. No new assumption on compatibility is needed for the
+  monoid construction itself.

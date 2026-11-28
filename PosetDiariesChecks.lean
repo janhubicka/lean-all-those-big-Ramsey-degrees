@@ -111,3 +111,16 @@ import PosetDiariesFatTrees
 
 -- audit-module: PosetDiariesFatTrees.GapDuplication
 #print axioms PosetDiariesFatTrees.RootedWord.isometric_m3
+
+-- audit-module: PosetDiariesFatTrees.GapDeletion
+#print axioms PosetDiariesFatTrees.wordDelta_erase_le
+#print axioms PosetDiariesFatTrees.insert_erase_restore
+#print axioms PosetDiariesFatTrees.RootedWord.deletionMap
+#print axioms PosetDiariesFatTrees.RootedWord.shape_distance_ge
+#print axioms PosetDiariesFatTrees.RootedWord.deletion_isometric
+
+-- audit-module: PosetDiariesFatTrees.RootedMonoid
+#print axioms PosetDiariesFatTrees.wordDelta_triangle
+#print axioms PosetDiariesFatTrees.RootedWord.factor_last_gap
+#print axioms PosetDiariesFatTrees.RootedWord.isometric_m2
+#print axioms PosetDiariesFatTrees.RootedWord.isometricSMTree

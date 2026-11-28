@@ -19,7 +19,9 @@ CI uses a single job and cached mathlib; do not push per lemma. See [validation 
 | `PosetDiariesChecks.lean` | source and upstream declaration dependency audit |
 | `WordOrder` | `Word`, `wordPrec`, `wordLE`, `codedWordOrder`, `wordPrec_take_right/left`, `coordLE`, `compatible`, `lexLT` |
 | `ShapeCoordinates` | root retention, copied coordinates, non-expansiveness of suffix projections |
-| `GapDuplication` | `RootedWord.duplicate`, `isometric_m3` (pending check) |
+| `GapDuplication` | `RootedWord.duplicate`, `isometric_m3` (audited) |
+| `GapDeletion` | `deletionMap`, `shape_distance_ge`, `deletion_isometric` |
+| `RootedMonoid` | `factor_last_gap`, `isometric_m2`, `isometricSMTree` (pending check) |
 | `GapInsertion` | `wordDelta_insert`, `RootedWord.gapMap`, `gap_isometric`, `gap_skipsOnly` (pending check) |
 | `WordMetric` | list/tuple distance agreement, projection, `compatible_lex_pair_cases`, and identity/composition/fusion of `RootedWord.isometricMaps` |
 | `SandwichExtension` | `OneType.HasBounds`, `relations_from_bounds`, `fresh_from_bounds`, `realize_over_bounded_domain` (finite control of infinite domain) |

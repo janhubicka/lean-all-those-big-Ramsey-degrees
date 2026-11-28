@@ -12,3 +12,4 @@ import PosetDiariesFatTrees.TypeTransfer
 import PosetDiariesFatTrees.SandwichExtension
 import PosetDiariesFatTrees.GapInsertion
 import PosetDiariesFatTrees.GapDuplication
+import PosetDiariesFatTrees.RootedMonoid
