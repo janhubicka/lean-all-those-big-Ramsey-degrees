@@ -11,11 +11,11 @@ close that premise. The status of imported declarations is audited separately.
 |---|---:|---:|---:|
 | A. Ternary words and boring extensions | 5/7 (71.4%) | 5/7 (71.4%) | 7 |
 | B. Diaries and shape maps | 4/6 (66.7%) | 4/6 (66.7%) | 6 |
-| C. Rooted successor monoid and fat images | 5/6 (83.3%) | 5/6 (83.3%) | 6 |
-| D. Synchronisation and unrooted Ramsey | 1/5 (20.0%) | 1/5 (20.0%) | 5 |
+| C. Rooted successor monoid and fat images | 6/6 (100%) | 5/6 (83.3%) | 6 |
+| D. Synchronisation and unrooted Ramsey | 4/5 (80.0%) | 1/5 (20.0%) | 5 |
 | E. Generic poset and type-complete levels | 5/5 (100%) | 3/5 (60.0%) | 5 |
 | F. Copy space and abstract Ellentuck | 7/7 (100%) | 3/7 (42.9%) | 7 |
-| **Overall** | **27/36 (75.0%)** | **21/36 (58.3%)** | **36** |
+| **Overall** | **31/36 (86.1%)** | **21/36 (58.3%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -39,12 +39,12 @@ close that premise. The status of imported declarations is audited separately.
 | C3 | V | prop:monoid: M2 skip decomposition |
 | C4 | V | prop:monoid: M3 duplication |
 | C5 | V | lem:cone-cover: canonical fat maps and cone coverage |
-| C6 | O | thm:shaperamseyN, thm:shapeborel: finite action and Borel/Baire transfer |
+| C6 | I | thm:shaperamseyN, thm:shapeborel: finite action and Borel/Baire transfer |
 | D1 | V | lem:sync: interval/prefix and block coding |
 | D2 | O | lem:sync: root retention and exact embedding-type conclusion |
-| D3 | O | finite colour transfer, thm:unrooted(1) |
-| D4 | O | Borel continuity and all-copy factorization |
-| D5 | O | thm:unrooted(2): exact Borel statement |
+| D3 | I | finite colour transfer, thm:unrooted(1) |
+| D4 | I | Borel continuity and all-copy factorization |
+| D5 | I | thm:unrooted(2): Souslin-measurable colouring (compatible diary interface) |
 | E1 | I | generic poset: one-point types, countability and extension property |
 | E2 | I | prop:complete: construct a type-complete diary (including cited construction) |
 | E3 | V | lem:hereditary: type-complete levels of copies |
@@ -756,3 +756,11 @@ rather than V until the new per-module audit reports the declarations.
 - AssembledDiary maps every source leaf to its frame image. Ancestor coherence follows by induction on source levels. The actual target prefix level at each frame height is exactly its range, and inside each interval after any leaf removal it is exactly the truncation range of the next frame. Consequently every actual step is a literal diary event, the full shape fixes every leaf, and comparison distances and lexicographic order are preserved. This verifies the intended construction at the level of proof code, not a kernel result.
 - TypeCompleteBase applies the assembly to the doubled coding of any countably enumerated generic poset. Transfer its extension property through the coded order isomorphism. Repeated realization of a type over earlier points (realize the type over the finite set including the point itself) prevents a leaf immediately after a leaf. The doubled-row identity and neutral append after a leaf give uniqueness of prefix signatures. Derive the cardinality definition via the existing root-type bijection. This implements E2. The base point is obtained from the fixed-shape property. The existential endpoint exists_poset_diary_ramsey_space applies ellentuck_of_compatible_base, without assuming a base, subdiary theorem or any of the concrete axioms. DiaryBase is a Prop because all its fields are proofs. F7 I, not V.
 - 27/36 implemented (75.0%), 21/36 verified (58.3%). This is the first end-to-end code for the existential main theorem; it remains unchecked and does not close the separate finite/infinite-dimensional unrooted theorem. Independent referee agents and local Lean not available. Manual adversarial review only; one joint push.
+
+## Thirty-fourth joint batch: independent finite and Souslin transfer
+
+- Run 46194953723 at 4b50136389575026665cda5107888a07efda26d8: AllTypeExtension, RestrictTrace (compatible_subdiary), RefinementSteps/Relations/Termination (finite_refinement), LeafRefinement (refine_after_leaf), RefinementSchedule, and CopySplicing (splice_copy) passed the exact-head audit. The three failing modules were GenericPoset (reserved identifier include, countability constructor, finite supremum and dependent order-instance mismatch), AssembledDiary (missing BoringIntervals import and explicit coercions), and CopyAmalgamationAxioms (cut equality in protected root membership). Repairs included. No promotion of whole obligations because base existence, unrestricted diary interface and remaining downstream axioms are still unbuilt.
+- SouslinTransfer gives the exact generated field, minimality, continuous pullback, and Ramsey closure in the Ellentuck topology using RamseySpace.TwoSorted.CombinatorialForcing.isRamsey_souslin on the diagonal. The finite colour-fibre argument uses Ramsey sets directly. FatTransfer.associatedMap_continuous identifies equality of finite fat initial segments with agreement on the corresponding source levels. Apply the unconditional fat-tree abstract Ramsey space and fusion completeness. RootedWord.souslinMonoidColouring then uses the already checked fat_cone_cover, with no new regularity premise or diary A.3(2).
+- UnrootedRamsey implements the literal shape-function type and its pointwise topology. Use one synchronized replacement into an arbitrary compatible target of diary type with the one-point extension property. Parameterize by the ambient word action; for a subcopy pull back its shape map through the reference image using hereditary recompression, then lift via the verified simultaneous converse lifting theorem. The finite parameter uses one evaluation per source leaf; finite sources have a common bounded level. Thus finite_diary_ramsey and souslin_diary_ramsey cover the compatible diary versions of the two main unrooted assertions. D3/D4/D5 I (the general literal-diary compatibility result remains B6 O).
+- DiaryRamseyTransfer packages the rooted parameter and its actual relative-domain colouring. Continuous pullback to fat trees uses finite determination of the recorded approximations, not the diary Ellentuck topology. The local finite endpoint colours the set r_m[[a,Y]]; the local infinite endpoint colours [a,Y] in its subspace approximation topology. The finite and infinite parts do not use ordinary diary A.3(2). C6 I, new topology and Souslin interfaces await compilation. D2 remains O for the exact manuscript source event/boring and compatibility hypotheses.
+- 31/36 implemented (86.1%), 21/36 verified (58.3%). These are proof-code completions at the stated compatible interfaces, not kernel results for the main theorems. Manual adversarial review only; no independent referees/local Lean. One batched push.

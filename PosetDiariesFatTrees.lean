@@ -103,3 +103,7 @@ import PosetDiariesFatTrees.LeafRefinement
 import PosetDiariesFatTrees.RefinementSchedule
 import PosetDiariesFatTrees.AssembledDiary
 import PosetDiariesFatTrees.TypeCompleteBase
+
+import PosetDiariesFatTrees.SouslinTransfer
+import PosetDiariesFatTrees.UnrootedRamsey
+import PosetDiariesFatTrees.DiaryRamseyTransfer

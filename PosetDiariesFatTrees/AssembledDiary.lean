@@ -1,3 +1,4 @@
+import PosetDiariesFatTrees.BoringIntervals
 import PosetDiariesFatTrees.RefinementSchedule
 import PosetDiariesFatTrees.TraceCompressionDiary
 
@@ -107,6 +108,7 @@ theorem intermediate_level (n k : Nat)
     rw [hw] at he
     have hh := frame_leaf_take hs hn
     refine ⟨levelAncestor (Set.range s) (n+1) (s i).length hn (sourceLeaf s i),?_⟩
+    change ((frames hs (n+1)).val.map (levelAncestor (Set.range s) (n+1) (s i).length hn (sourceLeaf s i))).take k = w
     rw [← hh,List.take_take,Nat.min_eq_left hhi]
     exact he.symm
   · rintro ⟨x,rfl⟩
@@ -153,13 +155,14 @@ theorem actual_event (k : Nat) :
     · subst k
       rw [frame_level hs n,intermediate_level hs n _ (by omega) (by omega) (Or.inl (by omega))]
       have hcut := cutRange_eq_of_prefixes b.start (frames hs (n+1)).val b.path.prefixes
-        (show height hs n+1 ≤ b.start.height by rw [b.leaf_height hn])
+        (show height hs n+1 ≤ b.start.height by rw [b.leaf_height hn]; exact le_rfl)
       rw [← hcut,show height hs n+1 = b.start.height from (b.leaf_height hn).symm,cutRange_self]
       exact ⟨.leaf,b.leaf_event hn⟩
     · rw [intermediate_level hs n k hlo hhi.le (Or.inl (by omega)),
         intermediate_level hs n (k+1) (by omega) (by omega) (Or.inl (by omega))]
       apply b.path.event_at
       · rw [b.leaf_height hn]
+        change height hs n+1 ≤ k
         omega
       · exact hhi
   · rw [intermediate_level hs n k hlo hhi.le (Or.inr hn),
@@ -224,7 +227,8 @@ theorem leaf_lex_forward {i j : Nat} (hij : i ≤ j) (h : lexLT (s i) (s j)) :
   let y := levelAncestor (Set.range s) (s i).length (s j).length hn (sourceLeaf s j)
   have hne : x.val ≠ y.val := by
     intro he
-    have hpre : s i <+: s j := he.symm ▸ List.take_prefix _ _
+    have he' : s i = (s j).take (s i).length := he
+    have hpre : s i <+: s j := by rw [he']; exact List.take_prefix _ _
     exact lexLT_ne h (hs.antichain _ ⟨i,rfl⟩ _ ⟨j,rfl⟩ hpre)
   have hl : lexLT x.val y.val := lexLT_reflect_prefix
     (x.property.2.trans y.property.2.symm) hne h List.prefix_rfl (List.take_prefix _ _)
@@ -239,7 +243,8 @@ theorem leaf_lex_reverse {i j : Nat} (hij : i ≤ j) (h : lexLT (s j) (s i)) :
   let y := levelAncestor (Set.range s) (s i).length (s j).length hn (sourceLeaf s j)
   have hne : y.val ≠ x.val := by
     intro he
-    have hpre : s i <+: s j := he ▸ List.take_prefix _ _
+    have he' : (s j).take (s i).length = s i := he
+    have hpre : s i <+: s j := by rw [← he']; exact List.take_prefix _ _
     exact lexLT_ne h (hs.antichain _ ⟨i,rfl⟩ _ ⟨j,rfl⟩ hpre).symm
   have hl : lexLT y.val x.val := lexLT_reflect_prefix
     (y.property.2.trans x.property.2.symm) hne h (List.take_prefix _ _) List.prefix_rfl
@@ -292,7 +297,8 @@ theorem imageLeaf_fixed (i : Nat) :
     obtain ⟨e,he⟩ := actual_event hs k
     have h := (traceStep_interesting_iff (imageLeaf_compatible hs)
       (show traceStep Y k (some e) from he)).mpr (by simp)
-    simp [h]
+    have h' : Interesting Y k := h
+    simp [h']
   rw [he]
   apply List.ext_getElem (by simp)
   intro k hk hk'

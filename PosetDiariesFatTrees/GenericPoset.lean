@@ -33,7 +33,7 @@ def equivFin (n : Nat) : Label n ≃ Fin n where
 instance (n : Nat) : Finite (Label n) :=
   Finite.of_injective (equivFin n) (equivFin n).injective
 
-def include {n m : Nat} (h : n ≤ m) (x : Label n) : Label m :=
+def widen {n m : Nat} (h : n ≤ m) (x : Label n) : Label m :=
   ⟨x.val,x.isLt.trans_le h⟩
 
 end Label
@@ -78,7 +78,7 @@ theorem size_lt_next (S : Stage) : S.size < (next S).size := by
   omega
 
 theorem stepEquiv_old (S : Stage) (a : Label S.size) :
-    stepEquiv S (.inl a) = Label.include (size_lt_next S).le a := by
+    stepEquiv S (.inl a) = Label.widen (size_lt_next S).le a := by
   apply Label.val_injective
   rfl
 
@@ -86,11 +86,11 @@ def stageLE (S : Stage) (a b : Label S.size) : Prop :=
   @LE.le _ S.order.toPreorder.toLE a b
 
 theorem next_le_old (S : Stage) (a b : Label S.size) :
-    stageLE (next S) (Label.include (size_lt_next S).le a)
-      (Label.include (size_lt_next S).le b) ↔ stageLE S a b := by
+    stageLE (next S) (Label.widen (size_lt_next S).le a)
+      (Label.widen (size_lt_next S).le b) ↔ stageLE S a b := by
   change @LE.le _ (@allExtensionOrder _ S.order).toPreorder.toLE
-    ((stepEquiv S).symm (Label.include (size_lt_next S).le a))
-    ((stepEquiv S).symm (Label.include (size_lt_next S).le b)) ↔ _
+    ((stepEquiv S).symm (Label.widen (size_lt_next S).le a))
+    ((stepEquiv S).symm (Label.widen (size_lt_next S).le b)) ↔ _
   rw [← stepEquiv_old S a,← stepEquiv_old S b,Equiv.symm_apply_apply,Equiv.symm_apply_apply]
   rfl
 
@@ -108,14 +108,14 @@ theorem stage_size_ge (n : Nat) : n ≤ (stage n).size := by
     exact Nat.succ_le_of_lt (lt_of_le_of_lt ih (stage_size_strict (Nat.lt_succ_self n)))
 
 theorem stage_le_iff {n m : Nat} (h : n ≤ m) (a b : Label (stage n).size) :
-    stageLE (stage m) (Label.include (stage_size_strict.monotone h) a)
-      (Label.include (stage_size_strict.monotone h) b) ↔
+    stageLE (stage m) (Label.widen (stage_size_strict.monotone h) a)
+      (Label.widen (stage_size_strict.monotone h) b) ↔
         stageLE (stage n) a b := by
   induction m, h using Nat.le_induction with
   | base => rfl
   | succ m h ih =>
-    let A := Label.include (stage_size_strict.monotone h) a
-    let B := Label.include (stage_size_strict.monotone h) b
+    let A := Label.widen (stage_size_strict.monotone h) a
+    let B := Label.widen (stage_size_strict.monotone h) b
     exact (next_le_old (stage m) A B).trans ih
 
 /-- Natural labels with a different order from Nat. -/
@@ -130,7 +130,7 @@ theorem point_val_injective : Function.Injective Point.val := by
   cases h
   rfl
 
-instance : Countable Point := Countable.of_injective Point.val point_val_injective
+instance : Countable Point := ⟨⟨Point.val,point_val_injective⟩⟩
 
 def enumeration : Nat ≃ Point where
   toFun i := ⟨i⟩
@@ -203,7 +203,7 @@ theorem finite_fits (W : Set Point) (hW : W.Finite) :
   refine ⟨n,?_⟩
   intro w hw
   have hm : w.val ∈ B := (hW.image Point.val).mem_toFinset.mpr ⟨w,hw,rfl⟩
-  have h := Finset.le_sup (f := id) hm
+  have h : w.val ≤ B.sup id := Finset.le_sup (f := id) hm
   exact lt_of_lt_of_le (by dsimp [n]; omega) (stage_size_ge n)
 
 /-- The direct union has the one-point extension property, proved
@@ -234,24 +234,30 @@ theorem extensionProperty : OnePointExtensionProperty Point := by
   · intro w
     let a := g w
     let v : Set.range g := ⟨a,⟨w,rfl⟩⟩
-    letI : PartialOrder (Label S.size ⊕ Types S) := allExtensionOrder
-    letI : PartialOrder (Label (next S).size) := (next S).order
-    have h₁ : (Sum.inl a : Label S.size ⊕ Types S) < z ↔
-        w.val < y := by
-      have h := (stageEmbedding (n+1)).lt_iff_lt
-        (a := stepEquiv S (.inl a)) (b := b)
-      change (⟨(stepEquiv S (.inl a)).val⟩ : Point) < y ↔
-        (Sum.inl a : Label S.size ⊕ Types S) < z at h
-      rw [stepEquiv_old S a] at h
-      exact h.symm
-    have h₂ : z < (Sum.inl a : Label S.size ⊕ Types S) ↔
-        y < w.val := by
-      have h := (stageEmbedding (n+1)).lt_iff_lt
-        (a := b) (b := stepEquiv S (.inl a))
-      change y < (⟨(stepEquiv S (.inl a)).val⟩ : Point) ↔
-        z < (Sum.inl a : Label S.size ⊕ Types S) at h
-      rw [stepEquiv_old S a] at h
-      exact h.symm
+    have hle (p q : Label S.size ⊕ Types S) :
+        limitLE ⟨(stepEquiv S p).val⟩ ⟨(stepEquiv S q).val⟩ ↔
+          @LE.le _ (@allExtensionOrder _ S.order).toPreorder.toLE p q := by
+      have hh := limitLE_at ⟨(stepEquiv S p).val⟩ ⟨(stepEquiv S q).val⟩ (n+1)
+        (stepEquiv S p).isLt (stepEquiv S q).isLt
+      change limitLE _ _ ↔ @LE.le _ (@allExtensionOrder _ S.order).toPreorder.toLE
+        ((stepEquiv S).symm (stepEquiv S p)) ((stepEquiv S).symm (stepEquiv S q)) at hh
+      rwa [Equiv.symm_apply_apply,Equiv.symm_apply_apply] at hh
+    have hold : (⟨(stepEquiv S (.inl a)).val⟩ : Point) = w.val := by
+      rw [stepEquiv_old]
+      rfl
+    have hl₁ := hle (.inl a) z
+    have hl₂ := hle z (.inl a)
+    rw [hold] at hl₁ hl₂
+    change (w.val ≤ y ↔ _) at hl₁
+    change (y ≤ w.val ↔ _) at hl₂
+    have h₁ : @LT.lt _ (@allExtensionOrder _ S.order).toPreorder.toLT (.inl a) z ↔ w.val < y := by
+      rw [lt_iff_le_not_ge]
+      change (_ ∧ ¬ _) ↔ _
+      exact (and_congr hl₁ hl₂.not).symm
+    have h₂ : @LT.lt _ (@allExtensionOrder _ S.order).toPreorder.toLT z (.inl a) ↔ y < w.val := by
+      rw [lt_iff_le_not_ge]
+      change (_ ∧ ¬ _) ↔ _
+      exact (and_congr hl₂ hl₁.not).symm
     exact ⟨(imageType_lower t g w).symm.trans ((hrel v).1.trans h₁),
       (imageType_upper t g w).symm.trans ((hrel v).2.trans h₂)⟩
 

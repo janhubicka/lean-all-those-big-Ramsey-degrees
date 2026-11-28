@@ -625,3 +625,32 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.DoubledCode.refined_base
 #print axioms PosetDiariesFatTrees.DoubledCode.exists_typeComplete_base
 #print axioms PosetDiariesFatTrees.DoubledCode.exists_poset_diary_ramsey_space
+
+-- audit-module: PosetDiariesFatTrees.SouslinTransfer
+#print axioms PosetDiariesFatTrees.SouslinMeasurable.minimal
+#print axioms PosetDiariesFatTrees.SouslinMeasurable.preimage
+#print axioms PosetDiariesFatTrees.souslinMeasurable_isRamsey
+#print axioms PosetDiariesFatTrees.finiteRamseyFibres
+#print axioms PosetDiariesFatTrees.FatTransfer.partialMap_eq_of_initialSegment
+#print axioms PosetDiariesFatTrees.FatTransfer.associatedMap_continuous
+#print axioms PosetDiariesFatTrees.FatTransfer.fatSouslinHomogeneous
+
+-- audit-module: PosetDiariesFatTrees.UnrootedRamsey
+#print axioms PosetDiariesFatTrees.UnrootedRamsey.fixed_of_diary
+#print axioms PosetDiariesFatTrees.UnrootedRamsey.unrooted_replacement
+#print axioms PosetDiariesFatTrees.UnrootedRamsey.parameter_apply
+#print axioms PosetDiariesFatTrees.UnrootedRamsey.pullback_shapeInto
+#print axioms PosetDiariesFatTrees.UnrootedRamsey.lift_shapeInto
+#print axioms PosetDiariesFatTrees.UnrootedRamsey.parameter_cone
+#print axioms PosetDiariesFatTrees.UnrootedRamsey.finite_parameter_dependence
+#print axioms PosetDiariesFatTrees.UnrootedRamsey.finite_diary_ramsey
+
+-- audit-module: PosetDiariesFatTrees.DiaryRamseyTransfer
+#print axioms PosetDiariesFatTrees.RootedWord.souslinMonoidColouring
+#print axioms PosetDiariesFatTrees.UnrootedRamsey.parameter_continuous
+#print axioms PosetDiariesFatTrees.UnrootedRamsey.souslin_diary_ramsey
+#print axioms PosetDiariesFatTrees.CopySpace.transfer_fat_continuous
+#print axioms PosetDiariesFatTrees.CopySpace.fat_parameter_homogeneous
+#print axioms PosetDiariesFatTrees.CopySpace.rooted_transfer_exists
+#print axioms PosetDiariesFatTrees.CopySpace.rooted_finite_ramsey_local
+#print axioms PosetDiariesFatTrees.CopySpace.rooted_souslin_ramsey_local

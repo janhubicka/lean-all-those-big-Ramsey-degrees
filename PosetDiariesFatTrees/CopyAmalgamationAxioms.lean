@@ -158,8 +158,9 @@ theorem protected_neighborhood_subset {X Y Z : Copy s} {n l : Nat}
   · apply hstem
     exact ⟨hw,hcut.symm ▸ hshort⟩
   · have hlong : l ≤ w.length := by omega
-    have hcone := hcones (show w ∈ aboveCut (Set.range Q.val) (leafCut X.val n) from
-      ⟨hw,hcut.symm ▸ hlong⟩)
+    have hcone : w ∈ coneWords (level (Set.range X.val) l) := by
+      rw [← hcut]
+      exact hcones ⟨hw,hcut.symm ▸ hlong⟩
     have hmem : w ∈ Set.range Z.val := hQ.1 hw
     rw [hZ] at hmem
     rcases hmem with h | ⟨u,hu,he⟩
@@ -170,7 +171,7 @@ theorem protected_neighborhood_subset {X Y Z : Copy s} {n l : Nat}
       have htake : w.take l = b := cone_take (fun _ h => h.2) hb hp
       rw [← he,hroot] at htake
       have huB : u ∈ coneWords (level (Set.range X.val) l) :=
-        ⟨b,hb,htake ▸ List.take_prefix l u⟩
+        ⟨b,hb,by rw [← htake]; exact List.take_prefix l u⟩
       rw [← he]
       exact hprotect u huB huA
 
