@@ -130,3 +130,12 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.RootedWord.HasInsertionData
 #print axioms PosetDiariesFatTrees.RootedWord.isometric_iff_insertionData
 #print axioms PosetDiariesFatTrees.RootedWord.image_cut_isometric
+
+-- audit-module: PosetDiariesFatTrees.FatRows
+#print axioms PosetDiariesFatTrees.RootedWord.rowExtension_child
+#print axioms PosetDiariesFatTrees.RootedWord.mergeRows
+#print axioms PosetDiariesFatTrees.RootedWord.mergeRows_reduces
+
+-- audit-module: PosetDiariesFatTrees.BlockInsertion
+#print axioms PosetDiariesFatTrees.RootedWord.extend_image_letter
+#print axioms PosetDiariesFatTrees.RootedWord.exists_block_insertion

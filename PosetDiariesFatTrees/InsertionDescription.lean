@@ -36,12 +36,12 @@ There is no requirement on an inserted letter outside its prescribed
 source level. Its values on later words are read at their predecessor
 on that level. -/
 def HasInsertionData (F : AmbientShape (A := A)) : Prop :=
-  ∃ λ : Nat → Nat, StrictMono λ ∧
+  ∃ lam : Nat → Nat, StrictMono lam ∧
     (∀ x : RootedWord A, (F x).root = x.root ∧
-      (F x).tail.length = λ x.tail.length) ∧
+      (F x).tail.length = lam x.tail.length) ∧
     (∀ x : RootedWord A, ∀ i < x.tail.length,
-      letterAt (F x).tail (λ i) = letterAt x.tail i) ∧
-    ∀ r j : Nat, j < λ r → (∀ i < r, λ i < j) →
+      letterAt (F x).tail (lam i) = letterAt x.tail i) ∧
+    ∀ r j : Nat, j < lam r → (∀ i < r, lam i < j) →
       ∃ e : RootedWord A → Letter,
         (∀ x y : RootedWord A, x.tail.length = r → y.tail.length = r →
           (e y).val ≤ (e x).val + wordDelta x.absolute y.absolute) ∧

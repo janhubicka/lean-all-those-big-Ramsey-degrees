@@ -11,11 +11,11 @@ close that premise. The status of imported declarations is audited separately.
 |---|---:|---:|---:|
 | A. Ternary words and boring extensions | 5/7 (71.4%) | 5/7 (71.4%) | 7 |
 | B. Diaries and shape maps | 2/6 (33.3%) | 2/6 (33.3%) | 6 |
-| C. Rooted successor monoid and fat images | 4/6 (66.7%) | 2/6 (33.3%) | 6 |
+| C. Rooted successor monoid and fat images | 4/6 (66.7%) | 3/6 (50.0%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 0/5 | 0/5 | 5 |
 | E. Generic poset and type-complete levels | 0/5 | 0/5 | 5 |
 | F. Copy space and abstract Ellentuck | 0/7 | 0/7 | 7 |
-| **Overall** | **11/36 (30.6%)** | **9/36 (25.0%)** | **36** |
+| **Overall** | **11/36 (30.6%)** | **10/36 (27.8%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -36,7 +36,7 @@ close that premise. The status of imported declarations is audited separately.
 | B6 | O | cited poset-diary representation and relative embedding-type bridge |
 | C1 | V | def:stree: rooted forest, levels, successor operation |
 | C2 | I | prop:monoid: insertion maps and closed monoid M1 |
-| C3 | I | prop:monoid: M2 skip decomposition |
+| C3 | V | prop:monoid: M2 skip decomposition |
 | C4 | V | prop:monoid: M3 duplication |
 | C5 | O | lem:cone-cover: canonical fat maps and cone coverage |
 | C6 | O | thm:shaperamseyN, thm:shapeborel: finite action and Borel/Baire transfer |
@@ -276,3 +276,27 @@ rather than V until the new per-module audit reports the declarations.
   composition. Upstream associatedMap_ofShapeMap alone is not enough:
   the oneLift containment must hold for every ambient node at each cut,
   not just nodes in the range of the composed map.
+
+## Eleventh joint batch
+- Run 46171961106 at f7b2fd33b0e852799ed833992b859b9c691ca56c:
+  RootedMonoid compiled and passed the independent module audit, including
+  factor_last_gap, isometric_m2 and isometricSMTree. Promote C3 to V.
+  The concrete SMTree constructor is now verified, using the isometric
+  description. InsertionDescription failed on the reserved token lambda
+  (and cascading elaboration). Rename the binder to lam; no C2 promotion.
+- FatRows uses the upstream tailCoordinateRow interface to merge
+  intervals of rows along a strictly increasing cut selection. The
+  parameter-free successor property makes the canonical extension
+  on an immediate successor completely determined by its value on the
+  parent and the successor letter. It gives whole-level lift containment
+  and hence an actual ReductionWitness for the merged fat subtree.
+- BlockInsertion extends a prescribed non-expansive finite block from
+  any subset of a source level. It iterates the existing one-gap maps,
+  extending each new coordinate over the whole current image level.
+  It also works for an empty prescribed subset. This is the interpolation
+  step needed to choose merged rows and the constant suffix maps in
+  synchronisation.
+- These are two separate parts of C5, awaiting kernel checks. The
+  associated-map equality and Borel pullback still need to be connected.
+  No completion of C5 is claimed merely from the reduction or upstream
+  surjectivity.
