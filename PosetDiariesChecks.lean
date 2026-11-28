@@ -151,3 +151,21 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.RootedWord.compositionBase_isometric
 #print axioms PosetDiariesFatTrees.RootedWord.exists_composition_row
 #print axioms PosetDiariesFatTrees.RootedWord.fat_cone_cover
+
+-- audit-module: PosetDiariesFatTrees.FiniteTransfer
+#print axioms PosetDiariesFatTrees.finiteSubspaceColouring
+#print axioms PosetDiariesFatTrees.finiteMonoidColouring
+#print axioms PosetDiariesFatTrees.rootedFiniteTransfer
+
+-- audit-module: PosetDiariesFatTrees.FiniteLeafWitnesses
+#print axioms PosetDiariesFatTrees.finite_tail_witnesses
+#print axioms PosetDiariesFatTrees.leafSignature_transport
+#print axioms PosetDiariesFatTrees.prefix_of_type
+#print axioms PosetDiariesFatTrees.finite_leaf_witnesses
+#print axioms PosetDiariesFatTrees.leafApprox_finiteDetermination
+
+-- audit-module: PosetDiariesFatTrees.PrefixSynchronisation
+#print axioms PosetDiariesFatTrees.RootedWord.exists_cone_extension
+#print axioms PosetDiariesFatTrees.RootedWord.prefix_pigeonhole
+#print axioms PosetDiariesFatTrees.RootedWord.sync_prefix_persists
+#print axioms PosetDiariesFatTrees.RootedWord.synchronise_intervals

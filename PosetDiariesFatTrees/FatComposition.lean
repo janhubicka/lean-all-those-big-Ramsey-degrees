@@ -93,7 +93,8 @@ theorem compositionCuts_strict (K : MMap H) :
   cases r with
   | zero => simp [compositionCuts]
   | succ r =>
-    have h := H.levelMap_strictMono K.map (Nat.lt_succ_self r)
+    have h : H.levelMap K.map r < H.levelMap K.map (r+1) :=
+      H.levelMap_strictMono K.map (Nat.lt_succ_self r)
     change H.levelMap K.map r+1 < H.levelMap K.map (r+1)+1
     omega
 
@@ -102,7 +103,8 @@ theorem compositionCuts_le (K : MMap H) (r : Nat) :
   cases r with
   | zero => exact Nat.zero_le _
   | succ r =>
-    have h := H.levelMap_strictMono K.map (Nat.lt_succ_self r)
+    have h : H.levelMap K.map r < H.levelMap K.map (r+1) :=
+      H.levelMap_strictMono K.map (Nat.lt_succ_self r)
     change H.levelMap K.map r+1 ≤ H.levelMap K.map (r+1)
     omega
 

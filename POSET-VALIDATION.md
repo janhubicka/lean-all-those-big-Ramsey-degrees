@@ -335,3 +335,32 @@ rather than V until the new per-module audit reports the declarations.
   but not E5/F6. Full Ellentuck-Baire homogeneity still requires ordinary
   A3.2 or an alternative, such as an A3.2-ideal. No ledger obligations
   promoted by these English-proof changes.
+
+## Thirteenth joint batch: rooted pigeonhole path
+
+- Run 46172764051 on 8c569dafd328e6c35a50aab37511dc66ca418a88:
+  FatRows and its whole-level reduction witness passed the module audit.
+  FatComposition failed on two occurrences of Nat.succ normalization
+  in the level map arithmetic. Both are corrected by explicitly stating
+  the strict inequality at r+1. FatConeCover was not built; C5 remains I.
+- FiniteTransfer: actual finite successor-tree theorem for a colouring
+  of total maps determined by a finite restriction, with equality of
+  the colours under literal composition. The rooted finite transfer
+  conclusion follows from the two explicitly stated hypotheses of
+  cone containment and finite determination; neither is asserted here
+  for the concrete diary space. No fat-tree or A3.2 import is used.
+- FiniteLeafWitnesses: finite comparison signatures and a uniform
+  finite witness bound; equality of the recorded prefix tree with
+  the truncation of the finite witness set, and finite determination
+  of the leaf/prefix pair. CompleteCut expresses the unique-prefix
+  and length conditions; the equivalence with the manuscript's
+  cardinality definition and hereditary completeness remain open.
+- PrefixSynchronisation: constant-block maps give extensions of any
+  node; a finite Ramsey step synchronises truncated images on all
+  cones of a level. Fusion is written to obtain the two interval and
+  prefix conditions of lem:sync for an injective word-valued function.
+  The triple-repeat coding and the event-by-event preservation
+  conclusion still remain to be joined (D1, D2).
+- No new completed obligation is counted: D3/F5 still require the
+  concrete rooted factorisation, and F3 needs the closedness theorem.
+  New modules awaiting compilation and axiom audit.

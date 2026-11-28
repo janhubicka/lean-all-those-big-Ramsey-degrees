@@ -18,3 +18,6 @@ import PosetDiariesFatTrees.FatRows
 import PosetDiariesFatTrees.BlockInsertion
 import PosetDiariesFatTrees.FatComposition
 import PosetDiariesFatTrees.FatConeCover
+import PosetDiariesFatTrees.FiniteTransfer
+import PosetDiariesFatTrees.FiniteLeafWitnesses
+import PosetDiariesFatTrees.PrefixSynchronisation

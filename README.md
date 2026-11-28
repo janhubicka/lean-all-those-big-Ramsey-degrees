@@ -53,3 +53,13 @@ CI uses a single job and cached mathlib; do not push per lemma. See [validation 
 The per-module CI audit generates `poset-diaries-audit.json`. It checks only modules built from the exact checkout, even when another module fails. Only exact-statement, successful kernel-checked and dependency-audited results receive a verified manuscript marker. A relative proof explicitly lists its premises. The audit on 16d831e6b511abfe26675c185cd4423964b9d911 (run 46168289118) verifies the first eight ledger obligations. The remaining local proof error and new gap insertion proofs are not yet checked.
 
 The revised manuscript isolates `lem:rooted-transfer` and `thm:rooted-silver` from the diary amalgamation axiom. See `POSET-VALIDATION.md` for the finite-leaf-witness continuity/closedness shortcut and the new metric Souslin transfer obligation.
+
+### Rooted pigeonhole path
+
+| Module | Interface |
+|---|---|
+| `FiniteTransfer` | `finiteSubspaceColouring`, `finiteMonoidColouring`, `rootedFiniteTransfer` (conditional transfer) |
+| `FiniteLeafWitnesses` | `CompleteCut`, `finite_leaf_witnesses`, `leafApprox_finiteDetermination` |
+| `PrefixSynchronisation` | `exists_cone_extension`, `prefix_pigeonhole`, `synchronise_intervals` |
+
+All three new modules await the exact-head audit. Concrete diary factorisation is not yet established.
