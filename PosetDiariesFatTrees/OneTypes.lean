@@ -1,5 +1,6 @@
 import Mathlib.Order.Defs.PartialOrder
 import Mathlib.Data.Set.Finite.Basic
+import Mathlib.Data.Fintype.Powerset
 import Mathlib.Tactic
 
 /-! A non-algebraic one-point type over a poset is a down-set and an up-set
@@ -30,6 +31,8 @@ def extensionLE : Sum P Unit → Sum P Unit → Prop
 /-- Every such pair genuinely defines a partial order on a one-point extension. -/
 def extensionOrder : PartialOrder (Sum P Unit) where
   le := t.extensionLE
+  lt a b := t.extensionLE a b ∧ ¬ t.extensionLE b a
+  lt_iff_le_not_ge _ _ := Iff.rfl
   le_refl a := by
     cases a with
     | inl a => exact le_rfl
@@ -82,7 +85,68 @@ def ofPoint (W : Set P) (x : P) : OneType W where
     exact lt_of_lt_of_le ha hab
   cross := by
     intro a ha b hb
+    change a.val < x at ha
+    change x < b.val at hb
+    change a.val < b.val
     exact lt_trans ha hb
+
+theorem ext_sets {s t : OneType P} (hl : s.lower = t.lower)
+    (hu : s.upper = t.upper) : s = t := by
+  cases s
+  cases t
+  cases hl
+  cases hu
+  rfl
+
+instance [Finite P] : Finite (OneType P) :=
+  Finite.of_injective (fun t : OneType P => (t.lower, t.upper))
+    (fun _ _ h => ext_sets (congrArg Prod.fst h) (congrArg Prod.snd h))
+
+/-- Recover the two sets from an actual one-point extension. -/
+def ofExtension (Q : PartialOrder (P ⊕ Unit))
+    (h : ∀ a b : P, @LE.le _ Q.toPreorder.toLE (.inl a) (.inl b) ↔ a ≤ b) :
+    OneType P := by
+  letI : PartialOrder (P ⊕ Unit) := Q
+  refine
+    { lower := {a | (Sum.inl a : P ⊕ Unit) ≤ Sum.inr ()}
+      upper := {a | (Sum.inr () : P ⊕ Unit) ≤ Sum.inl a}
+      lower_closed := ?_
+      upper_closed := ?_
+      cross := ?_ }
+  · intro a b hab hb
+    change (Sum.inl b : P ⊕ Unit) ≤ Sum.inr () at hb
+    exact le_trans ((h a b).mpr hab) hb
+  · intro a b hab ha
+    change (Sum.inr () : P ⊕ Unit) ≤ Sum.inl a at ha
+    exact le_trans ha ((h a b).mpr hab)
+  · intro a ha b hb
+    change (Sum.inl a : P ⊕ Unit) ≤ Sum.inr () at ha
+    change (Sum.inr () : P ⊕ Unit) ≤ Sum.inl b at hb
+    refine lt_of_le_of_ne ((h a b).mp (le_trans ha hb)) ?_
+    intro e
+    subst b
+    have he : (Sum.inl a : P ⊕ Unit) = Sum.inr () := le_antisymm ha hb
+    cases he
+
+theorem ofExtension_extension (t : OneType P) :
+    ofExtension t.extensionOrder (fun _ _ => Iff.rfl) = t := by
+  apply ext_sets <;> rfl
+
+theorem extension_ofExtension (Q : PartialOrder (P ⊕ Unit))
+    (h : ∀ a b : P, @LE.le _ Q.toPreorder.toLE (.inl a) (.inl b) ↔ a ≤ b)
+    (a b : P ⊕ Unit) :
+    (ofExtension Q h).extensionLE a b ↔ @LE.le _ Q.toPreorder.toLE a b := by
+  letI : PartialOrder (P ⊕ Unit) := Q
+  cases a with
+  | inl a =>
+    cases b with
+    | inl b => exact (h a b).symm
+    | inr b => cases b; exact Iff.rfl
+  | inr a =>
+    cases a
+    cases b with
+    | inl b => exact Iff.rfl
+    | inr b => cases b; exact ⟨fun _ => le_rfl, fun _ => trivial⟩
 
 def Realizes {W : Set P} (t : OneType W) (x : P) : Prop :=
   x ∉ W ∧ ∀ a : W,

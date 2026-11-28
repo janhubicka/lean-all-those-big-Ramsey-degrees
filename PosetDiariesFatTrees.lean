@@ -4,3 +4,6 @@ import PosetDiariesFatTrees.DiaryEvents
 import PosetDiariesFatTrees.RootedWords
 import PosetDiariesFatTrees.OneTypes
 import PosetDiariesFatTrees.Upstream
+import PosetDiariesFatTrees.WordBlocks
+import PosetDiariesFatTrees.LevelBridge
+import PosetDiariesFatTrees.Shapes

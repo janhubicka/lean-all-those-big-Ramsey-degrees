@@ -85,6 +85,8 @@ theorem wordLE_antisymm {u v : Word} (h : wordLE u v) (k : wordLE v u) :
 /-- The separate partial order of coding words. -/
 def codedWordOrder : PartialOrder Word where
   le := wordLE
+  lt u v := wordLE u v ∧ ¬ wordLE v u
+  lt_iff_le_not_ge _ _ := Iff.rfl
   le_refl := wordLE_refl
   le_trans := fun _ _ _ => wordLE_trans
   le_antisymm := fun _ _ => wordLE_antisymm

@@ -18,13 +18,15 @@ CI uses a single job and cached mathlib; do not push per lemma. See [validation 
 | `PosetDiariesFatTrees.Upstream` | targeted imports of the external finite/Borel successor and abstract Ellentuck theorems and mathlib order-language API |
 | `PosetDiariesChecks.lean` | source and upstream declaration dependency audit |
 | `WordOrder` | `Word`, `wordPrec`, `wordLE`, `codedWordOrder`, `wordPrec_take_right/left`, `coordLE`, `compatible`, `lexLT` |
+| `LevelBridge` | finite-coordinate/list comparison and `boring_word_pair_iff` |
+| `WordBlocks` | `wordPrec_append_iff`, `rooted_framed_prec_iff`, `block_sandwich` |
 | `LevelPairs` | `levelCompatible_iff_delta`, `compatible_pair_cases`, `compatible_pair_invariants`, `boring_pair_iff` |
 | `RootedWords` | `rootedConeEquiv`, `RootedWord.absolute_prefix`, absolute-word length |
 | `AppendDistance` | `delta_snoc`, `delta_snoc_eq_iff`, `delta_snoc_nonexpansive` |
 | `DiaryEvents` | `prefixClosure`, `level`, four event predicates, `IsDiary` |
 | `RootedTree` | `RootedWord`, prefix partial order, `LevelTree`, `sTree` |
 | `OneTypes` | `OneType`, `extensionOrder`, `ofPoint`, `Realizes`, `OnePointExtensionProperty` |
-| Planned Shapes | interesting levels, shape deletion and lifting |
+| `Shapes` | `LevelIso`, `Interesting`, `relativeShape`, `shapeType`, `ShapePreserving`; lifting remains open |
 | Planned RootedMonoid / Synchronisation | concrete `STree`, `SMTree`, lifting and rooted synchronisation |
 | Planned TypeComplete / RootedAmalgamation | finite types, existence and hereditary completeness, bounding words |
 | Planned CopySpace / Ramsey | concrete approximations, A1–A4, closedness, finite/Borel and Ellentuck endpoints |

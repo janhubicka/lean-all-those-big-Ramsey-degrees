@@ -10,12 +10,12 @@ close that premise. The status of imported declarations is audited separately.
 | Track | Implemented | Verified | Units |
 |---|---:|---:|---:|
 | A. Ternary words and boring extensions | 4/7 (57.1%) | 0/7 | 7 |
-| B. Diaries and shape maps | 1/6 (16.7%) | 0/6 | 6 |
+| B. Diaries and shape maps | 2/6 (33.3%) | 0/6 | 6 |
 | C. Rooted successor monoid and fat images | 1/6 (16.7%) | 0/6 | 6 |
 | D. Synchronisation and unrooted Ramsey | 0/5 | 0/5 | 5 |
 | E. Generic poset and type-complete levels | 0/5 | 0/5 | 5 |
 | F. Copy space and abstract Ellentuck | 0/7 | 0/7 | 7 |
-| **Overall** | **6/36 (16.7%)** | **0/36 (0%)** | **36** |
+| **Overall** | **7/36 (19.4%)** | **0/36 (0%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -29,7 +29,7 @@ close that premise. The status of imported declarations is audited separately.
 | A6 | O | eq:delta-iso: append isometry and pair distance classification |
 | A7 | O | lem:boring and rem:polymorphism: exact equivalence on compatible sets; clarify full-level wording |
 | B1 | I | def:posetdiary: exact four diary events |
-| B2 | O | def:interesting: interesting levels and shape deletion |
+| B2 | I | def:interesting: interesting levels and shape deletion |
 | B3 | O | shape maps, uniqueness, embeddings and composition |
 | B4 | O | lem:lift(1): shape preservation under ambient maps |
 | B5 | O | lem:lift(2): extension of rooted equal-shape maps |
@@ -128,3 +128,22 @@ This batch is unverified; do not promote any proof until exact-head CI and audit
 - CI caches the resolved package/build directory even after a local proof
   failure, to avoid recompiling the unchanged successor and Ramsey-space
   dependencies in every batch. No mathematical validation status upgraded.
+
+## Fourth joint batch
+- Second build (46166816052) failed on the old distance error and two
+  OneTypes elaboration errors: explicit strict order and subtype coercions.
+  The corrections are included here, with a finite type instance and the
+  converse construction from actual one-point extensions (E1 still open
+  pending the countable generic-poset/Fraisse bridge).
+- B2: LevelIso, Interesting, relativeShape, shapeType and ShapePreserving
+  implement the source definitions (not their later structural theorems).
+- A5-A7: LevelBridge connects the finite-coordinate pair results with
+  the list representation. The complete set-level boring iff still needs
+  the uniqueness of finite lex-order isomorphisms.
+- E5: WordBlocks proves the equal-prefix decomposition of coded order,
+  the framed block order equivalence and the lower/upper sandwich.
+  The countable embedding recursion is still open.
+- Source manuscript correction 6d7661a6501bccfb22d56a35404bc81db1a816c0
+  allows boring steps in the synchronisation lemma; its exact Lean endpoint
+  must preserve the relative embedding type, not uncompressed source words.
+- This batch is implementation only; no completed axiom audit yet.

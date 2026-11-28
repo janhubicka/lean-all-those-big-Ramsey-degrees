@@ -49,3 +49,12 @@ import Mathlib.ModelTheory.Order
 #print axioms PosetDiariesFatTrees.boring_pair_iff
 #print axioms PosetDiariesFatTrees.RootedWord.absolute_prefix
 #print axioms PosetDiariesFatTrees.rootedConeEquiv
+
+#print axioms PosetDiariesFatTrees.OneType.ofExtension_extension
+#print axioms PosetDiariesFatTrees.OneType.extension_ofExtension
+#print axioms PosetDiariesFatTrees.wordPrec_append_iff
+#print axioms PosetDiariesFatTrees.rooted_framed_prec_iff
+#print axioms PosetDiariesFatTrees.block_sandwich
+#print axioms PosetDiariesFatTrees.boring_word_pair_iff
+#print axioms PosetDiariesFatTrees.relativeShape
+#print axioms PosetDiariesFatTrees.leaf_interesting
