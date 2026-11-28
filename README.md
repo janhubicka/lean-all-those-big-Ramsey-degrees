@@ -226,3 +226,12 @@ The concrete endpoint now takes the base's complete comparison-signature cuts, r
 | `CopyClosed` | `closed_of_typeCompleteBase` (actual type-complete cardinality hypothesis) |
 
 The finite-control extension recursion now works over an infinite initial domain, with repeated enumeration entries harmless. The remaining E5-specific task is the finite bounding set for the framed words. Rooted universality extends the identity on short leaves to the whole coded word poset, and uniqueness of the root type forces cone preservation. The abstract Ellentuck endpoint uses the manuscript's literal type-complete level condition and one-point extension property, with A.3.1, A.3.2, A.4 still explicit premises. The abstract generic-poset construction and type-complete base diary remain open. New proofs await compilation and the fixed per-module audit.
+
+### Rooted amalgamation
+
+| Module | Main interface |
+|---|---|
+| `ProtectedBounds` | `protected_long_form`, `protected_bounds`, `CodedPoset.protected_stageControls` |
+| `RootedAmalgamation` | `embed_protected`, `extend_protected`, `fixed_embedding_root`, `encodeForest_prec_iff`, `rooted_amalgamation` |
+
+The finite control set contains every old word of length at most two more than the new framed word, and every previously added word. The new endpoint fixes the short leaves, respects all large root cones, and sends the smaller rooted forest into the prescribed smaller target. Its hypotheses are the one-point extension properties and unique root types/no leaves at the cut; joining the exact type-complete base and ordinary A.3.2 remains separate. The new modules await audit. The A.1 and A.2 modules passed their exact-head audits on 3b27f32657e8409786d3b068712592ecae2f9825, as did the event-letter and literal trace modules. The three failing downstream modules have repairs in this batch.

@@ -431,3 +431,16 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.CodedPoset.copy_orderIso_exists
 #print axioms PosetDiariesFatTrees.CodedPoset.copy_extensionProperty
 #print axioms PosetDiariesFatTrees.CodedPoset.copy_typeComplete
+
+-- audit-module: PosetDiariesFatTrees.ProtectedBounds
+#print axioms PosetDiariesFatTrees.protected_long_form
+#print axioms PosetDiariesFatTrees.protected_bounds
+#print axioms PosetDiariesFatTrees.CodedPoset.protected_stageControls
+
+-- audit-module: PosetDiariesFatTrees.RootedAmalgamation
+#print axioms PosetDiariesFatTrees.CodedPoset.embed_protected
+#print axioms PosetDiariesFatTrees.CodedPoset.fixed_embedding_root
+#print axioms PosetDiariesFatTrees.CodedPoset.extend_protected
+#print axioms PosetDiariesFatTrees.CodedPoset.encodeForest_injOn
+#print axioms PosetDiariesFatTrees.CodedPoset.encodeForest_prec_iff
+#print axioms PosetDiariesFatTrees.CodedPoset.rooted_amalgamation

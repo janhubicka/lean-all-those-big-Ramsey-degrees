@@ -56,7 +56,7 @@ theorem selected_interval_letter (hl : ∀ a ∈ A, a.length = l)
   let y := absoluteLevelEquiv hl S (n+1) z
   have hy : y.val = x.absolute.take (l+n+1) := by
     change (cut x (n+1)).absolute = _
-    rw [cut_absolute hl]
+    simp only [cut_absolute hl,Nat.add_assoc]
   have hFy : (F.equiv y).val = (D.J x).take (q+1) := by
     rw [hF y]
     change ((f.equiv y).val).take (q+1) = _
@@ -84,7 +84,7 @@ theorem selected_relativeShape (hl : ∀ a ∈ A, a.length = l)
       relativeShape (D.J '' S) l (D.J x) := by
   let N (i : Nat) := D.N (3*i)
   have hmono : StrictMono N := fun i j hij =>
-    D.mono (by dsimp [N]; omega)
+    D.mono (by omega)
   have hzero : N 0 = l := D.zero
   have hlen := absolute_length hl x
   have hroot : x.absolute.take l = (D.J x).take l := by

@@ -54,6 +54,7 @@ theorem extend_bounded_embedding {D : Set P} {q : P}
       obtain ⟨he',hf'⟩ := hnew b hb'
       change f a ≤ f b ↔ a.val ≤ b.val
       rw [hf,hf',he,he']
+      exact ⟨fun _ => le_rfl,fun _ => le_rfl⟩
   have hinj : Function.Injective f := by
     intro a b he
     apply le_antisymm

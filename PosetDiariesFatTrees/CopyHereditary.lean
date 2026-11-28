@@ -56,6 +56,7 @@ theorem exists_copy_of_shapeType {s : Nat → Word}
 theorem copy_range_injective {s : Nat → Word} :
     Function.Injective (fun X : Copy s => Set.range X.val) := by
   intro X Y h
+  change Set.range X.val = Set.range Y.val at h
   apply Subtype.ext
   funext i
   apply compression_injOn (Set.range X.val) (show X.val i ∈ Set.range X.val from ⟨i,rfl⟩)
@@ -186,7 +187,7 @@ theorem copy_leaf_gap {s : Nat → Word}
     (X.val i).length+1 < (X.val (i+1)).length := by
   obtain ⟨F,_,hFX⟩ := copy_exists_ambient hc X
   rw [← hFX i,← hFX (i+1),wordAction_length,wordAction_length]
-  have h₁ := imageHeight_mono F (Nat.lt_succ_self (s i).length)
+  have h₁ := imageHeight_mono F (show (s i).length < (s i).length+1 by omega)
   have h₂ := imageHeight_mono F (hgap i)
   omega
 
@@ -225,6 +226,7 @@ theorem signature_image_eq_tail {y : Nat → Word} {n c : Nat}
     have htake := List.prefix_iff_eq_take.mp hp
     rw [hlen] at htake
     refine ⟨i,hi,?_⟩
+    change leafSignature y n (y i) = leafSignature y n p.val
     rw [htake]
     exact (leafSignature_take y (y i)
       (fun j hj => (h.1 j hj).le) (h.2.1 i hi)).symm
@@ -289,8 +291,13 @@ theorem completeCut_card {s : Nat → Word}
     rw [signature_image_eq_tail (hbase n hn),
       signature_image_eq_tail (completeCut_copy hs hc hbase X n hn)]
     exact tail_signature_eq hc X n
+  let e₀ : Set.range g ≃ Set.range f :=
+    { toFun := fun x => ⟨x.val,by rw [he]; exact x.property⟩
+      invFun := fun x => ⟨x.val,by rw [← he]; exact x.property⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
   let e : CutPrefixes X.val (leafCut X.val n) ≃ CutPrefixes s (leafCut s n) :=
-    (Equiv.ofInjective g hg).trans ((Equiv.setCongr he.symm).trans (Equiv.ofInjective f hf).symm)
+    (Equiv.ofInjective g hg).trans (e₀.trans (Equiv.ofInjective f hf).symm)
   exact Set.ncard_congr' e
 
 end PosetDiariesFatTrees.CopySpace

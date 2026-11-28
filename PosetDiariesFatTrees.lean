@@ -69,3 +69,6 @@ import PosetDiariesFatTrees.CountableExtensions
 import PosetDiariesFatTrees.RootedUniversality
 import PosetDiariesFatTrees.RootTypes
 import PosetDiariesFatTrees.CopyPoset
+
+import PosetDiariesFatTrees.ProtectedBounds
+import PosetDiariesFatTrees.RootedAmalgamation

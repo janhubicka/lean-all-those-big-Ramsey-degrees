@@ -13,9 +13,9 @@ close that premise. The status of imported declarations is audited separately.
 | B. Diaries and shape maps | 4/6 (66.7%) | 4/6 (66.7%) | 6 |
 | C. Rooted successor monoid and fat images | 5/6 (83.3%) | 5/6 (83.3%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 1/5 (20.0%) | 1/5 (20.0%) | 5 |
-| E. Generic poset and type-complete levels | 2/5 (40.0%) | 0/5 (0%) | 5 |
-| F. Copy space and abstract Ellentuck | 3/7 (42.9%) | 0/7 (0%) | 7 |
-| **Overall** | **20/36 (55.6%)** | **15/36 (41.7%)** | **36** |
+| E. Generic poset and type-complete levels | 3/5 (60.0%) | 0/5 (0%) | 5 |
+| F. Copy space and abstract Ellentuck | 3/7 (42.9%) | 2/7 (28.6%) | 7 |
+| **Overall** | **21/36 (58.3%)** | **17/36 (47.2%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -49,9 +49,9 @@ close that premise. The status of imported declarations is audited separately.
 | E2 | O | prop:complete: construct a type-complete diary (including cited construction) |
 | E3 | I | lem:hereditary: type-complete levels of copies |
 | E4 | I | lem:word-amalg(1): rooted universality fixing finite leaves |
-| E5 | O | lem:word-amalg(2): countable extension respecting the prescribed subforest; block and sandwich argument |
-| F1 | I | lem:axioms: typed approximations, A1 |
-| F2 | I | lem:axioms: A2, depth/terminal-level formula |
+| E5 | I | lem:word-amalg(2): countable extension respecting the prescribed subforest; block and sandwich argument |
+| F1 | V | lem:axioms: typed approximations, A1 |
+| F2 | V | lem:axioms: A2, depth/terminal-level formula |
 | F3 | I | lem:axioms: closedness of the approximation image |
 | F4 | O | lem:a31-a4: A3.1 |
 | F5 | O | lem:a31-a4: A4 finite restriction and all extensions |
@@ -706,3 +706,10 @@ rather than V until the new per-module audit reports the declarations.
 - RootTypes constructs the actual map to OneType of the short leaves, proves surjectivity using the extension property and the short-word equivalences, and proves its bijectivity from the manuscript's cardinality definition. CopyPoset transports the one-point extension property under coded-order isomorphisms, identifies the type-complete condition with the signature-based CompleteCut interface, and proves hereditary type-completeness in the original cardinality formulation.
 - The final downstream abstract Ellentuck theorem now assumes only the base's literal type-complete levels, comparison compatibility, the one-point extension property, and the three remaining concrete axioms. Closedness derives all copy hypotheses internally. The generic-poset/base-diary existence construction (E1/E2) and rooted transfer/amalgamation remain open.
 - 20/36 implemented (55.6%), 15/36 verified (41.7%). New code not kernel checked; manual adversarial review only. No per-lemma Actions triggers.
+
+## Twenty-eighth joint batch: finite controls and rooted amalgamation
+
+- Run 46186285483 at 3b27f32657e8409786d3b068712592ecae2f9825: exact-head compilation and allowed-axiom audit passed for CopyApproximations and CopyFinitization, including approximationSystem, finitization and depth_terminal; promote F1/F2 to V. The separate representation bridge to the leaf-set presentation is still pending. ShapeMaps, AmbientTrace, DiaryTrace and StepRigidity also passed their module audits. This checks the transport of literal event traces and exact event letters, not yet the full rooted synchronization endpoint. The three failing modules were CountableExtensions (reflexive final case), CopyHereditary (coercion/rewrite, successor arithmetic and set equivalence), and SynchronisedCompression (addition associativity and redundant dsimp). Repairs included.
+- ProtectedBounds constructs the finite controls for each new framed word. Keep all old words of length at most |q|+2, and all previously added words. A remaining word belongs to the protected forest and starts with b P(p) R L for a prefix p of length one more than the suffix of q. Its two bounds have length |q|+1 and |q|+2; the short-word equivalence gives the same comparisons to q. This treats all three terminal tags uniformly, including the final neutral block. Empty-prefix bounds are allowed, harmless because all bounds lie above the cut.
+- RootedAmalgamation glues the protected embedding into the smaller target to the identity on short leaves; uses the countable finite-control extension, then the framed encoding of the original forest, whose order and injectivity are established separately. Uniqueness of root types forces every image into its original cone. The endpoint sends every word of the smaller rooted forest into the smaller copy. E5 I, awaiting kernel verification; its premises are exactly the extension/unique-type/no-leaf conditions (the cardinality bridge is pending).
+- 21/36 implemented (58.3%), 17/36 verified (47.2%). No other promotions, no claim of a checked A.3.2 or Ellentuck theorem. One batched commit. Independent referee agents and local Lean are unavailable; manual review only.
