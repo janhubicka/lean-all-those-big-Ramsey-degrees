@@ -297,3 +297,25 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.boundaryNew_perp_subsingleton
 #print axioms PosetDiariesFatTrees.boundaryNew_prec_subsingleton
 #print axioms PosetDiariesFatTrees.interval_relation_count
+
+-- audit-module: PosetDiariesFatTrees.SynchronisedBoundaries
+#print axioms PosetDiariesFatTrees.leafEvent_resolved
+#print axioms PosetDiariesFatTrees.RootedWord.Synchronised.selectedLevelIso_ancestor
+#print axioms PosetDiariesFatTrees.RootedWord.Synchronised.J_in_interval_iff
+#print axioms PosetDiariesFatTrees.RootedWord.Synchronised.selectedInteriorLeavesResolved
+#print axioms PosetDiariesFatTrees.RootedWord.Synchronised.selected_relation_count
+
+-- audit-module: PosetDiariesFatTrees.EventLabelTransport
+#print axioms PosetDiariesFatTrees.LevelIso.splitLetter_eq
+#print axioms PosetDiariesFatTrees.LevelIso.perpLetter_eq
+#print axioms PosetDiariesFatTrees.LevelIso.precLetter_eq
+
+-- audit-module: PosetDiariesFatTrees.SelectedCardinality
+#print axioms PosetDiariesFatTrees.countEvents_one_of
+#print axioms PosetDiariesFatTrees.RootedWord.Synchronised.selectedLeafSet_eq
+#print axioms PosetDiariesFatTrees.RootedWord.Synchronised.selected_leaf_count
+#print axioms PosetDiariesFatTrees.RootedWord.Synchronised.selected_split_count
+
+-- audit-module: PosetDiariesFatTrees.TraceInteresting
+#print axioms PosetDiariesFatTrees.traceStep_interesting_iff
+#print axioms PosetDiariesFatTrees.traceStep_retains

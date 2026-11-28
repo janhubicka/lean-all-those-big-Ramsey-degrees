@@ -16,25 +16,24 @@ theorem targetWords_mem (x : S) : (g x).absolute ∈ targetWords g :=
   ⟨g x,⟨x,rfl⟩,rfl⟩
 
 section
-variable {l : Nat} (hl : ∀ a ∈ A, a.length = l)
-variable (hshape : ∀ x : S, relativeShape (targetWords g) l (g x).absolute =
-  x.val.absolute)
+variable {l : Nat}
 
 local notation "Y" => targetWords g
-local notation "height" => interestingHeight Y l
+local notation "copiedHeight" => interestingHeight Y l
 
-theorem target_leaf_interesting (x : S) :
+theorem target_leaf_interesting (hl : ∀ a ∈ A, a.length = l) (x : S) :
     Interesting Y (l+(g x).tail.length) := by
   rw [← absolute_length hl (g x)]
   exact leaf_interesting (targetWords_mem g x)
 
-theorem compressed_height (x : S) :
-    height x.val.tail.length = (g x).tail.length := by
+theorem compressed_height (hl : ∀ a ∈ A, a.length = l)
+    (hshape : ∀ x : S, relativeShape (targetWords g) l (g x).absolute = x.val.absolute) (x : S) :
+    copiedHeight x.val.tail.length = (g x).tail.length := by
   have hI := target_leaf_interesting g hl x
   obtain ⟨r,hr⟩ := interestingHeight_covers hI
-  have hreal : Interesting Y (l+height r) := by rw [hr]; exact hI
-  have hw : l+height r = (g x).absolute.length := by rw [hr,absolute_length hl]
-  have he := compression_at_interesting_cut Y l r (height r) (g x).absolute
+  have hreal : Interesting Y (l+copiedHeight r) := by rw [hr]; exact hI
+  have hw : l+copiedHeight r = (g x).absolute.length := by rw [hr,absolute_length hl]
+  have he := compression_at_interesting_cut Y l r (copiedHeight r) (g x).absolute
     hw.le le_rfl (fun i hi => interestingHeight_strict Y l hi) hreal
   rw [hw,List.take_of_length_le le_rfl,hshape x] at he
   have hlen := congrArg List.length he
@@ -43,23 +42,25 @@ theorem compressed_height (x : S) :
   have hq : x.val.tail.length = r := by omega
   rwa [← hq] at hr
 
-theorem full_compressed_coordinates (x : S) :
+theorem full_compressed_coordinates (hl : ∀ a ∈ A, a.length = l)
+    (hshape : ∀ x : S, relativeShape (targetWords g) l (g x).absolute = x.val.absolute) (x : S) :
     x.val.absolute =
       (List.range (l+x.val.tail.length)).map
         (fun i => letterAt (g x).absolute (interestingIndex Y l i)) := by
   let r := x.val.tail.length
   have hr := compressed_height g hl hshape x
-  change height r = (g x).tail.length at hr
-  have hreal : Interesting Y (l+height r) := by
+  change copiedHeight r = (g x).tail.length at hr
+  have hreal : Interesting Y (l+copiedHeight r) := by
     rw [hr]
     exact target_leaf_interesting g hl x
-  have hw : l+height r = (g x).absolute.length := by rw [hr,absolute_length hl]
-  have he := compression_at_interesting_cut Y l r (height r) (g x).absolute
+  have hw : l+copiedHeight r = (g x).absolute.length := by rw [hr,absolute_length hl]
+  have he := compression_at_interesting_cut Y l r (copiedHeight r) (g x).absolute
     hw.le le_rfl (fun i hi => interestingHeight_strict Y l hi) hreal
   rwa [hw,List.take_of_length_le le_rfl,hshape x] at he
 
-theorem compressed_copied_letter (x : S) (i : Nat) (hi : i < x.val.tail.length) :
-    letterAt (g x).tail (height i) = letterAt x.val.tail i := by
+theorem compressed_copied_letter (hl : ∀ a ∈ A, a.length = l)
+    (hshape : ∀ x : S, relativeShape (targetWords g) l (g x).absolute = x.val.absolute) (x : S) (i : Nat) (hi : i < x.val.tail.length) :
+    letterAt (g x).tail (copiedHeight i) = letterAt x.val.tail i := by
   have h := full_compressed_coordinates g hl hshape x
   have hidx : l+i < l+x.val.tail.length := by omega
   have hread := congrArg (fun w : Word => letterAt w (l+i)) h
@@ -70,20 +71,21 @@ theorem compressed_copied_letter (x : S) (i : Nat) (hi : i < x.val.tail.length) 
   rw [letterAt_get _ _ hm,List.getElem_map,List.getElem_range] at hread
   rw [interestingIndex,if_neg (show ¬ l+i<l by omega),show l+i-l=i by omega] at hread
   change letterAt (x.val.root.val ++ x.val.tail) (l+i) =
-    letterAt ((g x).root.val ++ (g x).tail) (l+height i) at hread
+    letterAt ((g x).root.val ++ (g x).tail) (l+copiedHeight i) at hread
   rw [letterAt_append_right _ _ (by rw [hl x.val.root.val x.val.root.property]; omega),
     letterAt_append_right _ _ (by rw [hl (g x).root.val (g x).root.property]; omega),
     hl x.val.root.val x.val.root.property,hl (g x).root.val (g x).root.property,
-    show l+i-l=i by omega,show l+height i-l=height i by omega] at hread
+    show l+i-l=i by omega,show l+copiedHeight i-l=copiedHeight i by omega] at hread
   exact hread.symm
 
 /-- A target cut between copied levels compresses to the corresponding
 source prefix. This holds for every branch reaching that source level. -/
-theorem compressed_at_gap (x : S) {r j : Nat} (hx : r ≤ x.val.tail.length)
-    (hj : j ≤ height r) (hp : ∀ i < r, height i < j) :
+theorem compressed_at_gap (hl : ∀ a ∈ A, a.length = l)
+    (hshape : ∀ x : S, relativeShape (targetWords g) l (g x).absolute = x.val.absolute) (x : S) {r j : Nat} (hx : r ≤ x.val.tail.length)
+    (hj : j ≤ copiedHeight r) (hp : ∀ i < r, copiedHeight i < j) :
     relativeShape Y l ((g x).absolute.take (l+j)) = (cut x.val r).absolute := by
   have hheight := compressed_height g hl hshape x
-  have hle : height r ≤ (g x).tail.length := by
+  have hle : copiedHeight r ≤ (g x).tail.length := by
     rw [← hheight]
     exact (interestingHeight_strict Y l).monotone hx
   have hreal := interestingHeight_actual_below (target_leaf_interesting g hl x) hle
@@ -100,16 +102,17 @@ theorem compressed_at_gap (x : S) {r j : Nat} (hx : r ≤ x.val.tail.length)
   rw [hlen,← cut_absolute hl] at ht
   exact ht
 
-theorem gap_not_interesting {r j : Nat} (hj : j < height r)
-    (hp : ∀ i < r, height i < j) : ¬ Interesting Y (l+j) := by
+theorem gap_not_interesting {r j : Nat} (hj : j < copiedHeight r)
+    (hp : ∀ i < r, copiedHeight i < j) : ¬ Interesting Y (l+j) := by
   intro hI
   obtain ⟨i,hi⟩ := interestingHeight_covers hI
   have hil : i < r := (interestingHeight_strict Y l).lt_iff_lt.mp (by rwa [hi])
   have hh := hp i hil
   omega
 
-theorem compressed_gap_inequality (hc : PairwiseCompatible Y)
-    {r j : Nat} (hj : j < height r) (hp : ∀ i < r, height i < j)
+theorem compressed_gap_inequality (hl : ∀ a ∈ A, a.length = l)
+    (hshape : ∀ x : S, relativeShape (targetWords g) l (g x).absolute = x.val.absolute) (hc : PairwiseCompatible Y)
+    {r j : Nat} (hj : j < copiedHeight r) (hp : ∀ i < r, copiedHeight i < j)
     (x y : S) (hx : r ≤ x.val.tail.length) (hy : r ≤ y.val.tail.length) :
     (letterAt (g y).tail j).val ≤ (letterAt (g x).tail j).val +
       wordDelta (cut x.val r).absolute (cut y.val r).absolute := by
@@ -138,12 +141,13 @@ theorem compressed_gap_inequality (hc : PairwiseCompatible Y)
 word is that word, and the prescribed image respects its root.
 The target family must be pairwise compatible. No extra hypothesis
 on finite versus infinite sets, nor on a prescribed height, is needed. -/
-theorem lift_compressed (hroot : ∀ x : S, (g x).root = x.val.root)
+theorem lift_compressed (hl : ∀ a ∈ A, a.length = l)
+    (hshape : ∀ x : S, relativeShape (targetWords g) l (g x).absolute = x.val.absolute) (hroot : ∀ x : S, (g x).root = x.val.root)
     (hc : PairwiseCompatible Y) :
     ∃ F : AmbientShape (A := A), F ∈ isometricMaps (A := A) ∧
       ∀ x : S, F x.val = g x := by
   let P : PartialInsertion S g := {
-    height := height
+    height := copiedHeight
     strict := interestingHeight_strict Y l
     roots := hroot
     lengths := fun x => (compressed_height g hl hshape x).symm

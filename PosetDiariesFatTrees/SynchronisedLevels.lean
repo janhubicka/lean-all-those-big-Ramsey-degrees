@@ -56,8 +56,8 @@ theorem root_prefix_mu (hl : ∀ a ∈ A, a.length = l) (x : RootedWord A) : x.r
   change x.root.val <+: D.k (tripleFun x) at hp
   apply List.prefix_of_prefix_length_le hp (List.take_prefix _ _)
   change x.root.val.length ≤ (D.mu x).length
-  rw [hl x.root.val x.root.property,D.mu_length,← D.zero]
-  exact D.mono.monotone (Nat.zero_le _)
+  rw [hl x.root.val x.root.property,D.mu_length]
+  exact D.zero.symm.le.trans (D.mono.monotone (Nat.zero_le _))
 
 theorem mu_at_root (hl : ∀ a ∈ A, a.length = l) (x : RootedWord A) (hx : x.tail.length = 0) :
     D.mu x = x.root.val := by
@@ -312,14 +312,17 @@ theorem mu_coord_reflect_ordered (hl : ∀ a ∈ A, a.length = l) (x y : RootedW
         change coord (x.root.val ++ x.tail) i = _
         rw [coord_append_right _ _ (by rw [hl x.root.val x.root.property]; omega),
           hl x.root.val x.root.property]
+        rfl
       have h2 : coord y.absolute i = (letterAt y.tail r).val := by
         change coord (y.root.val ++ y.tail) i = _
         rw [coord_append_right _ _ (by rw [hl y.root.val y.root.property]; omega),
           hl y.root.val y.root.property]
+        rfl
       rw [h1,h2] at hinv hnot
       generalize hx' : letterAt x.tail r = c at hinv hnot ⊢
       generalize hy' : letterAt y.tail r = d at hinv hnot ⊢
-      fin_cases c <;> fin_cases d <;> norm_num at hinv hnot ⊢
+      fin_cases c <;> fin_cases d <;> norm_num at hinv hnot
+      all_goals decide
     obtain ⟨w,hw,hcase⟩ := inversion_witness hl x y hrx hry hn hletters
     have hshortx := D.short_witness_length x w (by omega)
     have hshorty := D.short_witness_length y w (by omega)

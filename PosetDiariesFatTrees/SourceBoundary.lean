@@ -21,9 +21,8 @@ theorem appendBy_child_data {S : Set Word} {n : Nat}
     {f : Word → Letter} (he : level S (n+1) = appendBy (level S n) f)
     (x : level S (n+1)) :
     x.val = x.val.take n ++ [f (x.val.take n)] := by
-  have hx := x.property
-  rw [he] at hx
-  obtain ⟨u,hu,heq⟩ := hx
+  have hsub : level S (n+1) ⊆ appendBy (level S n) f := he.le
+  obtain ⟨u,hu,heq⟩ := hsub x.property
   have ht : x.val.take n = u := by
     rw [← heq,← hu.2,List.take_append_of_le_length le_rfl,
       List.take_of_length_le le_rfl]

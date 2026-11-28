@@ -123,8 +123,8 @@ theorem split_child_data {S : Set Word} {n : Nat} {w : Word}
       appendBy (level S n \ {w}) (splitLetter w) ∪ {w ++ [1],w ++ [2]})
     (x : level S (n+1)) :
     ∃ a : Letter, SplitLabel w (x.val.take n) a ∧ x.val = x.val.take n ++ [a] := by
-  have hx := x.property
-  rw [he] at hx
+  have hsub : level S (n+1) ⊆ appendBy (level S n \\ {w}) (splitLetter w) ∪ {w ++ [1],w ++ [2]} := he.le
+  have hx := hsub x.property
   rcases hx with hx | hx
   · obtain ⟨u,hu,heq⟩ := hx
     have ht : x.val.take n = u := by
@@ -175,9 +175,8 @@ theorem leaf_child_eq {S : Set Word} {n : Nat} {w : Word}
     (he : level S (n+1) = appendBy (level S n \ {w}) (fun _ => 1))
     (x : level S (n+1)) :
     x.val = x.val.take n ++ [1] := by
-  have hx := x.property
-  rw [he] at hx
-  obtain ⟨u,hu,heq⟩ := hx
+  have hsub : level S (n+1) ⊆ appendBy (level S n \\ {w}) (fun _ => 1) := he.le
+  obtain ⟨u,hu,heq⟩ := hsub x.property
   have ht : x.val.take n = u := by
     rw [← heq,← hu.1.2,List.take_append_of_le_length le_rfl,List.take_of_length_le le_rfl]
   rw [ht]
@@ -240,7 +239,7 @@ theorem newlyResolved_detects_event {S : Set Word} (hc : PairwiseCompatible S)
   obtain ⟨hu,hv,_,hn,hr⟩ := hp
   let h : ∃ k : Nat, a ≤ k ∧ Resolved (p.1.take k) (p.2.take k) := ⟨b,hab,hr⟩
   let k := Nat.find h
-  have hk := Nat.find_spec h
+  have hk : a ≤ k ∧ Resolved (p.1.take k) (p.2.take k) := Nat.find_spec h
   have hkb : k ≤ b := Nat.find_min' h ⟨hab,hr⟩
   have hak : a < k := by
     by_contra! he

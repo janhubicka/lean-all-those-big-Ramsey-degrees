@@ -140,3 +140,18 @@ remain to be joined.
 
 The interval-count endpoint is conditional on the ancestor and
 interior-leaf comparison, and awaits compilation/audit.
+
+### Selected interval counts
+
+`CompressionDistance`, `EventCardinality` and `EventPairEffects`
+passed exact-head audits at `2e4be4137c8ed2225ec74930b16cd4d7a8907fc6`.
+
+| Module | Main interface |
+|---|---|
+| SynchronisedBoundaries | `selectedLevelIso_ancestor`, `selectedInteriorLeavesResolved`, `selected_relation_count` |
+| SelectedCardinality | `selectedLeafSet_eq`, `selected_leaf_count`, `selected_split_count` |
+| EventLabelTransport | `LevelIso.splitLetter_eq`, `perpLetter_eq`, `precLetter_eq` |
+| TraceInteresting | `traceStep_interesting_iff`, `traceStep_retains` |
+
+These new modules await Lean checks. The final exact synchronisation
+statement is not yet established.

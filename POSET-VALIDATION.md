@@ -567,3 +567,36 @@ rather than V until the new per-module audit reports the declarations.
   B5 awaits the final converse-lifting build. D2 remains O.
   New endpoints await the exact-head audit; manual rather than
   independent referee review.
+
+## Twenty-first joint batch: selected interval counts
+
+- Run 46181077173 at 2e4be4137c8ed2225ec74930b16cd4d7a8907fc6:
+  CompressionDistance, EventCardinality and EventPairEffects compiled
+  and passed independent module audits. In particular, compressed
+  prefix isometry, skipped-letter non-expansiveness, the interval
+  cardinality balance and the uniqueness of the designated new-perp
+  and new-prec pair are checked.
+- SynchronisedLevels: fix the dependent rewrite of the root level
+  using the equality of the natural numbers separately; normalize
+  the coordinate/letter projections and finite case tactic.
+- ConverseLifting: give the root-length and compressed-shape proof
+  explicit parameters throughout and avoid shadowing the structure
+  field height by a local notation. The final extension endpoint
+  remains pending kernel verification (B5 I).
+- IntervalRelations: replace dependent rewriting of a subtype's
+  membership by a subset proof, and give the Nat.find invariant an
+  explicit type. Apply the same subtype fix proactively to SourceBoundary.
+- SynchronisedBoundaries: selected-level isomorphisms commute with
+  ancestor maps at any two selected cuts; interior leaves cannot
+  contribute newly resolved terminal pairs. Thus selected_relation_count
+  discharges both additional geometric hypotheses of interval_relation_count.
+- SelectedCardinality: exact leaf set in each selected interval, leaf
+  event count and splitting event count matching the single source step.
+- EventLabelTransport: transport each nonconstant event letter formula
+  under a level isomorphism. TraceInteresting identifies retained
+  coordinates from a trace without any additional event-count hypothesis.
+- Remaining: assemble these counts with identification of the unique
+  event's designated vertices, its relation kind and its letters;
+  prove the trace representation bridge, final leaf and gluing. No
+  full obligation promoted. All new modules await compilation and audit.
+  Manual adversarial review only; no independent referee tool available.

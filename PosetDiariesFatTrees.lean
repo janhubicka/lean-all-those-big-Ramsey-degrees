@@ -42,3 +42,7 @@ import PosetDiariesFatTrees.EventPairEffects
 import PosetDiariesFatTrees.IntervalRelations
 import PosetDiariesFatTrees.EndpointComparison
 import PosetDiariesFatTrees.SourceBoundary
+import PosetDiariesFatTrees.SynchronisedBoundaries
+import PosetDiariesFatTrees.EventLabelTransport
+import PosetDiariesFatTrees.SelectedCardinality
+import PosetDiariesFatTrees.TraceInteresting
