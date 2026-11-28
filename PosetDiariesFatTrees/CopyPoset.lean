@@ -25,11 +25,15 @@ theorem extensionProperty_of_orderIso {P Q : Type*} [PartialOrder P] [PartialOrd
   · intro a
     have h := hrel a
     have hl : g a < x ↔ a.val < e x := by
-      have he := e.lt_iff_lt (x := g a) (y := x)
-      simpa [g] using he.symm
+      change e.symm a.val < x ↔ a.val < e x
+      have he := e.lt_iff_lt (x := e.symm a.val) (y := x)
+      rw [e.apply_symm_apply] at he
+      exact he.symm
     have hu : x < g a ↔ e x < a.val := by
-      have he := e.lt_iff_lt (x := x) (y := g a)
-      simpa [g] using he.symm
+      change x < e.symm a.val ↔ e x < a.val
+      have he := e.lt_iff_lt (x := x) (y := e.symm a.val)
+      rw [e.apply_symm_apply] at he
+      exact he.symm
     exact ⟨h.1.trans hl,h.2.trans hu⟩
 
 end OneType

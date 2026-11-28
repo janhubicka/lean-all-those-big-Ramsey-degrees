@@ -391,6 +391,7 @@ import PosetDiariesFatTrees
 -- audit-module: PosetDiariesFatTrees.CopyEllentuck
 #print axioms PosetDiariesFatTrees.CopySpace.ellentuck_of_concrete_axioms
 #print axioms PosetDiariesFatTrees.CopySpace.ellentuck_from_pigeonhole
+#print axioms PosetDiariesFatTrees.CopySpace.ellentuck_of_diaryBase
 
 -- audit-module: PosetDiariesFatTrees.ShapeMaps
 #print axioms PosetDiariesFatTrees.shape_prec_iff
@@ -481,3 +482,34 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.CopySpace.finite_approx_dependence
 #print axioms PosetDiariesFatTrees.CopySpace.finite_colouring_of_transfer
 #print axioms PosetDiariesFatTrees.CopySpace.pigeonhole_of_transfer
+
+-- audit-module: PosetDiariesFatTrees.NormalizedTails
+#print axioms PosetDiariesFatTrees.RootedWord.normalized_absolute
+#print axioms PosetDiariesFatTrees.RootedWord.lift_normalized
+#print axioms PosetDiariesFatTrees.RootedWord.normalized_fixed
+#print axioms PosetDiariesFatTrees.RootedWord.ambient_image_antichain
+
+-- audit-module: PosetDiariesFatTrees.TailAgreement
+#print axioms PosetDiariesFatTrees.CopySpace.compressed_cut_length
+#print axioms PosetDiariesFatTrees.CopySpace.compressed_root_and_suffix
+#print axioms PosetDiariesFatTrees.CopySpace.roots_of_equal_approx
+#print axioms PosetDiariesFatTrees.CopySpace.normalized_tail_eq_of_approx
+
+-- audit-module: PosetDiariesFatTrees.CopyPullback
+#print axioms PosetDiariesFatTrees.CopySpace.pullback_copy
+#print axioms PosetDiariesFatTrees.CopySpace.pullback_approx
+
+-- audit-module: PosetDiariesFatTrees.NormalizedAction
+#print axioms PosetDiariesFatTrees.CopySpace.normNode_lift
+#print axioms PosetDiariesFatTrees.CopySpace.normalizedAction_family
+#print axioms PosetDiariesFatTrees.CopySpace.normalized_then_replace
+
+-- audit-module: PosetDiariesFatTrees.TransferCopies
+#print axioms PosetDiariesFatTrees.CopySpace.splice_copy_from_relative
+#print axioms PosetDiariesFatTrees.CopySpace.exists_transferCopy
+#print axioms PosetDiariesFatTrees.CopySpace.transferCopy_spec
+
+-- audit-module: PosetDiariesFatTrees.TransferConstruction
+#print axioms PosetDiariesFatTrees.CopySpace.normNode_eq_of_approx
+#print axioms PosetDiariesFatTrees.CopySpace.concreteTransfer_of_replacement
+#print axioms PosetDiariesFatTrees.CopySpace.concrete_pigeonhole

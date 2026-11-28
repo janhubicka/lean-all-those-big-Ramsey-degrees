@@ -249,3 +249,17 @@ The finite control set contains every old word of length at most two more than t
 | `CopyEllentuck` | `ellentuck_from_pigeonhole` (concrete A.3 supplied; A.4 still a premise) |
 
 The coded-poset scope is deliberately not global: the list order and the rooted prefix order are different relations. The latest completed audit checked the exact rooted relative-compression endpoint, the countable extension recursion, and the enumerated copy representation/hereditary comparison signatures. Its only reported build errors were coded-order instance mismatches in RootedUniversality; all dependent files were consequently unbuilt. The new splicing and A.3 proofs are conditional on the explicit literal-subdiary premise, with the actual base type-completeness hypotheses. The remaining concrete A.4 task is constructing the transfer and proving its all-copy cone containment. These interfaces are pending compilation and axiom audit.
+
+### Normalized tails and concrete rooted transfer
+
+| Module | Main interface |
+|---|---|
+| `NormalizedTails` | `normalizedNode`, `lift_normalized`, `normalized_fixed` |
+| `TailAgreement` | `compressed_cut_length`, `normalized_tail_eq_of_approx` |
+| `CopyPullback` | `pullback_copy`, `pullback_approx` |
+| `NormalizedAction` | `normNode_lift`, `normalizedAction_family`, `normalized_then_replace` |
+| `TransferCopies` | `splice_copy_from_relative`, `transferCopy`, `transferCopy_spec` |
+| `TransferConstruction` | `concreteTransfer_of_replacement`, `concrete_pigeonhole` |
+| `CopyEllentuck` | `ellentuck_of_diaryBase` (base existence data and literal subdiary premise) |
+
+Normalize the reference tail by retaining its actual root and compressing the suffix. Every pullback of a subcopy in the cone with the smaller stem has exactly the same normalized tail, so one ambient rooted map lifts it, giving the required factorization. No lexicographic rebasing map is needed. The pointwise parameter map uses a single evaluation of the monoid map per leaf, and the full approximation's finite dependence follows from finite leaf witnesses. The complete A.4 code is new and uncompiled. The endpoint still assumes the explicit literal-subdiary result and type-complete base data, not their existence proofs. In the preceding CI, the coded-order scope fixed RootedUniversality and RootTypes, and ProtectedBounds passed. E4 is now verified; the CopyPoset isomorphism coercions and PrefixSplicing final simplification are repaired here.

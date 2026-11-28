@@ -13,9 +13,9 @@ close that premise. The status of imported declarations is audited separately.
 | B. Diaries and shape maps | 4/6 (66.7%) | 4/6 (66.7%) | 6 |
 | C. Rooted successor monoid and fat images | 5/6 (83.3%) | 5/6 (83.3%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 1/5 (20.0%) | 1/5 (20.0%) | 5 |
-| E. Generic poset and type-complete levels | 3/5 (60.0%) | 0/5 (0%) | 5 |
-| F. Copy space and abstract Ellentuck | 5/7 (71.4%) | 2/7 (28.6%) | 7 |
-| **Overall** | **23/36 (63.9%)** | **17/36 (47.2%)** | **36** |
+| E. Generic poset and type-complete levels | 3/5 (60.0%) | 1/5 (20.0%) | 5 |
+| F. Copy space and abstract Ellentuck | 6/7 (85.7%) | 2/7 (28.6%) | 7 |
+| **Overall** | **24/36 (66.7%)** | **18/36 (50.0%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -48,13 +48,13 @@ close that premise. The status of imported declarations is audited separately.
 | E1 | O | generic poset: one-point types, countability and extension property |
 | E2 | O | prop:complete: construct a type-complete diary (including cited construction) |
 | E3 | I | lem:hereditary: type-complete levels of copies |
-| E4 | I | lem:word-amalg(1): rooted universality fixing finite leaves |
+| E4 | V | lem:word-amalg(1): rooted universality fixing finite leaves |
 | E5 | I | lem:word-amalg(2): countable extension respecting the prescribed subforest; block and sandwich argument |
 | F1 | V | lem:axioms: typed approximations, A1 |
 | F2 | V | lem:axioms: A2, depth/terminal-level formula |
 | F3 | I | lem:axioms: closedness of the approximation image |
 | F4 | I | lem:a31-a4: A3.1 |
-| F5 | O | lem:a31-a4: A4 finite restriction and all extensions |
+| F5 | I | lem:a31-a4: A4 finite restriction and all extensions |
 | F6 | I | prop:a32: ordinary A3.2, no weakening |
 | F7 | O | thm:main: exact topological Ramsey-space theorem via abstract Ellentuck |
 
@@ -722,3 +722,12 @@ rather than V until the new per-module audit reports the declarations.
 - CopyAmalgamationAxioms implements A.3(1) at finite depth and full A.3(2) for arbitrary A <= B with [a,A] nonempty. For the latter select X in [a,A], obtain the protected replacement on B, splice the tail of B to get Z in [d,B], and prove every member of [a,Z] lies in X, hence in A. Nonemptiness uses A.3(1), not a circular application of A.3(2). Both concrete proofs take the cited literal-subdiary theorem as an explicit premise; F4/F6 I, not V; the external premise remains open B6.
 - CopyPigeonhole derives uniform finite dependence of the actual recorded leaf/prefix approximation from finite dependence of individual leaves and hereditary cuts. The already checked finite successor Ramsey theorem then gives A.4 from a ConcreteTransfer with the full cone-containment conclusion. That transfer has not yet been constructed (F5 O). The downstream abstract Ellentuck endpoint ellentuck_from_pigeonhole takes A.4 as its only remaining concrete axiom, besides the explicit base and cited subdiary premises. No duplication of the abstract theorem.
 - 23/36 implemented (63.9%), 17/36 verified (47.2%). New code is pending a kernel build. No claims of A.3/A.4 or Ellentuck verification. Local Lean unavailable; manual adversarial review only, not independent referee review. One large joint push.
+
+## Thirtieth joint batch: normalized tails, full cone factorization and A.4
+
+- Run 46187796859 at 37af7149c53e1acb5a32d3cb5164d818634f82ff: CodedOrder, RootedUniversality (including universal_fixing_shortLeaves and rooted_universality), RootTypes, and ProtectedBounds compiled and passed the exact-head allowed-axiom audit. Promote E4 to V. ProtectedBounds is the specific finite-control argument for E5, but RootedAmalgamation remains unbuilt. CopyPoset failed two order-iso coercion/simp goals; PrefixSplicing failed one shape/relativeShape simplification. Repair these without modifying the proved statements.
+- NormalizedTails uses simultaneous converse lifting to normalize any compatible rooted family, keeping each actual root and deleting its boring suffix coordinates. Injectivity is obtained from full shape injection after compressing the root. The normalized family has identity relative compression, and its compatibility and prefix antichain property are inherited by reflection from the lifting map.
+- TailAgreement proves that equal recorded approximations force the same normalized tail leaf by leaf. The compressed cut has length equal to the base cut (the last leaf coordinate is retained); the common recorded lower tree determines compression on the root level and injectivity there identifies the roots. The remaining suffix is exactly the suffix of the base leaf. This replaces the separate lexicographic rebasing and event transport argument in rooted transfer.
+- CopyPullback pulls arbitrary subcopies back through a map between two copies using hereditary recompression, not merely the coded-order embedding. Pullback preserves the smaller approximation under pointwise root retention and stem fixation. NormalizedAction proves the intermediate ambient image has the same relative shape, same roots and same compressed type. Thus the intermediate tail has the required trace by the explicit subdiary premise, even if it is outside the target. TransferCopies uses the single actual tail map to construct the enumerated copy and exact finite stem.
+- TransferConstruction constructs ConcreteTransfer for any finite depth: use a reference X in [a,Y]; normalize its tail; map it by F and the replacement. For the large cone use F acting on the actual tail of Y (compose with a lift of Y's normalized tail). Pull any member of that cone back to Y, preserve its approximation, and lift the common normalized tail by G. Then its image is exactly the parameter copy for F composed with G. LeafFinitary follows by one evaluation at the fixed normalized node for each reference leaf. The existing finite Ramsey transfer yields concrete_pigeonhole; F5 I, pending checks and the cited premise. CopyEllentuck now has an endpoint taking only DiaryBase and LiteralSubdiary, no A.3 or A.4 premises. F7 not credited until the existence and subdiary obligations are discharged. D2 remains open for exact manuscript source hypotheses and B6.
+- 24/36 implemented (66.7%), 18/36 verified (50.0%). New code awaits kernel checking; no claim of a fully checked Ellentuck theorem. No independent referee agents or local compilation available. Manual adversarial inspection only. One larger joint push.

@@ -79,3 +79,10 @@ import PosetDiariesFatTrees.RootedReplacement
 import PosetDiariesFatTrees.CopySplicing
 import PosetDiariesFatTrees.CopyAmalgamationAxioms
 import PosetDiariesFatTrees.CopyPigeonhole
+
+import PosetDiariesFatTrees.NormalizedTails
+import PosetDiariesFatTrees.TailAgreement
+import PosetDiariesFatTrees.CopyPullback
+import PosetDiariesFatTrees.NormalizedAction
+import PosetDiariesFatTrees.TransferCopies
+import PosetDiariesFatTrees.TransferConstruction

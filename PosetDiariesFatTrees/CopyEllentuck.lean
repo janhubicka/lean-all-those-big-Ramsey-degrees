@@ -1,4 +1,4 @@
-import PosetDiariesFatTrees.CopyPigeonhole
+import PosetDiariesFatTrees.TransferConstruction
 
 /-! The downstream endpoint uses the pinned abstract Ellentuck
 theorem exactly once. These hypotheses are the remaining concrete
@@ -59,5 +59,16 @@ theorem ellentuck_from_pigeonhole
     exact amalgamation_nonempty X₀ P hsub a B hd hA
   · intro n a B d hd A hAB hne
     exact amalgamation_refine X₀ P hsub a B hd hAB hne
+
+
+/-- The concrete Ellentuck theorem conditional only on the existence
+data of the type-complete base and the cited literal-subdiary result.
+All four concrete axioms are derived in the application. -/
+theorem ellentuck_of_diaryBase
+    (P : DiaryBase s) (hsub : LiteralSubdiary) :
+    IsTopologicalRamseySpaceTextbook (S := Sys X₀) := by
+  apply ellentuck_from_pigeonhole X₀ P hsub
+  intro n a B d hd O
+  exact concrete_pigeonhole X₀ P hsub a B hd O
 
 end PosetDiariesFatTrees.CopySpace

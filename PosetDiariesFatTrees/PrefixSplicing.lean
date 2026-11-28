@@ -196,7 +196,7 @@ theorem shape_split_root (S : Set Word) (l : Nat) (w : Word)
           List.drop_zero]
         simpa only [shape,List.append_assoc] using
           congrArg (fun t : Word => t ++ [letterAt w (l+m)]) he
-      · simpa [hI,show ¬ l+m<l by omega] using he
+      · simpa [shape,hI,show ¬ l+m<l by omega] using he
   have he := hstep (w.length-l) (by omega)
   rwa [show l+(w.length-l)=w.length by omega,List.take_of_length_le le_rfl] at he
 
