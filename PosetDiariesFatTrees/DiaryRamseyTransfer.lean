@@ -29,8 +29,11 @@ theorem transfer_fat_continuous (P : DiaryBase s) (π : MMap H → Copy s)
   apply continuous_induced_rng.mpr
   apply continuous_pi
   intro n
+  change @Continuous (FatTree H) (Approx s n)
+    (FatTree.approximationSystem H).ellentuckTopology ⊥
+    (fun U => approx n (π (FatTree.associatedMap H U)))
   obtain ⟨k,hk⟩ := finite_approx_dependence H P π hπ n
-  rw [continuous_def]
+  apply continuous_def.mpr
   intro O hO
   apply ((FatTree.approximationSystem H).isOpen_ellentuck_iff _).mpr
   intro U hU

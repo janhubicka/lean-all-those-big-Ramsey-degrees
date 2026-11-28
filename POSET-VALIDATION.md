@@ -10,12 +10,12 @@ close that premise. The status of imported declarations is audited separately.
 | Track | Implemented | Verified | Units |
 |---|---:|---:|---:|
 | A. Ternary words and boring extensions | 7/7 (100%) | 7/7 (100%) | 7 |
-| B. Diaries and shape maps | 6/6 (100%) | 5/6 (83.3%) | 6 |
+| B. Diaries and shape maps | 6/6 (100%) | 6/6 (100%) | 6 |
 | C. Rooted successor monoid and fat images | 6/6 (100%) | 6/6 (100%) | 6 |
-| D. Synchronisation and unrooted Ramsey | 5/5 (100%) | 4/5 (80.0%) | 5 |
+| D. Synchronisation and unrooted Ramsey | 5/5 (100%) | 5/5 (100%) | 5 |
 | E. Generic poset and type-complete levels | 5/5 (100%) | 5/5 (100%) | 5 |
-| F. Copy space and abstract Ellentuck | 7/7 (100%) | 5/7 (71.4%) | 7 |
-| **Overall** | **36/36 (100%)** | **32/36 (88.9%)** | **36** |
+| F. Copy space and abstract Ellentuck | 7/7 (100%) | 7/7 (100%) | 7 |
+| **Overall** | **36/36 (100%)** | **36/36 (100%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -30,7 +30,7 @@ close that premise. The status of imported declarations is audited separately.
 | A7 | V | lem:boring and rem:polymorphism: exact equivalence on compatible sets; clarify full-level wording |
 | B1 | V | def:posetdiary: exact four diary events |
 | B2 | V | def:interesting: interesting levels and shape deletion |
-| B3 | I | shape maps, uniqueness, embeddings and composition |
+| B3 | V | shape maps, uniqueness, embeddings and composition |
 | B4 | V | lem:lift(1): shape preservation under ambient maps |
 | B5 | V | lem:lift(2): extension of rooted equal-shape maps |
 | B6 | V | cited poset-diary representation and relative embedding-type bridge |
@@ -41,7 +41,7 @@ close that premise. The status of imported declarations is audited separately.
 | C5 | V | lem:cone-cover: canonical fat maps and cone coverage |
 | C6 | V | thm:shaperamseyN, thm:shapeborel: finite action and Borel/Baire transfer |
 | D1 | V | lem:sync: interval/prefix and block coding |
-| D2 | I | lem:sync: root retention and exact embedding-type conclusion |
+| D2 | V | lem:sync: root retention and exact embedding-type conclusion |
 | D3 | V | finite colour transfer, thm:unrooted(1) |
 | D4 | V | Borel continuity and all-copy factorization |
 | D5 | V | thm:unrooted(2): Souslin-measurable colouring (literal diary hypotheses) |
@@ -54,9 +54,9 @@ close that premise. The status of imported declarations is audited separately.
 | F2 | V | lem:axioms: A2, depth/terminal-level formula |
 | F3 | V | lem:axioms: closedness of the approximation image |
 | F4 | V | lem:a31-a4: A3.1 |
-| F5 | I | lem:a31-a4: A4 finite restriction and all extensions |
+| F5 | V | lem:a31-a4: A4 finite restriction and all extensions |
 | F6 | V | prop:a32: ordinary A3.2, no weakening |
-| F7 | I | thm:main: exact topological Ramsey-space theorem via abstract Ellentuck |
+| F7 | V | thm:main: exact topological Ramsey-space theorem via abstract Ellentuck |
 
 ## Parallel work boundaries
 
@@ -805,3 +805,10 @@ rather than V until the new per-module audit reports the declarations.
 - Three failing module targets: GeneralShapeMaps (projection name shadowing raw compatible in PairRelations namespace, irreflexivity rather than Iff.rfl for a pair of equal leaves), RootedTraceSource (unfold membership in the short-length predicate), TransferConstruction (MMap.map/mem are the actual upstream fields, not val/property; explicit approximation equality before rewriting HasDepth). Repair all reported errors. Use the same explicit equality in DiaryRamseyTransfer to avoid the same downstream error, and simp only for the two stem/tail splice cases. Statements unchanged.
 - CopyTopology and CopyPresentation make explicit the presentation equivalence already used in the manuscript. SetCopies is the literal family of subsets with the prescribed compressed type, with range bijection and preservation of reduction. The shape-copy equivalence and topology bridge use exactly the existing finite-witness theorem: each recorded approximation depends on finitely many leaf evaluations, and each leaf depends on its next approximation. The two topologies are therefore homeomorphic. This additional presentation code awaits compilation and is independent of A4. No new obligation is counted for this refinement of the existing representation interface.
 - 36/36 implemented (100%); 32/36 verified (88.9%). Four obligations remain B3, D2, F5, F7. All new edits and the final rooted Ramsey endpoints await kernel verification. No independent referee agents or local Lean available; manual inspection only. One joint push.
+
+## Fortieth joint batch: main theorem kernel-verified
+
+- Exact head 446ed704ef6a58a8b0b6dbd4e2e7649c9a1332e0, run 46203448175, job 141160629992: compiled `GeneralShapeMaps`, `RootedTraceSource`, `TransferConstruction`, `CopyEllentuck` and `MainTheorem`. The exact-head per-module axiom audit succeeded, and the proof-placeholder check succeeded. In particular `ShapePreserving.general_comp`, `RootedWord.rooted_synchronisation`, `CodedPoset.splice_full_conclusion`, `CopySpace.concreteTransfer_of_replacement`, `CopySpace.concrete_pigeonhole`, `CopySpace.ellentuck_of_compatible_base`, and `DoubledCode.exists_poset_diary_ramsey_space` depend only on propext, Classical.choice and Quot.sound. Promote B3/D2/F5/F7. All 36 original obligations are verified (100%); implementation is also 100%. This is the main theorem, not merely a version conditional on A4, subdiary, or base existence.
+- The overall run was RED: the two additional modules `CopyPresentation` and `DiaryRamseyTransfer` did not compile, so the aggregate-import audit was skipped. These are additional presentation and local Ramsey endpoints, not dependencies of the verified main theorem. Do not claim the full target is green, or the independent rooted finite/Souslin theorem checked, until the next audit. The exact independent *unrooted* finite/Souslin theorem has already passed.
+- Fix CopyPresentation: make the product-map continuity and evaluation types explicit, type the equality of recorded leaf approximations before applying leafApprox_eq_values, and install the two topologies locally before constructing the Homeomorph. Fix DiaryRamseyTransfer: change the coordinate-continuity goal to its explicit fat-tree/approximation topology and apply continuous_def.mpr instead of rewriting a dependent product composition. These repairs await CI. No change to the kernel-verified main theorem dependency path. Defer deduplicating the same-target rooted transfer construction until the whole target is green, to preserve the audited proof path in this batch.
+- Additional endpoints tracked separately from the fixed 36-unit baseline: `CopySpace.shapeCopyHomeomorph`, `CopySpace.rooted_finite_ramsey_local`, `CopySpace.rooted_souslin_ramsey_local` are implemented, but not yet kernel-audited. The full-target combined import and no-placeholder audit remains a release gate. Manual adversarial inspection only; independent referee agents and local Lean compilation unavailable.

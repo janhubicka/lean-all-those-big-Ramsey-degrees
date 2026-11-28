@@ -127,8 +127,14 @@ theorem shapeCopyEquiv_continuous (P : DiaryBase s) :
   apply continuous_pi
   intro u
   obtain ⟨i,rfl⟩ := (baseIndex P).surjective u
-  have hcont : Continuous (approx (s := s) (i+1)) :=
-    (continuous_apply (i+1)).comp continuous_induced_dom
+  have hprod : @Continuous (Copy s) ((n : Nat) → Approx s n)
+      (approximationTopology (s := s))
+      (@Pi.topologicalSpace Nat (fun n => Approx s n) (fun _ => ⊥))
+      (fun X n => approx n X) := continuous_induced_dom
+  have hcoord : Continuous (fun p : (n : Nat) → Approx s n => p (i+1)) :=
+    continuous_apply (i+1)
+  have hcont : Continuous (fun X : Copy s => approx (i+1) X) :=
+    hcoord.comp hprod
   classical
   have h (a : Approx s (i+1)) : ∃ X : Copy s, approx (i+1) X = a := by
     obtain ⟨X,hX⟩ := a.property
@@ -141,8 +147,10 @@ theorem shapeCopyEquiv_continuous (P : DiaryBase s) :
     funext X
     rw [copyToShape_apply]
     symm
-    have hh := congrArg (fun a : Approx s (i+1) => a.val)
-      (Classical.choose_spec (h (approx (i+1) X)))
+    have hh : leafApprox (Classical.choose (h (approx (i+1) X))).val (i+1) =
+        leafApprox X.val (i+1) :=
+      congrArg (fun a : Approx s (i+1) => a.val)
+        (Classical.choose_spec (h (approx (i+1) X)))
     exact leafApprox_eq_values (Classical.choose (h (approx (i+1) X))).property.1
       X.property.1 hh i (Nat.lt_succ_self _)
   change Continuous (fun X : Copy s => (copyToShape P X).val (baseIndex P i))
@@ -189,9 +197,12 @@ theorem shapeCopyEquiv_symm_continuous (P : DiaryBase s) :
 witness observation, with the copy represented by its enumeration. -/
 noncomputable def shapeCopyHomeomorph (P : DiaryBase s) :
     @Homeomorph (Copy s) (ShapeInto (Set.range s) (Set.range s))
-      (approximationTopology (s := s)) (shapeTopology (Set.range s) (Set.range s)) where
-  toEquiv := shapeCopyEquiv P
-  continuous_toFun := shapeCopyEquiv_continuous P
-  continuous_invFun := shapeCopyEquiv_symm_continuous P
+      (approximationTopology (s := s)) (shapeTopology (Set.range s) (Set.range s)) := by
+  letI : TopologicalSpace (Copy s) := approximationTopology (s := s)
+  letI : TopologicalSpace (ShapeInto (Set.range s) (Set.range s)) :=
+    shapeTopology (Set.range s) (Set.range s)
+  exact { toEquiv := shapeCopyEquiv P
+          continuous_toFun := shapeCopyEquiv_continuous P
+          continuous_invFun := shapeCopyEquiv_symm_continuous P }
 
 end PosetDiariesFatTrees.CopySpace
