@@ -600,3 +600,41 @@ rather than V until the new per-module audit reports the declarations.
   prove the trace representation bridge, final leaf and gluing. No
   full obligation promoted. All new modules await compilation and audit.
   Manual adversarial review only; no independent referee tool available.
+
+## Twenty-second joint batch: compression and subdiary bridge
+
+- Run 46181614838 at eebee061e14bb4a296dc4ce56d89b47fb1d1abe4:
+  SynchronisedLevels was reduced to a finite-case tactic issue;
+  ConverseLifting to a single cut-equality rewrite. IntervalRelations
+  has a duplicated set-difference token from the last mechanical edit;
+  EventLabelTransport has two dependent-if rewrites. Repair all these
+  errors. The new dependent modules had not yet built. Do not claim
+  B5 or D2 verified.
+- UnrootedLifting: compression is injective on every prefix level
+  without a compatibility premise, and on leaves by the retained
+  leaf-level length formula. For a compatible family, apply the
+  converse lifting theorem to its entire compressed family with
+  the singleton empty root. Forward lifting on every subset gives
+  shapeType Z = shapeType (shape Y '' Z). The remaining external
+  premise in subdiary_of_diary_type is exactly Observation 6.5
+  of the generic-poset paper, not an assumed hereditary theorem
+  for arbitrary stretched diaries. Compatibility of a target of
+  diary type can be derived in English by applying Observation 7.2(iv)
+  to inverse compression; that cited structural result is not yet
+  formalized. This is a partial B3/B6 bridge.
+- IntervalTrace combines leaf, split and relation counts into the
+  zero-or-one interesting level statement at each selected interval.
+  It does not yet identify the two relation kinds or their designated
+  vertices. TraceCompression proves the exact final compression
+  equality from the matched retained letters in the selected intervals
+  and no retained coordinate in the final partial interval. The latter
+  follows in the intended application from the unique leaf event
+  occurring at the leaf's own length (including the finite final leaf).
+- Remaining D2: derive the literal trace of a stretched subdiary
+  from its compressed diary, identify the unique event's kind and
+  designated vertices, apply event label transport, and discharge the
+  final partial-interval condition. The English manuscript now makes
+  the stretched-subdiary transfer explicit.
+- All new proof code awaits the exact-head build/audit; no complete
+  obligation promoted. Manual adversarial review only. Independent
+  referee agents and local Lean are unavailable.

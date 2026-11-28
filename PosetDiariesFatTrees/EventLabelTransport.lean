@@ -44,7 +44,7 @@ theorem perpLetter_eq (v w z : B) :
       perpLetter v.val w.val z.val := by
   classical
   unfold perpLetter
-  rw [← e.lex_iff z v,← e.lex_iff v z,← e.lex_iff z w,
+  simp only [← e.lex_iff z v,← e.lex_iff v z,← e.lex_iff z w,
     ← e.perp_iff z v,e.val_eq_iff z w]
 
 theorem precLetter_eq (v w z : B) :
@@ -52,7 +52,7 @@ theorem precLetter_eq (v w z : B) :
       precLetter v.val w.val z.val := by
   classical
   unfold precLetter
-  rw [← e.lex_iff z v,← e.perp_iff z v,← e.lex_iff v z,
+  simp only [← e.lex_iff z v,← e.perp_iff z v,← e.lex_iff v z,
     ← e.lex_iff z w,← e.lex_iff w z,← e.perp_iff w z,
     e.val_eq_iff z v]
 

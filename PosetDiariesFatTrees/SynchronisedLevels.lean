@@ -321,8 +321,7 @@ theorem mu_coord_reflect_ordered (hl : ∀ a ∈ A, a.length = l) (x y : RootedW
       rw [h1,h2] at hinv hnot
       generalize hx' : letterAt x.tail r = c at hinv hnot ⊢
       generalize hy' : letterAt y.tail r = d at hinv hnot ⊢
-      fin_cases c <;> fin_cases d <;> norm_num at hinv hnot
-      all_goals decide
+      fin_cases c <;> fin_cases d <;> norm_num at hinv <;> norm_num at hnot <;> decide
     obtain ⟨w,hw,hcase⟩ := inversion_witness hl x y hrx hry hn hletters
     have hshortx := D.short_witness_length x w (by omega)
     have hshorty := D.short_witness_length y w (by omega)

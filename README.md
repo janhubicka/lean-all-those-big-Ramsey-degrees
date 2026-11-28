@@ -155,3 +155,16 @@ passed exact-head audits at `2e4be4137c8ed2225ec74930b16cd4d7a8907fc6`.
 
 These new modules await Lean checks. The final exact synchronisation
 statement is not yet established.
+
+### Compression and the subdiary bridge
+
+| Module | Main interface |
+|---|---|
+| UnrootedLifting | `compression_level_injOn`, `compression_injOn`, `exists_unrooted_lift`, `shapeType_subset_transfer`, `subdiary_of_diary_type` |
+| IntervalTrace | `interval_nonboring_count`, `selected_interesting_count` |
+| TraceCompression | `compression_constant_interval`, `compression_one_interval`, `compression_of_selected_intervals` |
+
+New modules await CI. The subdiary bridge explicitly depends on the
+literal-diary subdiary theorem; the interval compression theorem
+explicitly requires equality of retained letters and the final cut
+condition. These are not yet the completed concrete synchronisation.

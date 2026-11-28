@@ -123,7 +123,7 @@ theorem split_child_data {S : Set Word} {n : Nat} {w : Word}
       appendBy (level S n \ {w}) (splitLetter w) ∪ {w ++ [1],w ++ [2]})
     (x : level S (n+1)) :
     ∃ a : Letter, SplitLabel w (x.val.take n) a ∧ x.val = x.val.take n ++ [a] := by
-  have hsub : level S (n+1) ⊆ appendBy (level S n \\ {w}) (splitLetter w) ∪ {w ++ [1],w ++ [2]} := he.le
+  have hsub : level S (n+1) ⊆ appendBy (level S n \ {w}) (splitLetter w) ∪ {w ++ [1],w ++ [2]} := he.le
   have hx := hsub x.property
   rcases hx with hx | hx
   · obtain ⟨u,hu,heq⟩ := hx
@@ -175,7 +175,7 @@ theorem leaf_child_eq {S : Set Word} {n : Nat} {w : Word}
     (he : level S (n+1) = appendBy (level S n \ {w}) (fun _ => 1))
     (x : level S (n+1)) :
     x.val = x.val.take n ++ [1] := by
-  have hsub : level S (n+1) ⊆ appendBy (level S n \\ {w}) (fun _ => 1) := he.le
+  have hsub : level S (n+1) ⊆ appendBy (level S n \ {w}) (fun _ => 1) := he.le
   obtain ⟨u,hu,heq⟩ := hsub x.property
   have ht : x.val.take n = u := by
     rw [← heq,← hu.1.2,List.take_append_of_le_length le_rfl,List.take_of_length_le le_rfl]

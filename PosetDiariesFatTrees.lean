@@ -46,3 +46,6 @@ import PosetDiariesFatTrees.SynchronisedBoundaries
 import PosetDiariesFatTrees.EventLabelTransport
 import PosetDiariesFatTrees.SelectedCardinality
 import PosetDiariesFatTrees.TraceInteresting
+import PosetDiariesFatTrees.UnrootedLifting
+import PosetDiariesFatTrees.IntervalTrace
+import PosetDiariesFatTrees.TraceCompression

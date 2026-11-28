@@ -319,3 +319,22 @@ import PosetDiariesFatTrees
 -- audit-module: PosetDiariesFatTrees.TraceInteresting
 #print axioms PosetDiariesFatTrees.traceStep_interesting_iff
 #print axioms PosetDiariesFatTrees.traceStep_retains
+
+-- audit-module: PosetDiariesFatTrees.UnrootedLifting
+#print axioms PosetDiariesFatTrees.compression_length_at_leaf
+#print axioms PosetDiariesFatTrees.compression_level_injOn
+#print axioms PosetDiariesFatTrees.compression_injOn
+#print axioms PosetDiariesFatTrees.RootedWord.exists_unrooted_lift
+#print axioms PosetDiariesFatTrees.shape_subset_transfer
+#print axioms PosetDiariesFatTrees.shapeType_subset_transfer
+#print axioms PosetDiariesFatTrees.subdiary_of_diary_type
+
+-- audit-module: PosetDiariesFatTrees.IntervalTrace
+#print axioms PosetDiariesFatTrees.countEvents_unique_of_one
+#print axioms PosetDiariesFatTrees.interval_nonboring_count
+#print axioms PosetDiariesFatTrees.RootedWord.Synchronised.selected_interesting_count
+
+-- audit-module: PosetDiariesFatTrees.TraceCompression
+#print axioms PosetDiariesFatTrees.compression_constant_interval
+#print axioms PosetDiariesFatTrees.compression_one_interval
+#print axioms PosetDiariesFatTrees.compression_of_selected_intervals

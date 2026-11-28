@@ -99,8 +99,8 @@ theorem compressed_at_gap (hl : ∀ a ∈ A, a.length = l)
     (List.take_prefix (l+j) (g x).absolute)
   rw [hshape x] at hpre
   have ht := List.prefix_iff_eq_take.mp hpre
-  rw [hlen,← cut_absolute hl] at ht
-  exact ht
+  rw [hlen] at ht
+  simpa only [cut_absolute hl] using ht
 
 theorem gap_not_interesting {r j : Nat} (hj : j < copiedHeight r)
     (hp : ∀ i < r, copiedHeight i < j) : ¬ Interesting Y (l+j) := by
