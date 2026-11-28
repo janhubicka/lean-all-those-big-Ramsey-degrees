@@ -14,8 +14,8 @@ close that premise. The status of imported declarations is audited separately.
 | C. Rooted successor monoid and fat images | 5/6 (83.3%) | 5/6 (83.3%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 1/5 (20.0%) | 1/5 (20.0%) | 5 |
 | E. Generic poset and type-complete levels | 0/5 | 0/5 | 5 |
-| F. Copy space and abstract Ellentuck | 0/7 | 0/7 | 7 |
-| **Overall** | **15/36 (41.7%)** | **15/36 (41.7%)** | **36** |
+| F. Copy space and abstract Ellentuck | 2/7 (28.6%) | 0/7 (0%) | 7 |
+| **Overall** | **17/36 (47.2%)** | **15/36 (41.7%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -50,8 +50,8 @@ close that premise. The status of imported declarations is audited separately.
 | E3 | O | lem:hereditary: type-complete levels of copies |
 | E4 | O | lem:word-amalg(1): rooted universality fixing finite leaves |
 | E5 | O | lem:word-amalg(2): countable extension respecting the prescribed subforest; block and sandwich argument |
-| F1 | O | lem:axioms: typed approximations, A1 |
-| F2 | O | lem:axioms: A2, depth/terminal-level formula |
+| F1 | I | lem:axioms: typed approximations, A1 |
+| F2 | I | lem:axioms: A2, depth/terminal-level formula |
 | F3 | O | lem:axioms: closedness of the approximation image |
 | F4 | O | lem:a31-a4: A3.1 |
 | F5 | O | lem:a31-a4: A4 finite restriction and all extensions |
@@ -680,3 +680,12 @@ rather than V until the new per-module audit reports the declarations.
 - SynchronisedCompression joins the selected interval counts, isolation of the interesting step and the local letter comparison with the generic compression theorem. Each leaf's own interval contains exactly one interesting level, its actual target leaf length; therefore its final unfinished interval contains no retained coordinate. No separate finite maximal-leaf argument is needed for this endpoint.
 - The single rooted map has injectivity, exact coded-order reflection, rootwise containment in the original map and the relative-shape conclusion for all source families admitting the required traces. Target trace existence uses the external literal-diary subset theorem as an explicit premise. The manuscript's source hypotheses must still be translated into traces, compatibility must be linked to the cited diary facts, and the prefix-splicing clause must be formalized. D2 remains O in the original 36-unit ledger; the new conditional endpoint is written but not yet checked.
 - Manual adversarial proof review only. Local Lean and independent referee agents are unavailable in this environment. No new axiom or proof placeholder introduced.
+
+## Twenty-fifth joint batch: concrete approximation system and abstract Ellentuck interface
+
+- Run 46183861805 at 8ec3d2dd141fafb141322e3c31d2b7c7adf467ac: TraceInteresting and BoringIntervals compiled and their audited declarations use only the ordinary allowed Lean axioms. The remaining three errors were StepTransport (explicit equivalence injectivity and negated equality), TraceCompression (arithmetic with selected-cut bounds and the local abbreviation r), and IntervalTrace (simplifying the literal Boolean weight). Repairs are included, no new V promotion.
+- CopyApproximations defines the concrete points by strictly length-increasing enumerations, subset of the fixed base diary, and exact pointwise compression to that base. Approximation values are realized literal pairs of finite leaf set and truncated prefix tree. A.1 is written, including the uniqueness of the increasing enumeration from its first n leaves and coherence of both components.
+- CopyFinitization uses simultaneous inclusion, proves finite lower cones via injection of the indexed approximations into finite pairs of subsets, order recovery, A.2.3 by monotonicity (take the upper approximation itself), and the sharper terminal-depth formula. F1 and F2 now I, pending exact-head audit; do not identify the enumerated copy space with the manuscript set presentation until B3/B6 are joined.
+- CopyClosed uses the verified finite-leaf-witness argument to show that every recorded prefix in the limit really extends a leaf. It proves a shape locality lemma and the closed approximation-image criterion conditional on comparison preservation and hereditary CompleteCut. These are genuine remaining obligations, not axiom declarations. F3 remains O in the full ledger until the concrete cut hypotheses are discharged.
+- CopyEllentuck uses the pinned lean-ramsey-space-todorcevic exports: AbstractRamseySpace.ofPublishedAxioms, the equivalence between closed approximation image and Tychonoff closedness, and abstractEllentuck_textbook. The full published A.3.2 is required, including arbitrary A ≤ B with nonempty [a,A]. F7 remains O pending the other obligations. No abstract proof duplicated.
+- Implementation is 17/36 (47.2%), verification 15/36 (41.7%). The new A.1/A.2 proofs and the conditional closedness/endpoint are uncompiled. Manual adversarial inspection only; no independent agents or local Lean execution available. No per-lemma pushes.

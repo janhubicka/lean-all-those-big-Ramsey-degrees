@@ -32,7 +32,7 @@ theorem countEvents_two_of {events : Nat → Option DiaryEvent}
     by_cases h : j = a+m
     · rw [← h,hj]
       have hp := countEvents_pos_of (m := m) hai (by omega : i < a+m) hi
-      simp only [eventWeight,if_pos rfl]
+      simp [eventWeight]
       omega
     · have hp := ih (by omega)
       omega

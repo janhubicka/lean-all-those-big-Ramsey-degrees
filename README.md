@@ -193,3 +193,14 @@ theorem is a premise of the subset endpoint, not an axiom.
 | `SynchronisedCompression` | `Synchronised.J_injective`, `selected_interval_letter`, `selected_relativeShape`, `exists_rooted_compression` |
 
 The new endpoint recovers exact relative shapes for a single rooted map, uniformly over source families with literal traces. The external literal-diary subset theorem is an explicit premise of `exists_rooted_compression`. Source trace construction from the manuscript's hypotheses and the prefix-splicing conclusion still have to be connected. All new declarations await kernel checks. The three failures from run 46183128174 are repaired in the same batch.
+
+### Concrete Ellentuck instantiation
+
+| Module | Main interface |
+|---|---|
+| `CopyApproximations` | `Copy`, `Approx`, `approximationSystem` (literal recorded leaf/prefix pairs, A.1) |
+| `CopyFinitization` | `finitePair`, `finitization`, `depth_terminal` (A.2) |
+| `CopyClosed` | `shape_eq_of_approx`, `closed_of_completeCuts` (conditional on hereditary complete cuts and comparison preservation) |
+| `CopyEllentuck` | `ellentuck_of_concrete_axioms` (pinned `RamseySpace.abstractEllentuck_textbook`, with exact A.3.1, A.3.2, A.4 premises) |
+
+The source of truth for the abstract theorem is the pinned `lean-ramsey-space-todorcevic`; no duplicate Ellentuck proof. Copy points use the length-increasing enumeration with exact pointwise compression to the fixed diary. Connecting these enumerated points to the manuscript's set-of-leaves presentation and proving the complete-cut hypotheses remain explicit obligations. A.1/A.2 implementations await checks; the closedness and final endpoint are conditional, not credited as finished. The previous exact-head audit checked TraceInteresting and BoringIntervals; StepTransport, IntervalTrace and TraceCompression have local repairs in this batch.

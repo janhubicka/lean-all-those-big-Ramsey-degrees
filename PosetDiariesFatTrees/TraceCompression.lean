@@ -95,20 +95,23 @@ theorem compression_of_selected_intervals
       · obtain ⟨q,haq,hqb,hi,hu,hletter⟩ := (hinterval i hir).2 hI
         rw [compression_one_interval T l v hli haq hqb htv hi hu]
         simp [hI,hp,hletter]
-      · have he := compression_constant_interval T l v (N i) (N (i+1)-N i)
-          hli (by have h := hmono.monotone (Nat.le_succ i); omega)
-          (fun q ha hq => (hinterval i hir).1 hI q ha (by omega))
-        have hle : N i ≤ N (i+1) := hmono.monotone (Nat.le_succ i)
+      · have hle : N i ≤ N (i+1) := hmono.monotone (Nat.le_succ i)
+        have heq : N i+(N (i+1)-N i)=N (i+1) := by omega
+        have he := compression_constant_interval T l v (N i) (N (i+1)-N i)
+          hli (by rw [heq]; exact htv)
+          (fun q ha hq => (hinterval i hir).1 hI q ha (by rwa [heq] at hq))
         rw [show N i+(N (i+1)-N i)=N (i+1) by omega] at he
         rw [he]
         simpa [hI,show ¬ l+i<l by omega] using hp
   have he := hpre r le_rfl
   have hu : l+r = u.length := by dsimp [r]; omega
   rw [hu,List.take_of_length_le le_rfl] at he
+  have hbr : N r ≤ v.length := hb
+  have hsum : N r+(v.length-N r)=v.length := by omega
   have hfinish := compression_constant_interval T l v (N r) (v.length-N r)
     (by have hh := hmono.monotone (Nat.zero_le r); rw [hN] at hh; exact hh)
-    (by omega) (fun q hq hq' => hfinal q hq (by omega))
-  rw [show N r+(v.length-N r)=v.length by omega,List.take_of_length_le le_rfl] at hfinish
+    (by rw [hsum]) (fun q hq hq' => hfinal q hq (by rwa [hsum] at hq'))
+  rw [hsum,List.take_of_length_le le_rfl] at hfinish
   exact he.trans hfinish.symm
 
 end PosetDiariesFatTrees

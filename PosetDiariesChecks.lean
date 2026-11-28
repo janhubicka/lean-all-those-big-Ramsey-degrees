@@ -370,3 +370,21 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.RootedWord.Synchronised.selected_interval_letter
 #print axioms PosetDiariesFatTrees.RootedWord.Synchronised.selected_relativeShape
 #print axioms PosetDiariesFatTrees.RootedWord.exists_rooted_compression
+
+-- audit-module: PosetDiariesFatTrees.CopyApproximations
+#print axioms PosetDiariesFatTrees.CopySpace.firstLeaves_eq_values
+#print axioms PosetDiariesFatTrees.CopySpace.leafApprox_coherent
+#print axioms PosetDiariesFatTrees.CopySpace.approximationSystem
+
+-- audit-module: PosetDiariesFatTrees.CopyFinitization
+#print axioms PosetDiariesFatTrees.CopySpace.finitePair_injective
+#print axioms PosetDiariesFatTrees.CopySpace.lowerFinite
+#print axioms PosetDiariesFatTrees.CopySpace.finitization
+#print axioms PosetDiariesFatTrees.CopySpace.depth_terminal
+
+-- audit-module: PosetDiariesFatTrees.CopyClosed
+#print axioms PosetDiariesFatTrees.CopySpace.shape_eq_of_approx
+#print axioms PosetDiariesFatTrees.CopySpace.closed_of_completeCuts
+
+-- audit-module: PosetDiariesFatTrees.CopyEllentuck
+#print axioms PosetDiariesFatTrees.CopySpace.ellentuck_of_concrete_axioms

@@ -56,3 +56,8 @@ import PosetDiariesFatTrees.BoringIntervals
 
 import PosetDiariesFatTrees.StepRigidity
 import PosetDiariesFatTrees.SynchronisedCompression
+
+import PosetDiariesFatTrees.CopyApproximations
+import PosetDiariesFatTrees.CopyFinitization
+import PosetDiariesFatTrees.CopyClosed
+import PosetDiariesFatTrees.CopyEllentuck

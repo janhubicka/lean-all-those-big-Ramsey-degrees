@@ -141,8 +141,8 @@ theorem transport_leaf {S T : Set Word} {n m : Nat}
     · intro x c
       change (x ≠ W ∧ c = 1) ↔ (e.equiv x ≠ e.equiv W ∧ c = 1)
       have heq : e.equiv x = e.equiv W ↔ x = W :=
-        ⟨e.equiv.injective,congrArg e.equiv⟩
-      rw [heq]
+        ⟨fun h => e.equiv.injective h,fun h => congrArg e.equiv h⟩
+      exact and_congr (not_congr heq.symm) Iff.rfl
     · rw [childrenBy_leaf W]
       exact he
 
@@ -162,8 +162,10 @@ theorem transport_split {S T : Set Word} {n m : Nat}
       ((e.equiv x = e.equiv W ∧ (c=1 ∨ c=2)) ∨
         (e.equiv x ≠ e.equiv W ∧ c = splitLetter (e.equiv W).val (e.equiv x).val))
     have heq : e.equiv x = e.equiv W ↔ x = W :=
-      ⟨e.equiv.injective,congrArg e.equiv⟩
-    rw [e.splitLetter_eq W x,heq]
+      ⟨fun h => e.equiv.injective h,fun h => congrArg e.equiv h⟩
+    rw [e.splitLetter_eq W x]
+    exact or_congr (and_congr heq.symm Iff.rfl)
+      (and_congr (not_congr heq.symm) Iff.rfl)
   · rw [childrenBy_split W]
     exact he
 
