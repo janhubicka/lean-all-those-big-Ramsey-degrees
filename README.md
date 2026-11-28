@@ -51,3 +51,5 @@ CI uses a single job and cached mathlib; do not push per lemma. See [validation 
 * lean-ramsey-space-todorcevic `bb29d1f3f36ff37a35857247ca9fae581fa1fa43`: same revision as the successor dependency; `ApproximationSystem`, `Finitization`, `AbstractRamseySpace.ofPublishedAxioms`, `abstractEllentuck_textbook`.
 
 The per-module CI audit generates `poset-diaries-audit.json`. It checks only modules built from the exact checkout, even when another module fails. Only exact-statement, successful kernel-checked and dependency-audited results receive a verified manuscript marker. A relative proof explicitly lists its premises. The audit on 16d831e6b511abfe26675c185cd4423964b9d911 (run 46168289118) verifies the first eight ledger obligations. The remaining local proof error and new gap insertion proofs are not yet checked.
+
+The revised manuscript isolates `lem:rooted-transfer` and `thm:rooted-silver` from the diary amalgamation axiom. See `POSET-VALIDATION.md` for the finite-leaf-witness continuity/closedness shortcut and the new metric Souslin transfer obligation.

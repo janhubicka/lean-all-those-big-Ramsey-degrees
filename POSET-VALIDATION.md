@@ -314,3 +314,24 @@ rather than V until the new per-module audit reports the declarations.
   audited finite block insertion theorem, and combines reduction with
   associated-map equality. C5 is written, pending compilation/audit.
 - C6 (finite action and Borel-to-Baire transfer) remains open.
+
+## Revised theorem organisation (manuscript 93739709e92b42595eb2c618d068469114af72ad)
+- The joint manuscript now separates the rooted finite-dimensional pigeonhole
+  theorem and the local metrically Souslin-measurable partition theorem
+  (thm:rooted-silver) from ordinary diary A3.2.
+- D3/F5: finite rooted transfer proves A4 at type-complete leaf cuts, with
+  any finite number of further leaves; it does not require C5/C6 or E5/F6.
+- D4/F3: obs:finite-leaf-witnesses shows that each complete approximation
+  is uniformly determined by finitely many enumerated leaves, using one
+  witness for every one-point type. It simplifies both continuity and
+  closedness. Formalize this before the quantitative prefix-dependence
+  approach previously planned.
+- C6/D5: strengthen the pointwise-Borel pullback to metric Souslin
+  measurability using continuity of the fat associated-map and the
+  fat-tree Ellentuck theorem (abstract Silver / Baire property closure
+  under the Souslin operation). This requires an explicit descriptive-set
+  theoretic adapter in Lean; no such adapter is assumed verified.
+- Local metric Souslin homogeneity uses rooted transfer and cone covering,
+  but not E5/F6. Full Ellentuck-Baire homogeneity still requires ordinary
+  A3.2 or an alternative, such as an A3.2-ideal. No ledger obligations
+  promoted by these English-proof changes.
