@@ -48,8 +48,10 @@ theorem normNode_lift (hl : ∀ a ∈ A, a.length = l)
   obtain ⟨G,hG,hagree⟩ := lift_normalized hl (tailNodes T) (by rwa [he])
   refine ⟨G,hG,?_⟩
   intro w hw
-  obtain ⟨x,hx⟩ := absolute_surjective (⟨w,hT hw⟩ : RootCone A)
-  have hx' : x ∈ tailNodes T := hx.symm ▸ hw
+  obtain ⟨x,hx⟩ := absolute_of_cone (hT hw)
+  have hx' : x ∈ tailNodes T := by
+    change x.absolute ∈ T
+    rwa [hx]
   rw [← hx,normNode_on_absolute,hagree x hx']
 
 noncomputable def normalizedAction (hl : ∀ a ∈ A, a.length = l)
@@ -81,15 +83,17 @@ theorem normalizedAction_family (hl : ∀ a ∈ A, a.length = l)
     · rintro ⟨_,⟨_,⟨x,hx,rfl⟩,rfl⟩,rfl⟩
       exact ⟨x.absolute,hx,by simp only [f,normalizedAction,normNode_on_absolute]⟩
     · rintro ⟨w,hw,rfl⟩
-      obtain ⟨x,hx⟩ := absolute_surjective (⟨w,hT hw⟩ : RootCone A)
-      have hx' : x ∈ U := hx.symm ▸ hw
+      obtain ⟨x,hx⟩ := absolute_of_cone (hT hw)
+      have hx' : x ∈ U := by
+      change x.absolute ∈ T
+      rwa [hx]
       refine ⟨F (normalizedNode U l x),⟨normalizedNode U l x,⟨x,hx',rfl⟩,rfl⟩,?_⟩
       change (F (normalizedNode U l x)).absolute = f w
       rw [← hx]
       simp only [f,normalizedAction,normNode_on_absolute]
   have hroots (w : Word) (hw : w ∈ T) :
       f w ∈ coneWords A ∧ (f w).take l = w.take l := by
-    obtain ⟨x,hx⟩ := absolute_surjective (⟨w,hT hw⟩ : RootCone A)
+    obtain ⟨x,hx⟩ := absolute_of_cone (hT hw)
     rw [← hx]
     change (F (normNode hl T x.absolute)).absolute ∈ coneWords A ∧ _
     rw [normNode_on_absolute]
@@ -108,8 +112,10 @@ theorem normalizedAction_family (hl : ∀ a ∈ A, a.length = l)
     exact ambient_image_antichain hl F V haV
   have hrel (w : Word) (hw : w ∈ T) :
       relativeShape T l w = relativeShape (f '' T) l (f w) := by
-    obtain ⟨x,hx⟩ := absolute_surjective (⟨w,hT hw⟩ : RootCone A)
-    have hx' : x ∈ U := hx.symm ▸ hw
+    obtain ⟨x,hx⟩ := absolute_of_cone (hT hw)
+    have hx' : x ∈ U := by
+      change x.absolute ∈ T
+      rwa [hx]
     have hz : normalizedNode U l x ∈ V := ⟨x,hx',rfl⟩
     have he := relativeShape_isometric hl F hF V hV.1 (normalizedNode U l x)
     rw [himage,hV.2 _ hz,normalized_absolute hl U,hU,hx] at he

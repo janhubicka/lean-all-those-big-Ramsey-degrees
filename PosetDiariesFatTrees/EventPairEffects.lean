@@ -36,11 +36,11 @@ theorem resolved_append_unrelated_iff {u v : Word}
 
 /-- An inversion introduced by the new-perp formula can occur on an
 old unrelated ordered pair only at its two designated vertices. -/
-theorem perpLetter_new_pair {B : Set Word} {v w x y : Word}
+theorem perpLetter_new_pair_of_coord {B : Set Word} {v w x y : Word}
     (hv : v ∈ B) (hw : w ∈ B) (hx : x ∈ B) (hy : y ∈ B)
     (hvw : lexLT v w)
     (hmid : ∀ u ∈ B, lexLT v u → lexLT u w → perp u v ∨ perp u w)
-    (hxy : lexLT x y) (hn : ¬ related x y)
+    (hxy : lexLT x y) (hcoord : coordLE x y)
     (hnew : (perpLetter v w y).val < (perpLetter v w x).val) :
     x = v ∧ y = w := by
   classical
@@ -54,7 +54,6 @@ theorem perpLetter_new_pair {B : Set Word} {v w x y : Word}
     · norm_num [h1,h2] at hnew
     · exact ⟨h1,h2⟩
     · norm_num [h1,h2] at hnew
-  have hcoord := unrelated_coord hxy hn
   have hnx : ¬ (lexLT x v ∨ (lexLT v x ∧ lexLT x w ∧ perp x v) ∨ x = w) := hp.1
   rcases hp.2 with hyv | ⟨hvy,hyw,hperp⟩ | he
   · exact False.elim (hnx (Or.inl (lexLT_trans hxy hyv)))
@@ -74,6 +73,15 @@ theorem perpLetter_new_pair {B : Set Word} {v w x y : Word}
     · rcases hmid x hx hvx hxy with h1 | h2
       · exact False.elim (hnx (Or.inr (Or.inl ⟨hvx,hxy,h1⟩)))
       · exact False.elim (h2.1 hcoord)
+
+theorem perpLetter_new_pair {B : Set Word} {v w x y : Word}
+    (hv : v ∈ B) (hw : w ∈ B) (hx : x ∈ B) (hy : y ∈ B)
+    (hvw : lexLT v w)
+    (hmid : ∀ u ∈ B, lexLT v u → lexLT u w → perp u v ∨ perp u w)
+    (hxy : lexLT x y) (hn : ¬ related x y)
+    (hnew : (perpLetter v w y).val < (perpLetter v w x).val) :
+    x = v ∧ y = w := by
+  exact perpLetter_new_pair_of_coord hv hw hx hy hvw hmid hxy (unrelated_coord hxy hn) hnew
 
 /-- Separate the three letter cases in the new-prec formula. -/
 def precMiddle (v w z : Word) : Prop :=

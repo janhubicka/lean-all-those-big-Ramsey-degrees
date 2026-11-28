@@ -277,3 +277,15 @@ Normalize the reference tail by retaining its actual root and compressing the su
 | `CopyEllentuck` | `ellentuck_of_compatible_base` (only the actual base existence data) |
 
 A concrete countable poset is constructed by iterating simultaneous realization of all one-point types over finite labelled stages. The doubled coding preserves and reflects the poset, is a compatible antichain, and at each even level the remaining prefixes after the unique leaf is removed are bijective with all abstract one-point types. The subsequent event refinement to the type-complete diary is not yet formalized. Subdiary restriction is implemented on compatible literal diaries; the needed compatibility of the compressed source family follows by ambient lifting. All downstream subdiary hypotheses have been narrowed to this version, so the new Ellentuck endpoint needs only DiaryBase and a point of the copy space. The stronger general claim that every literal diary is compatible remains separate (B6 open). The new modules are pending CI.
+
+### Finite diary refinement
+
+| Module | Main interface |
+|---|---|
+| `RefinementSelection` | `State`, `rank_lt`, `least_missing_perp_side`, `greatest_missing_prec_side` |
+| `RefinementSteps` | `State.extend`, `State.score`, `Step`, `split_step` |
+| `RefinementRelations` | `perp_step`, `prec_step` (distance bounds maintained) |
+| `RefinementTermination` | `Complete`, `Path`, `finite_refinement`, `refine_next_level` |
+| `LeafRefinement` | `leaf_parentState_range`, `refine_after_leaf` |
+
+The finite refinement in Theorem 5.2 of the original diary paper now has proof code: split collisions, then resolve all missing perpendicularities (shortest lexicographic interval), then strict comparisons (longest interval). Each state maintains weak lex order and pointwise directed-distance upper bounds, and every step increases the sum of current distances. The path ends in an isomorphic level. At a leaf level the explicit neutral append on the surviving parents precedes the path, preserving its cardinality. The global assembly of these paths on the doubled tree and exact type-complete diary existence theorem remain open (E2). The preceding run verified closedness and rooted amalgamation; three downstream module errors are repaired in this batch.

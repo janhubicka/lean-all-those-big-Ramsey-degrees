@@ -52,10 +52,13 @@ theorem event_kind_unique {S : Set Word} {n : Nat}
     (h' : k'.holds (level S n) (level S (n+1))) : k = k' := by
   have h₁ := traceStep_card (show traceStep S n (some k) from h)
   have h₂ := traceStep_card (show traceStep S n (some k') from h')
-  cases k <;> cases k' <;> try rfl <;>
-    simp [eventWeight] at h₁ h₂ <;> try omega
-  · exact False.elim (relation_kinds_disjoint hc h h')
-  · exact False.elim (relation_kinds_disjoint hc h' h)
+  cases k <;> cases k'
+  all_goals
+    first
+    | rfl
+    | exact False.elim (relation_kinds_disjoint hc h h')
+    | exact False.elim (relation_kinds_disjoint hc h' h)
+    | norm_num [eventWeight] at h₁ h₂ <;> omega
 
 namespace RootedWord
 

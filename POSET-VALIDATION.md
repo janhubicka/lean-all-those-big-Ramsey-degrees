@@ -13,9 +13,9 @@ close that premise. The status of imported declarations is audited separately.
 | B. Diaries and shape maps | 4/6 (66.7%) | 4/6 (66.7%) | 6 |
 | C. Rooted successor monoid and fat images | 5/6 (83.3%) | 5/6 (83.3%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 1/5 (20.0%) | 1/5 (20.0%) | 5 |
-| E. Generic poset and type-complete levels | 4/5 (80.0%) | 2/5 (40.0%) | 5 |
-| F. Copy space and abstract Ellentuck | 6/7 (85.7%) | 2/7 (28.6%) | 7 |
-| **Overall** | **25/36 (69.4%)** | **19/36 (52.8%)** | **36** |
+| E. Generic poset and type-complete levels | 4/5 (80.0%) | 3/5 (60.0%) | 5 |
+| F. Copy space and abstract Ellentuck | 6/7 (85.7%) | 3/7 (42.9%) | 7 |
+| **Overall** | **25/36 (69.4%)** | **21/36 (58.3%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -49,10 +49,10 @@ close that premise. The status of imported declarations is audited separately.
 | E2 | O | prop:complete: construct a type-complete diary (including cited construction) |
 | E3 | V | lem:hereditary: type-complete levels of copies |
 | E4 | V | lem:word-amalg(1): rooted universality fixing finite leaves |
-| E5 | I | lem:word-amalg(2): countable extension respecting the prescribed subforest; block and sandwich argument |
+| E5 | V | lem:word-amalg(2): countable extension respecting the prescribed subforest; block and sandwich argument |
 | F1 | V | lem:axioms: typed approximations, A1 |
 | F2 | V | lem:axioms: A2, depth/terminal-level formula |
-| F3 | I | lem:axioms: closedness of the approximation image |
+| F3 | V | lem:axioms: closedness of the approximation image |
 | F4 | I | lem:a31-a4: A3.1 |
 | F5 | I | lem:a31-a4: A4 finite restriction and all extensions |
 | F6 | I | prop:a32: ordinary A3.2, no weakening |
@@ -740,3 +740,11 @@ rather than V until the new per-module audit reports the declarations.
 - TraceCompressionDiary supplies the compression part of Observation 6.5: reverse transport at retained levels using the lifted ambient map, all levels below a leaf of the compressed family are retained, and the last finite level is singleton. Distinguish the two relation-event kinds by the directed distance of their unique newly resolved pair. StepRigidity now exports a stronger witness returning its actual kind; the old Nonempty interface is a wrapper, not a duplicate proof.
 - RestrictTrace proves a parent-bijection step with no new resolved pairs is boring. Restriction of a leaf/split/relatedness event either preserves the corresponding event or becomes boring. Thus a subset of a compatible literal diary compresses to a diary. The unrestricted compatibility assertion of Prop. 4.1 remains unproved; however the applications of the subdiary lemma all use compatible compressed source families, as derived by shapeType_pairwiseCompatible. Narrow the explicit LiteralSubdiary premise accordingly, and supply it via compatible_subdiary in ellentuck_of_compatible_base. This removes that premise at the new endpoint, pending compilation; B6 remains O for the broader cited structural claims and D2 for the exact hypotheses.
 - 25/36 implemented (69.4%), 19/36 verified (52.8%). New code is not kernel checked; F7 O until the base-diary existence and actual endpoint are verified. Manual review, no independent referees or local Lean. One large commit.
+
+## Thirty-second joint batch: finite diary refinement
+
+- Run 46190500857 at 444712e4840df357e617ff777837b3636d2bdab4: CopyClosed (closed_of_typeCompleteBase) and RootedAmalgamation (rooted_amalgamation) compiled and passed exact-head allowed-axiom audit. Promote F3 and E5 to V. AllTypeExtension failed at Sum.noConfusion, TraceCompressionDiary at event-kind case simplification, and RootedReplacement at dependent coercions of absolute_surjective. Fix these, and reuse the word-valued absolute_of_cone interface in downstream normalization. No other promotions.
+- RefinementSelection formalizes the finite step of the original poset-diary construction (Theorem 5.2, arXiv:2303.10088v5 / Trans. AMS 379). State carries actual common word length, weak lexicographic monotonicity, and upper bounds on every directed distance by the corresponding target distance. Thus the image is compatible. Choose shortest missing perpendicularity and longest missing strict comparison (after all perpendicularities are settled); the two side conditions follow from coordinatewise transitivity and the mixed wordPrec/coordLE laws.
+- RefinementSteps shows that appending letters respecting the target distance bounds preserves State, and uses the sum over all ordered pairs as a bounded strictly increasing potential. Splitting any ordered collision at its first chosen endpoint is a literal split event and increases this potential. RefinementRelations proves the analogous distance-bound preservation for both relation events. Generalize the existing perpLetter_new_pair lemma to coordinatewise ordered pairs, leaving the original lemma as a wrapper. No new relation on a previously incompatible target pair is allowed.
+- RefinementTermination derives a finite path ending in a LevelIso by induction on the deficit between the target and current scores. parentState starts from the preceding level map (possibly noninjective when seen on children); refine_next_level applies the same termination argument. LeafRefinement gives the exact leaf-removal stage before refining the next level, with its range explicitly the neutral extensions of all other vertices. This is the finite construction needed in the modified Theorem 5.2. It is not yet the global coherent union on the doubled tree; E2 remains O until that assembly, type-completeness and actual base point are established.
+- 25/36 implemented (69.4%), 21/36 verified (58.3%). New code awaits kernel and axiom checks; manual proof review only, no independent referees or local Lean. Single batched push.

@@ -25,7 +25,7 @@ theorem ambientActionWord_cone (hl : ∀ a ∈ A, a.length = l)
     (F : AmbientShape (A := A)) {w : Word} (hw : w ∈ coneWords A) :
     ambientActionWord hl F w ∈ coneWords A ∧
       (ambientActionWord hl F w).take l = w.take l := by
-  obtain ⟨x,hx⟩ := absolute_surjective (⟨w,hw⟩ : RootCone A)
+  obtain ⟨x,hx⟩ := absolute_of_cone (hw)
   rw [← hx,ambientActionWord_absolute]
   refine ⟨(F x).absolute_mem,?_⟩
   rw [cone_take hl (F x).root.property

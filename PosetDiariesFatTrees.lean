@@ -93,3 +93,9 @@ import PosetDiariesFatTrees.DoubledCode
 import PosetDiariesFatTrees.DoubledTypes
 import PosetDiariesFatTrees.TraceCompressionDiary
 import PosetDiariesFatTrees.RestrictTrace
+
+import PosetDiariesFatTrees.RefinementSelection
+import PosetDiariesFatTrees.RefinementSteps
+import PosetDiariesFatTrees.RefinementRelations
+import PosetDiariesFatTrees.RefinementTermination
+import PosetDiariesFatTrees.LeafRefinement

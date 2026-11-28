@@ -34,6 +34,12 @@ theorem onCones_absolute {A : Set Word} {l : Nat}
   have he : rootedConeEquiv hl x = ⟨x.absolute,hx⟩ := rfl
   rw [← he,Equiv.symm_apply_apply]
 
+/-- Eliminate the cone subtype before rewriting a word-valued
+identity. This avoids dependent casts of a membership proof. -/
+theorem absolute_of_cone {A : Set Word} {w : Word} (hw : w ∈ coneWords A) :
+    ∃ x : RootedWord A, x.absolute = w :=
+  absolute_surjective (⟨w,hw⟩ : RootCone A)
+
 theorem absolute_preimage_eq {A T : Set Word} (hT : T ⊆ coneWords A) :
     absolute '' {x : RootedWord A | x.absolute ∈ T} = T := by
   ext w
@@ -41,8 +47,8 @@ theorem absolute_preimage_eq {A T : Set Word} (hT : T ⊆ coneWords A) :
   · rintro ⟨x,hx,rfl⟩
     exact hx
   · intro hw
-    obtain ⟨x,hx⟩ := absolute_surjective (⟨w,hT hw⟩ : RootCone A)
-    exact ⟨x,hx.symm ▸ hw,hx⟩
+    obtain ⟨x,hx⟩ := absolute_of_cone (hT hw)
+    exact ⟨x,show x.absolute ∈ T by rw [hx]; exact hw,hx⟩
 
 theorem onCones_image {A T : Set Word} {l : Nat}
     (hl : ∀ a ∈ A, a.length = l) (J : RootedWord A → Word)
@@ -53,8 +59,8 @@ theorem onCones_image {A T : Set Word} {l : Nat}
   · rintro ⟨x,hx,rfl⟩
     exact ⟨x.absolute,hx,onCones_absolute hl J x⟩
   · rintro ⟨v,hv,rfl⟩
-    obtain ⟨x,hx⟩ := absolute_surjective (⟨v,hT hv⟩ : RootCone A)
-    refine ⟨x,hx.symm ▸ hv,?_⟩
+    obtain ⟨x,hx⟩ := absolute_of_cone (hT hv)
+    refine ⟨x,show x.absolute ∈ T by rw [hx]; exact hv,?_⟩
     rw [← hx,onCones_absolute hl J x]
 
 theorem cone_take {A : Set Word} {l : Nat}
@@ -111,17 +117,17 @@ theorem exists_replacement {A Y X B : Set Word} {l : Nat}
     { map := onCones hl J
       mem_target := by
         intro w hw
-        obtain ⟨x,rfl⟩ := absolute_surjective (⟨w,hw⟩ : RootCone A)
+        obtain ⟨x,rfl⟩ := absolute_of_cone (hw)
         rw [onCones_absolute hl J x]
         exact hJY x
       long := by
         intro w hw
-        obtain ⟨x,rfl⟩ := absolute_surjective (⟨w,hw⟩ : RootCone A)
+        obtain ⟨x,rfl⟩ := absolute_of_cone (hw)
         rw [onCones_absolute hl J x]
         exact hJl x
       root := by
         intro w hw
-        obtain ⟨x,rfl⟩ := absolute_surjective (⟨w,hw⟩ : RootCone A)
+        obtain ⟨x,rfl⟩ := absolute_of_cone (hw)
         rw [onCones_absolute hl J x,
           cone_take hl x.root.property (hJr x),
           cone_take hl x.root.property (show x.root.val <+: x.absolute from List.prefix_append _ _)]
@@ -131,8 +137,10 @@ theorem exists_replacement {A Y X B : Set Word} {l : Nat}
         have hS : absolute '' S = T := absolute_preimage_eq hT
         have hI : J '' S = onCones hl J '' T := onCones_image hl J hT
         obtain ⟨e,he⟩ := htrace
-        obtain ⟨x,hx⟩ := absolute_surjective (⟨w,hT hw⟩ : RootCone A)
-        have hx' : x ∈ S := hx.symm ▸ hw
+        obtain ⟨x,hx⟩ := absolute_of_cone (hT hw)
+        have hx' : x ∈ S := by
+          change x.absolute ∈ T
+          rwa [hx]
         have htrace' : ∃ e : Nat → Option DiaryEvent,
             ∀ i, traceStep (absolute '' S) (l+i) (e i) := by
           refine ⟨fun i => e (l+i),?_⟩
@@ -144,7 +152,7 @@ theorem exists_replacement {A Y X B : Set Word} {l : Nat}
         exact h }
   refine ⟨R,?_⟩
   intro w hw hwA
-  obtain ⟨x,hx⟩ := absolute_surjective (⟨w,hwA⟩ : RootCone A)
+  obtain ⟨x,hx⟩ := absolute_of_cone (hwA)
   have hb : x.root.val ∈ B := by
     obtain ⟨b,hb,hp⟩ := hw
     -- Both roots are at the cut, so they agree. The protected roots

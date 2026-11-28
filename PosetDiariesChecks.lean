@@ -273,6 +273,7 @@ import PosetDiariesFatTrees
 
 -- audit-module: PosetDiariesFatTrees.EventPairEffects
 #print axioms PosetDiariesFatTrees.resolved_append_unrelated_iff
+#print axioms PosetDiariesFatTrees.perpLetter_new_pair_of_coord
 #print axioms PosetDiariesFatTrees.perpLetter_new_pair
 #print axioms PosetDiariesFatTrees.precLetter_monotone_pair
 #print axioms PosetDiariesFatTrees.newPerp_pair_unique
@@ -558,3 +559,37 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.restricted_split_step
 #print axioms PosetDiariesFatTrees.restrict_trace
 #print axioms PosetDiariesFatTrees.compatible_subdiary
+
+-- audit-module: PosetDiariesFatTrees.RefinementSelection
+#print axioms PosetDiariesFatTrees.LevelRefinement.State.compatible_image
+#print axioms PosetDiariesFatTrees.LevelRefinement.State.prec_reflect
+#print axioms PosetDiariesFatTrees.LevelRefinement.rank_lt
+#print axioms PosetDiariesFatTrees.LevelRefinement.least_missing_perp
+#print axioms PosetDiariesFatTrees.LevelRefinement.greatest_missing_prec
+#print axioms PosetDiariesFatTrees.LevelRefinement.least_missing_perp_side
+#print axioms PosetDiariesFatTrees.LevelRefinement.coord_complete
+#print axioms PosetDiariesFatTrees.LevelRefinement.greatest_missing_prec_side
+
+-- audit-module: PosetDiariesFatTrees.RefinementSteps
+#print axioms PosetDiariesFatTrees.LevelRefinement.State.extend_dist
+#print axioms PosetDiariesFatTrees.LevelRefinement.State.score_le
+#print axioms PosetDiariesFatTrees.LevelRefinement.State.score_lt
+#print axioms PosetDiariesFatTrees.LevelRefinement.split_step
+
+-- audit-module: PosetDiariesFatTrees.RefinementRelations
+#print axioms PosetDiariesFatTrees.LevelRefinement.State.coord_preserve
+#print axioms PosetDiariesFatTrees.LevelRefinement.missingPerp_unrelated
+#print axioms PosetDiariesFatTrees.LevelRefinement.missingPrec_unrelated
+#print axioms PosetDiariesFatTrees.LevelRefinement.perp_step
+#print axioms PosetDiariesFatTrees.LevelRefinement.prec_step
+
+-- audit-module: PosetDiariesFatTrees.RefinementTermination
+#print axioms PosetDiariesFatTrees.LevelRefinement.complete_or_step
+#print axioms PosetDiariesFatTrees.LevelRefinement.State.levelIso
+#print axioms PosetDiariesFatTrees.LevelRefinement.finite_refinement
+#print axioms PosetDiariesFatTrees.LevelRefinement.refine_next_level
+
+-- audit-module: PosetDiariesFatTrees.LeafRefinement
+#print axioms PosetDiariesFatTrees.LevelRefinement.parent_range_without_leaf
+#print axioms PosetDiariesFatTrees.LevelRefinement.leaf_parentState_range
+#print axioms PosetDiariesFatTrees.LevelRefinement.refine_after_leaf
