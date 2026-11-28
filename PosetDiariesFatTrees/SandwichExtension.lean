@@ -100,7 +100,7 @@ theorem realize_over_bounded_domain {D : Set P} {F : Set D} {q : P}
         obtain ⟨w,hw,hw'⟩ := hb
         change a.val < b.val
         rw [← he, ← hw']
-        exact g.lt_iff_lt.mpr (show z < w from lt_trans hz hw) }
+        exact g.lt_iff_lt.mpr (show z < w from (lt_trans hz hw : z.val < w.val)) }
   obtain ⟨y,hy,hr⟩ := hQ W hW t
   have hf : ∀ x : D, x ∈ F →
       (g x < y ↔ x.val < q) ∧ (y < g x ↔ q < x.val) := by

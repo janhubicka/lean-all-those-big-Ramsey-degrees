@@ -9,32 +9,32 @@ close that premise. The status of imported declarations is audited separately.
 
 | Track | Implemented | Verified | Units |
 |---|---:|---:|---:|
-| A. Ternary words and boring extensions | 5/7 (71.4%) | 0/7 | 7 |
-| B. Diaries and shape maps | 2/6 (33.3%) | 0/6 | 6 |
-| C. Rooted successor monoid and fat images | 1/6 (16.7%) | 0/6 | 6 |
+| A. Ternary words and boring extensions | 5/7 (71.4%) | 5/7 (71.4%) | 7 |
+| B. Diaries and shape maps | 2/6 (33.3%) | 2/6 (33.3%) | 6 |
+| C. Rooted successor monoid and fat images | 1/6 (16.7%) | 1/6 (16.7%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 0/5 | 0/5 | 5 |
 | E. Generic poset and type-complete levels | 0/5 | 0/5 | 5 |
 | F. Copy space and abstract Ellentuck | 0/7 | 0/7 | 7 |
-| **Overall** | **8/36 (22.2%)** | **0/36 (0%)** | **36** |
+| **Overall** | **8/36 (22.2%)** | **8/36 (22.2%)** | **36** |
 
 ## Obligations and interfaces
 
 | ID | Status | Manuscript label / deliverable |
 |---|---|---|
-| A1 | I | def:delta: finite level distance, zero/triangle/bound |
-| A2 | I | lem:extend: clipped minimum extension, including empty domain |
-| A3 | I | def:word-prec and eq:short-word: order laws, prefix truncation |
-| A4 | I | def:word-elt, def:comp: coordinate order and compatibility |
+| A1 | V | def:delta: finite level distance, zero/triangle/bound |
+| A2 | V | lem:extend: clipped minimum extension, including empty domain |
+| A3 | V | def:word-prec and eq:short-word: order laws, prefix truncation |
+| A4 | V | def:word-elt, def:comp: coordinate order and compatibility |
 | A5 | O | prop:orders: linear extensions, mixed transitivity, compatible cases |
-| A6 | I | eq:delta-iso: append isometry and pair distance classification |
+| A6 | V | eq:delta-iso: append isometry and pair distance classification |
 | A7 | O | lem:boring and rem:polymorphism: exact equivalence on compatible sets; clarify full-level wording |
-| B1 | I | def:posetdiary: exact four diary events |
-| B2 | I | def:interesting: interesting levels and shape deletion |
+| B1 | V | def:posetdiary: exact four diary events |
+| B2 | V | def:interesting: interesting levels and shape deletion |
 | B3 | O | shape maps, uniqueness, embeddings and composition |
 | B4 | O | lem:lift(1): shape preservation under ambient maps |
 | B5 | O | lem:lift(2): extension of rooted equal-shape maps |
 | B6 | O | cited poset-diary representation and relative embedding-type bridge |
-| C1 | I | def:stree: rooted forest, levels, successor operation |
+| C1 | V | def:stree: rooted forest, levels, successor operation |
 | C2 | O | prop:monoid: insertion maps and closed monoid M1 |
 | C3 | O | prop:monoid: M2 skip decomposition |
 | C4 | O | prop:monoid: M3 duplication |
@@ -204,3 +204,21 @@ rather than V until the new per-module audit reports the declarations.
   construction and word-specific witnesses still need to be connected.
 - No new completed obligation is counted for the partial E5 implementation.
 - Manuscript mixed-transitivity correction: 737df4371618481171989b62651d94f672943cb4.
+
+## Seventh joint batch
+
+- Exact-head audit at 16d831e6b511abfe26675c185cd4423964b9d911,
+  run 46168289118: 14 local module groups plus Upstream passed. The only
+  unbuilt local module was SandwichExtension; no unexpected axioms in
+  audited declarations. Promote A1–A4, A6, B1–B2 and C1 to V. The
+  one-point type construction and finite extension are also audited but
+  E1 remains open pending the generic-poset bridge. The word-block sandwich
+  and isometry M1 core are audited but E5 and C2 remain open.
+- Fix the single remaining reported error in SandwichExtension by making
+  the ambient-poset transitivity explicit in the subtype comparison.
+- GapInsertion implements the exact change in directed distance under
+  inserting a coordinate, the rooted ShapeMap which inserts a letter
+  depending on a level predecessor, its isometry under non-expansiveness,
+  and the one-skipped-level range. This is a shared intermediate for M2/M3;
+  neither is yet counted as complete.
+- The new insertion proofs are not yet audited.

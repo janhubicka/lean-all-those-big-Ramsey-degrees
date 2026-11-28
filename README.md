@@ -18,6 +18,7 @@ CI uses a single job and cached mathlib; do not push per lemma. See [validation 
 | `PosetDiariesFatTrees.Upstream` | targeted imports of the external finite/Borel successor and abstract Ellentuck theorems and mathlib order-language API |
 | `PosetDiariesChecks.lean` | source and upstream declaration dependency audit |
 | `WordOrder` | `Word`, `wordPrec`, `wordLE`, `codedWordOrder`, `wordPrec_take_right/left`, `coordLE`, `compatible`, `lexLT` |
+| `GapInsertion` | `wordDelta_insert`, `RootedWord.gapMap`, `gap_isometric`, `gap_skipsOnly` (pending check) |
 | `WordMetric` | list/tuple distance agreement, projection, `compatible_lex_pair_cases`, and identity/composition/fusion of `RootedWord.isometricMaps` |
 | `SandwichExtension` | `OneType.HasBounds`, `relations_from_bounds`, `fresh_from_bounds`, `realize_over_bounded_domain` (finite control of infinite domain) |
 | `TypeTransfer` | `OneType.imageType`, `realize_over_embedding`, `extend_finite_embedding` |
@@ -40,4 +41,4 @@ CI uses a single job and cached mathlib; do not push per lemma. See [validation 
 * lean-successors `3f5cbbb7342ba884420199737c431d57e0748df8`: `LevelTree`, `STree`, `ShapeMap`, `SMTree`; `shapePreservingRamsey`, `FatTree.associatedMap_ofShapeMap`, `fatImageHomogeneous_of_BaireFibres`. The last needs the concrete Borel-to-Baire pullback.
 * lean-ramsey-space-todorcevic `bb29d1f3f36ff37a35857247ca9fae581fa1fa43`: same revision as the successor dependency; `ApproximationSystem`, `Finitization`, `AbstractRamseySpace.ofPublishedAxioms`, `abstractEllentuck_textbook`.
 
-The per-module CI audit generates `poset-diaries-audit.json`. It checks only modules built from the exact checkout, even when another module fails. Only exact-statement, successful kernel-checked and dependency-audited results receive a verified manuscript marker. A relative proof explicitly lists its premises. Initial code is implemented but has not yet been built; no local verification is claimed.
+The per-module CI audit generates `poset-diaries-audit.json`. It checks only modules built from the exact checkout, even when another module fails. Only exact-statement, successful kernel-checked and dependency-audited results receive a verified manuscript marker. A relative proof explicitly lists its premises. The audit on 16d831e6b511abfe26675c185cd4423964b9d911 (run 46168289118) verifies the first eight ledger obligations. The remaining local proof error and new gap insertion proofs are not yet checked.

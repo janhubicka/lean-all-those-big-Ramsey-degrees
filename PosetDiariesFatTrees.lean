@@ -10,3 +10,4 @@ import PosetDiariesFatTrees.Shapes
 import PosetDiariesFatTrees.WordMetric
 import PosetDiariesFatTrees.TypeTransfer
 import PosetDiariesFatTrees.SandwichExtension
+import PosetDiariesFatTrees.GapInsertion

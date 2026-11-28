@@ -96,3 +96,9 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.OneType.relations_from_bounds
 #print axioms PosetDiariesFatTrees.OneType.fresh_from_bounds
 #print axioms PosetDiariesFatTrees.OneType.realize_over_bounded_domain
+
+-- audit-module: PosetDiariesFatTrees.GapInsertion
+#print axioms PosetDiariesFatTrees.wordDelta_insert
+#print axioms PosetDiariesFatTrees.RootedWord.gapMap
+#print axioms PosetDiariesFatTrees.RootedWord.gap_isometric
+#print axioms PosetDiariesFatTrees.RootedWord.gap_skipsOnly
