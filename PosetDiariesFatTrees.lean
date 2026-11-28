@@ -21,3 +21,5 @@ import PosetDiariesFatTrees.FatConeCover
 import PosetDiariesFatTrees.FiniteTransfer
 import PosetDiariesFatTrees.FiniteLeafWitnesses
 import PosetDiariesFatTrees.PrefixSynchronisation
+import PosetDiariesFatTrees.TripleRepetition
+import PosetDiariesFatTrees.PrefixDistances

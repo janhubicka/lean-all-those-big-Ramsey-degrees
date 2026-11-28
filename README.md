@@ -62,4 +62,11 @@ The revised manuscript isolates `lem:rooted-transfer` and `thm:rooted-silver` fr
 | `FiniteLeafWitnesses` | `CompleteCut`, `finite_leaf_witnesses`, `leafApprox_finiteDetermination` |
 | `PrefixSynchronisation` | `exists_cone_extension`, `prefix_pigeonhole`, `synchronise_intervals` |
 
-All three new modules await the exact-head audit. Concrete diary factorisation is not yet established.
+`FiniteTransfer` and `FiniteLeafWitnesses` passed the audit on b0ed05f1a04dd1a4f64ad0e4d82ac84b6f18b465; `PrefixSynchronisation` is being repaired. Concrete diary factorisation is not yet established.
+
+| Module | Interface |
+|---|---|
+| `TripleRepetition` | `RootedWord.tripleMap`, `triple_mem`, `triple_prec_iff` |
+| `PrefixDistances` | `wordPrec_iff_prefixDistances`, `source_prefixDistances`, `target_prefixDistances`, `isometric_prec_iff` |
+
+The latter two modules await compilation/audit.

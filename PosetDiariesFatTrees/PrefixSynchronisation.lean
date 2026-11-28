@@ -143,8 +143,9 @@ theorem exists_prefix_bound (f : RootedWord A → Word) (G : MMap M)
   have h := Finset.le_sup (s := (Finset.univ : Finset B))
     (f := fun z => (f (G z.val)).length) (Finset.mem_univ (⟨x,hx⟩ : B))
   have hb := h.trans (le_max_right N _)
-  dsimp [b]
-  omega
+  change (f (G x)).length ≤ max N ((Finset.univ : Finset B).sup
+    (fun z => (f (G z.val)).length)) at hb
+  exact Nat.lt_succ_of_le hb
 
 /-- The two pieces of data kept by a synchronisation stage. -/
 structure SyncState where
@@ -252,7 +253,7 @@ theorem synchronise_intervals (f : RootedWord A → Word) (hf : Function.Injecti
   let fs : Nat → AmbientShape (A := A) := fun i => (g i).map.map
   have hs : ShapeMap.FusionStable fs := syncState_stable hl f hf N0
   let G : MMap M :=
-    ⟨ShapeMap.fusionLimit fs hs, M.fusion_mem fs (fun i => (g i).map.mem) hs⟩
+    ⟨ShapeMap.fusionLimit fs hs, SMTree.fusion_mem M fs (fun i => (g i).map.mem) hs⟩
   have hstage (x : RootedWord A) (j : Nat) (hx : x.tail.length ≤ j) :
       G x = (g j).map x :=
     ShapeMap.fusionLimit_eq_stage fs hs hx
@@ -265,6 +266,7 @@ theorem synchronise_intervals (f : RootedWord A → Word) (hf : Function.Injecti
     have he : G x = (g i).map x := hstage x i le_rfl
     rw [he]
     refine ⟨?_,(syncTransition hl f hf i (g i)).upper x le_rfl⟩
+    change N i ≤ (f ((g i).map x)).length
     cases hi : i with
     | zero =>
       change N0 ≤ (f x).length

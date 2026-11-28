@@ -364,3 +364,28 @@ rather than V until the new per-module audit reports the declarations.
 - No new completed obligation is counted: D3/F5 still require the
   concrete rooted factorisation, and F3 needs the closedness theorem.
   New modules awaiting compilation and axiom audit.
+
+## Fourteenth joint batch
+
+- Run 46173723069 on b0ed05f1a04dd1a4f64ad0e4d82ac84b6f18b465:
+  FiniteTransfer, FiniteLeafWitnesses, FatComposition compiled and passed
+  their module audits. In particular the literal composition transfer,
+  conditional rooted finite transfer, finite witness equality, and
+  associatedMap_of_aligned_rows are checked. No concrete rooted pigeonhole
+  theorem is claimed until the hypotheses are discharged.
+- Fix FatConeCover: notation M was being parsed as the namespace's M
+  field in dotted expressions; use explicit SMTree applications. Correct
+  the direction of the cut length inequality.
+- Fix PrefixSynchronisation: explicit bound on the supremum, explicit
+  SMTree.fusion_mem, and make the stage index visible in the lower-bound
+  proof before splitting on it.
+- TripleRepetition: actual ambient triple map d_A, injectivity, level
+  map, isometry and coded-order preservation.
+- PrefixDistances: wordPrec iff some common prefix-distance pair is
+  (2,0); prove both directions of prefix-distance matching for arbitrary
+  rooted word pairs via image_cut_isometric. This gives preservation and
+  reflection of coded strict order without a compatibility premise.
+  These are partial B4/D1 results; still need lex/compatibility,
+  event/shape preservation, and lifting to close those units.
+- No new complete obligation counted. The two new modules and repairs
+  are pending the exact-head audit.

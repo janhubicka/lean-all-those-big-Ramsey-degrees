@@ -87,9 +87,9 @@ theorem compositionBase_isometric (U : FatTree M) (K : MMap M)
   let a := compositionCuts M K r
   let p := cut (K x.val) a
   let q := cut (K y.val) a
-  have hx : (K x.val).tail.length = M.levelMap K.map r := by
+  have hx : (K x.val).tail.length = SMTree.levelMap M K.map r := by
     rw [← levelMap_tail_eq M K x.val,x.property]
-  have hy : (K y.val).tail.length = M.levelMap K.map r := by
+  have hy : (K y.val).tail.length = SMTree.levelMap M K.map r := by
     rw [← levelMap_tail_eq M K y.val,y.property]
   have hp : p.tail.length = a := cut_length _ (by rw [hx]; exact compositionCuts_le M K r)
   have hq : q.tail.length = a := cut_length _ (by rw [hy]; exact compositionCuts_le M K r)
@@ -205,7 +205,7 @@ theorem exists_composition_row (U : FatTree M) (K : MMap M) (r : Nat) :
       apply RootedWord.ext
       · rfl
       · exact List.take_append_drop a (K x).tail
-    have hpaste := partialMap_appendTail M U a (cut (K x) a) hcut.le ((K x).tail.drop a)
+    have hpaste := partialMap_appendTail M U a (cut (K x) a) hcut.ge ((K x).tail.drop a)
     rw [hxsplit] at hpaste
     rw [hpaste]
     apply RootedWord.ext
@@ -237,7 +237,7 @@ theorem fat_cone_cover (U : FatTree M) (K : MMap M) :
   have he : a+(k+1) = φ (i+1) := by dsimp [a,k]; omega
   have hz : LevelTree.lev (compositionBase M U K i x) = U.cut a :=
     compositionBase_level M U K i x hx
-  have hrow := M.shapeAct_representative_agrees (U.cut a)
+  have hrow := SMTree.shapeAct_representative_agrees M (U.cut a)
     (FatTree.tailSubspace M U a) (r i) (compositionBase M U K i x) hz.le
   change (V.row i).representative M (compositionBase M U K i x) =
     FatTree.tailMap M U a ((r i).representative M (compositionBase M U K i x)) at hrow
@@ -247,7 +247,7 @@ theorem fat_cone_cover (U : FatTree M) (K : MMap M) :
     have hK := levelMap_tail_eq M K x
     rw [hx] at hK
     have hK' : (K x).tail.length = a+k := by
-      have hsucc : φ (i+1) = M.levelMap K.map i+1 := compositionCuts_succ M K i
+      have hsucc : φ (i+1) = SMTree.levelMap M K.map i+1 := compositionCuts_succ M K i
       dsimp [a,k]
       omega
     rw [← levelMap_tail_eq M,hK',FatTree.partialMap_level_tail M U a k]

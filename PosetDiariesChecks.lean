@@ -169,3 +169,17 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.RootedWord.prefix_pigeonhole
 #print axioms PosetDiariesFatTrees.RootedWord.sync_prefix_persists
 #print axioms PosetDiariesFatTrees.RootedWord.synchronise_intervals
+
+-- audit-module: PosetDiariesFatTrees.TripleRepetition
+#print axioms PosetDiariesFatTrees.repeatThree_delta
+#print axioms PosetDiariesFatTrees.repeatThree_prec
+#print axioms PosetDiariesFatTrees.RootedWord.tripleMap
+#print axioms PosetDiariesFatTrees.RootedWord.triple_mem
+#print axioms PosetDiariesFatTrees.RootedWord.triple_prec_iff
+
+-- audit-module: PosetDiariesFatTrees.PrefixDistances
+#print axioms PosetDiariesFatTrees.wordPrec_iff_prefixDistances
+#print axioms PosetDiariesFatTrees.RootedWord.cut_pair_distances
+#print axioms PosetDiariesFatTrees.RootedWord.source_prefixDistances
+#print axioms PosetDiariesFatTrees.RootedWord.target_prefixDistances
+#print axioms PosetDiariesFatTrees.RootedWord.isometric_prec_iff
