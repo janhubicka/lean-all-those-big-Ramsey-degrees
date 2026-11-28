@@ -13,11 +13,12 @@ module = None
 for line in (ROOT / "PosetDiariesChecks.lean").read_text().splitlines():
     if line.startswith("-- audit-module: "):
         module = line.split(": ", 1)[1]
-        assert module not in groups
-        groups[module] = []
+        # A later batch can add declarations to an existing module's audit.
+        groups.setdefault(module, [])
     elif line.startswith(("#print axioms ", "#check ")):
         assert module is not None
-        groups[module].append(line)
+        if line not in groups[module]:
+            groups[module].append(line)
 
 results = {}
 failed = False

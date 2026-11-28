@@ -210,13 +210,15 @@ def approximationSystem {s : Nat → Word} (X₀ : Copy s) :
     intro X Y h
     apply Subtype.ext
     funext i
-    exact leafApprox_eq_values X.property.1 Y.property.1
-      (congrArg Subtype.val (h (i+1))) i (Nat.lt_succ_self _)
+    have he : leafApprox X.val (i+1) = leafApprox Y.val (i+1) :=
+      congrArg (fun a : Approx s (i+1) => a.val) (h (i+1))
+    exact leafApprox_eq_values X.property.1 Y.property.1 he i (Nat.lt_succ_self _)
   coherent := by
     intro X Y n h m hm
     apply Subtype.ext
-    exact leafApprox_coherent X.property.1 Y.property.1
-      (congrArg Subtype.val h) hm.le
+    have he : leafApprox X.val n = leafApprox Y.val n :=
+      congrArg (fun a : Approx s n => a.val) h
+    exact leafApprox_coherent X.property.1 Y.property.1 he hm.le
 
 /-- The base diary is itself a point when its enumeration is strict
 in length and compression is the identity on it. -/

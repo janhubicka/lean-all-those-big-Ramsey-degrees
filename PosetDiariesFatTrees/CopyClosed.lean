@@ -1,5 +1,5 @@
 import PosetDiariesFatTrees.CopyFinitization
-import PosetDiariesFatTrees.CopyHereditary
+import PosetDiariesFatTrees.CopyPoset
 import PosetDiariesFatTrees.CompressionTransport
 
 /-! Closedness is not automatic for recorded prefix trees. The
@@ -112,7 +112,7 @@ theorem closed_of_completeCuts
     Classical.choose_spec (hc n) m hm
   have hcoh (n m k : Nat) (hn : k ≤ n) (hm : k ≤ m) :
       leafApprox (Y n).val k = leafApprox (Y m).val k :=
-    congrArg Subtype.val ((hY n k hn).trans (hY m k hm).symm)
+    congrArg (fun a : Approx s k => a.val) ((hY n k hn).trans (hY m k hm).symm)
   let y (i : Nat) : Word := (Y (i+1)).val i
   have hyval (i n : Nat) (hi : i < n) : y i = (Y n).val i :=
     leafApprox_eq_values (Y (i+1)).property.1 (Y n).property.1
@@ -181,5 +181,20 @@ theorem closed_of_baseCuts
     (Sys X₀).IsMetricallyClosed :=
   closed_of_completeCuts X₀ (copy_preservesPrec hc) (completeCut_copy hs hc hbase)
 
+section
+local instance : PartialOrder Word := codedWordOrder
+
+/-- Closedness using the actual cardinality definition of a
+type-complete base. All per-copy conditions are derived. -/
+theorem closed_of_typeCompleteBase
+    (hs : StrictMono (fun i => (s i).length))
+    (hc : PairwiseCompatible (Set.range s))
+    (hP : OneType.OnePointExtensionProperty (Set.range s))
+    (hbase : ∀ n, CodedPoset.TypeComplete (Set.range s) (leafCut s n)) :
+    (Sys X₀).IsMetricallyClosed :=
+  closed_of_baseCuts X₀ hs hc
+    (fun n _ => CodedPoset.completeCut_of_typeComplete hs hP n (hbase n))
+
+end
 end CopySpace
 end PosetDiariesFatTrees

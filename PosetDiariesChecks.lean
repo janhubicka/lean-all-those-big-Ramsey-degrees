@@ -385,6 +385,8 @@ import PosetDiariesFatTrees
 -- audit-module: PosetDiariesFatTrees.CopyClosed
 #print axioms PosetDiariesFatTrees.CopySpace.shape_eq_of_approx
 #print axioms PosetDiariesFatTrees.CopySpace.closed_of_completeCuts
+#print axioms PosetDiariesFatTrees.CopySpace.closed_of_baseCuts
+#print axioms PosetDiariesFatTrees.CopySpace.closed_of_typeCompleteBase
 
 -- audit-module: PosetDiariesFatTrees.CopyEllentuck
 #print axioms PosetDiariesFatTrees.CopySpace.ellentuck_of_concrete_axioms
@@ -408,5 +410,24 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.CopySpace.copy_root_no_leaf
 #print axioms PosetDiariesFatTrees.CopySpace.completeCut_card
 
--- audit-module: PosetDiariesFatTrees.CopyClosed
-#print axioms PosetDiariesFatTrees.CopySpace.closed_of_baseCuts
+
+-- audit-module: PosetDiariesFatTrees.CountableExtensions
+#print axioms PosetDiariesFatTrees.OneType.extend_bounded_embedding
+#print axioms PosetDiariesFatTrees.OneType.extend_over_sequence
+#print axioms PosetDiariesFatTrees.OneType.extend_finite_over_sequence
+
+-- audit-module: PosetDiariesFatTrees.RootedUniversality
+#print axioms PosetDiariesFatTrees.CodedPoset.universal_fixing_shortLeaves
+#print axioms PosetDiariesFatTrees.CodedPoset.rooted_universality
+
+-- audit-module: PosetDiariesFatTrees.RootTypes
+#print axioms PosetDiariesFatTrees.CodedPoset.rootType_surjective
+#print axioms PosetDiariesFatTrees.CodedPoset.rootType_bijective_of_card
+#print axioms PosetDiariesFatTrees.CodedPoset.uniqueRootTypes_iff_card
+
+-- audit-module: PosetDiariesFatTrees.CopyPoset
+#print axioms PosetDiariesFatTrees.OneType.extensionProperty_of_orderIso
+#print axioms PosetDiariesFatTrees.CodedPoset.completeCut_of_typeComplete
+#print axioms PosetDiariesFatTrees.CodedPoset.copy_orderIso_exists
+#print axioms PosetDiariesFatTrees.CodedPoset.copy_extensionProperty
+#print axioms PosetDiariesFatTrees.CodedPoset.copy_typeComplete

@@ -62,7 +62,7 @@ theorem leafApprox_prefix_finite (y : Nat → Word) (n : Nat) :
     letI : Finite B := Finite.of_injective
       (fun w : B => (⟨w.val,w.property.2⟩ :
         RootedWord.BoundedWord (leafCut y n)))
-      (fun _ _ h => Subtype.ext (congrArg Subtype.val h))
+      (fun _ _ h => Subtype.ext (congrArg (fun w : RootedWord.BoundedWord (leafCut y n) => w.val) h))
     exact Set.toFinite B
 
 theorem finitePair_finite (a : (Sys X₀).FiniteApprox) :
@@ -136,8 +136,8 @@ theorem leFin_of_initial {n m : Nat} {a : (Sys X₀).Approx n}
     {b : (Sys X₀).Approx m} (h : (Sys X₀).IsInitial a b) :
     leFin X₀ ⟨n,a⟩ ⟨m,b⟩ := by
   obtain ⟨hnm,Y,ha,hb⟩ := h
-  have h₁ : leafApprox Y.val n = a.val := congrArg Subtype.val ha
-  have h₂ : leafApprox Y.val m = b.val := congrArg Subtype.val hb
+  have h₁ : leafApprox Y.val n = a.val := congrArg (fun a : Approx s n => a.val) ha
+  have h₂ : leafApprox Y.val m = b.val := congrArg (fun a : Approx s m => a.val) hb
   change a.val.1 ⊆ b.val.1 ∧ a.val.2 ⊆ b.val.2
   rw [← h₁,← h₂]
   exact leafApprox_mono Y.val Y.property.1 hnm

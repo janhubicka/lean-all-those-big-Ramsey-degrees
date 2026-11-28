@@ -10,7 +10,7 @@ theorem finite_of_bounded_lengths {S : Set Word} (n : Nat)
     (h : ∀ w ∈ S, w.length ≤ n) : S.Finite := by
   letI : Finite S := Finite.of_injective
     (fun x : S => (⟨x.val,h x.val x.property⟩ : RootedWord.BoundedWord n))
-    (fun _ _ he => Subtype.ext (congrArg Subtype.val he))
+    (fun _ _ he => Subtype.ext (congrArg (fun w : RootedWord.BoundedWord n => w.val) he))
   exact Set.toFinite S
 
 theorem level_empty_of_short {S : Set Word} {n : Nat}

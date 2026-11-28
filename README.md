@@ -214,3 +214,15 @@ The source of truth for the abstract theorem is the pinned `lean-ramsey-space-to
 | `CopyClosed` | `closed_of_baseCuts` (derives the hypotheses on every copy from the base alone) |
 
 The concrete endpoint now takes the base's complete comparison-signature cuts, rather than requiring hereditary completeness as a premise. The equality of the enumerated and set-of-leaves presentations is implemented. The base type construction and identification of signatures with all abstract one-point types remain to be joined. The new modules and repaired downstream CI errors await compilation. B3 remains open for the broader assertion on arbitrary (not assumed compatible) target families.
+
+### Countable extension and the actual type-complete level
+
+| Module | Main interface |
+|---|---|
+| `CountableExtensions` | `extend_bounded_embedding`, `extend_over_sequence`, `extend_finite_over_sequence` |
+| `RootedUniversality` | `universal_fixing_shortLeaves`, `rooted_universality` |
+| `RootTypes` | `rootType_surjective`, `rootType_bijective_of_card`, `uniqueRootTypes_iff_card` |
+| `CopyPoset` | `copy_orderIso_exists`, `copy_extensionProperty`, `copy_typeComplete`, `completeCut_of_typeComplete` |
+| `CopyClosed` | `closed_of_typeCompleteBase` (actual type-complete cardinality hypothesis) |
+
+The finite-control extension recursion now works over an infinite initial domain, with repeated enumeration entries harmless. The remaining E5-specific task is the finite bounding set for the framed words. Rooted universality extends the identity on short leaves to the whole coded word poset, and uniqueness of the root type forces cone preservation. The abstract Ellentuck endpoint uses the manuscript's literal type-complete level condition and one-point extension property, with A.3.1, A.3.2, A.4 still explicit premises. The abstract generic-poset construction and type-complete base diary remain open. New proofs await compilation and the fixed per-module audit.

@@ -64,3 +64,8 @@ import PosetDiariesFatTrees.CopyEllentuck
 
 import PosetDiariesFatTrees.ShapeMaps
 import PosetDiariesFatTrees.CopyHereditary
+
+import PosetDiariesFatTrees.CountableExtensions
+import PosetDiariesFatTrees.RootedUniversality
+import PosetDiariesFatTrees.RootTypes
+import PosetDiariesFatTrees.CopyPoset

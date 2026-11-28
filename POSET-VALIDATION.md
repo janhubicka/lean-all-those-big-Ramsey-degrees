@@ -13,9 +13,9 @@ close that premise. The status of imported declarations is audited separately.
 | B. Diaries and shape maps | 4/6 (66.7%) | 4/6 (66.7%) | 6 |
 | C. Rooted successor monoid and fat images | 5/6 (83.3%) | 5/6 (83.3%) | 6 |
 | D. Synchronisation and unrooted Ramsey | 1/5 (20.0%) | 1/5 (20.0%) | 5 |
-| E. Generic poset and type-complete levels | 1/5 (20.0%) | 0/5 (0%) | 5 |
+| E. Generic poset and type-complete levels | 2/5 (40.0%) | 0/5 (0%) | 5 |
 | F. Copy space and abstract Ellentuck | 3/7 (42.9%) | 0/7 (0%) | 7 |
-| **Overall** | **19/36 (52.8%)** | **15/36 (41.7%)** | **36** |
+| **Overall** | **20/36 (55.6%)** | **15/36 (41.7%)** | **36** |
 
 ## Obligations and interfaces
 
@@ -48,7 +48,7 @@ close that premise. The status of imported declarations is audited separately.
 | E1 | O | generic poset: one-point types, countability and extension property |
 | E2 | O | prop:complete: construct a type-complete diary (including cited construction) |
 | E3 | I | lem:hereditary: type-complete levels of copies |
-| E4 | O | lem:word-amalg(1): rooted universality fixing finite leaves |
+| E4 | I | lem:word-amalg(1): rooted universality fixing finite leaves |
 | E5 | O | lem:word-amalg(2): countable extension respecting the prescribed subforest; block and sandwich argument |
 | F1 | I | lem:axioms: typed approximations, A1 |
 | F2 | I | lem:axioms: A2, depth/terminal-level formula |
@@ -697,3 +697,12 @@ rather than V until the new per-module audit reports the declarations.
 - CopyHereditary identifies the enumeration model with the manuscript's sets whose compression is the base diary. It derives comparison preservation, lifts all leaves simultaneously and transfers equality of prefixes at the cut after each leaf. CompleteCut, no leaves at those cuts and equality of level cardinalities follow; the comparison-signature range agrees exactly with that of the base. E3 I relative to the base type-completeness hypotheses (signature uniqueness, strict gap and compatibility). The construction of such a base and equivalence with all abstract one-point types are E1/E2, not assumed proved here.
 - CopyClosed now derives all per-copy complete-cut/comparison hypotheses from the base alone; the conditional closedness proof thus matches the mathematical lemma's intended dependencies. F3 I, pending compilation and joining the base construction. CopyEllentuck uses closed_of_baseCuts; still requires all three concrete amalgamation/pigeonhole premises of the published theorem.
 - 19/36 obligations implemented (52.8%), 15/36 verified (41.7%). No kernel-check claim for new code. One batched commit, no independent referee agents or local Lean available. Manual proof review only.
+
+## Twenty-seventh joint batch: countable rooted universality and exact type-complete cuts
+
+- Run 46185489244 at 105e0105234f78135a257b45ebd8594f87a578da: ShapeMaps, AmbientTrace and StepRigidity compiled. CopyApproximations (coercion in separated) and DiaryTrace (coercion in finite_of_bounded_lengths) failed. The axiom audit script aborted on a duplicate CopyClosed group, so no V promotion from this run even for successfully built modules. Combine the declarations in one group and let the parser merge subsequent additions safely, without weakening the allowed-axiom or missing-declaration checks. Fix both reported errors and make analogous subtype coercions explicit in dependent modules.
+- CountableExtensions implements extension of order embeddings over an arbitrary countable sequence. Repeated entries do not require new images. The stagewise extension uses a finite control set and the audited bounding lemma, and the union embedding uses eventual agreement on each old point. The finite initial domain special case needs no extra controls. This discharges the general recursion for E4/E5, not the word-specific finite controls for E5.
+- RootedUniversality embeds the entire countable coded-word partial order into the generic target over the fixed short leaves; uniqueness of a root type forces each root cone to be respected. E4 I, with the target one-point extension and cut hypotheses as in the mathematical statement. E5 still O.
+- RootTypes constructs the actual map to OneType of the short leaves, proves surjectivity using the extension property and the short-word equivalences, and proves its bijectivity from the manuscript's cardinality definition. CopyPoset transports the one-point extension property under coded-order isomorphisms, identifies the type-complete condition with the signature-based CompleteCut interface, and proves hereditary type-completeness in the original cardinality formulation.
+- The final downstream abstract Ellentuck theorem now assumes only the base's literal type-complete levels, comparison compatibility, the one-point extension property, and the three remaining concrete axioms. Closedness derives all copy hypotheses internally. The generic-poset/base-diary existence construction (E1/E2) and rooted transfer/amalgamation remain open.
+- 20/36 implemented (55.6%), 15/36 verified (41.7%). New code not kernel checked; manual adversarial review only. No per-lemma Actions triggers.
