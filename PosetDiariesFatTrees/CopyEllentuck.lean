@@ -80,4 +80,11 @@ theorem ellentuck_of_compatible_base
     IsTopologicalRamseySpaceTextbook (S := Sys X₀) :=
   ellentuck_of_diaryBase X₀ P (fun D hc hD Z hZ => compatible_subdiary hc hD hZ)
 
+/-- The full Ellentuck characterization for a type-complete diary base,
+including both converse implications from the abstract library. -/
+theorem ellentuck_characterization_of_compatible_base
+    (P : DiaryBase s) : IsEllentuckCharacterization (S := Sys X₀) :=
+  isEllentuckCharacterization_of_textbook
+    (ellentuck_of_compatible_base X₀ P)
+
 end PosetDiariesFatTrees.CopySpace

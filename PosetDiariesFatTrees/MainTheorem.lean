@@ -14,4 +14,12 @@ theorem exists_poset_diary_ramsey_space :
   obtain ⟨s,X₀,h⟩ := exists_typeComplete_base
   exact ⟨s,X₀,h,ellentuck_of_compatible_base X₀ h⟩
 
+/-- The existential main theorem with the full Ellentuck characterization:
+Ramsey iff Ellentuck Baire, and Ramsey null iff Ellentuck meagre. -/
+theorem exists_poset_diary_ellentuck_characterization :
+    ∃ s : Nat → Word, ∃ X₀ : Copy s,
+      DiaryBase s ∧ RamseySpace.IsEllentuckCharacterization (S := Sys X₀) := by
+  obtain ⟨s, X₀, h⟩ := exists_typeComplete_base
+  exact ⟨s, X₀, h, ellentuck_characterization_of_compatible_base X₀ h⟩
+
 end PosetDiariesFatTrees.DoubledCode

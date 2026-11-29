@@ -86,6 +86,9 @@ import PosetDiariesFatTrees
 #print axioms SuccessorTree.SMTree.FatTree.associatedMap_ofShapeMap
 #print axioms SuccessorTree.SMTree.FatTree.fatImageHomogeneous_of_BaireFibres
 #print axioms RamseySpace.abstractEllentuck_textbook
+#print axioms RamseySpace.abstractEllentuck_characterization
+#print axioms RamseySpace.baireMeasurableSet_ellentuck_of_isRamseyOnBasicNeighborhoods
+#print axioms RamseySpace.isNowhereDense_ellentuck_of_isRamseyNullOnBasicNeighborhoods
 #check RamseySpace.AbstractRamseySpace.ofPublishedAxioms
 #check FirstOrder.Language.order
 #check FirstOrder.Language.partialOrderTheory
@@ -397,6 +400,7 @@ import PosetDiariesFatTrees
 #print axioms PosetDiariesFatTrees.CopySpace.ellentuck_from_pigeonhole
 #print axioms PosetDiariesFatTrees.CopySpace.ellentuck_of_diaryBase
 #print axioms PosetDiariesFatTrees.CopySpace.ellentuck_of_compatible_base
+#print axioms PosetDiariesFatTrees.CopySpace.ellentuck_characterization_of_compatible_base
 
 -- audit-module: PosetDiariesFatTrees.ShapeMaps
 #print axioms PosetDiariesFatTrees.shape_prec_iff
@@ -730,6 +734,7 @@ import PosetDiariesFatTrees
 
 -- audit-module: PosetDiariesFatTrees.MainTheorem
 #print axioms PosetDiariesFatTrees.DoubledCode.exists_poset_diary_ramsey_space
+#print axioms PosetDiariesFatTrees.DoubledCode.exists_poset_diary_ellentuck_characterization
 
 -- audit-module: PosetDiariesFatTrees.MonoidSouslin
 #print axioms PosetDiariesFatTrees.RootedWord.souslinMonoidColouring

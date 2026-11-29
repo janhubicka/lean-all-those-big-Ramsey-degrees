@@ -10,7 +10,7 @@ rev = "5bd58ac291422a21f412ae354c91e7d172255a2c"
 [[require]]
 name = "ramsey-space-todorcevic"
 git = "https://github.com/janhubicka/lean-ramsey-space-todorcevic"
-rev = "bb29d1f3f36ff37a35857247ca9fae581fa1fa43"
+rev = "7441b5c1da410d3c2e5bffcf275d3864e3b4ab01"
 
 [[require]]
 name = "successor-tree-lean"

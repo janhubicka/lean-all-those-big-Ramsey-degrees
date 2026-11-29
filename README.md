@@ -364,3 +364,12 @@ The set presentation is explicitly equivalent to the unique length-increasing en
 ### Main theorem validation milestone (batch 40)
 
 At exact head [`446ed704ef6a58a8b0b6dbd4e2e7649c9a1332e0`](https://github.com/janhubicka/lean-all-those-big-Ramsey-degrees/commit/446ed704ef6a58a8b0b6dbd4e2e7649c9a1332e0), run [46203448175](https://github.com/janhubicka/lean-all-those-big-Ramsey-degrees/actions/runs/46203448175), the exact-head kernel and allowed-axiom audit verified `DoubledCode.exists_poset_diary_ramsey_space` (MainTheorem.lean) and all four concrete axioms, general shape-map composition, and exact rooted synchronisation. All 36 original ledger obligations are verified. The only axioms of the existential endpoint are `propext`, `Classical.choice`, `Quot.sound`. **The overall run is still red** because the additional presentation homeomorphism and independent relative-domain Ramsey transfer modules have local topology elaboration errors; their repairs are in batch 40, not yet checked. The exact unrooted finite and Souslin endpoints are already verified. Track the three extra endpoints and a green combined-import check as separate release gates, not by redefining the original 36-unit denominator. The main theorem proof path was not modified in batch 40.
+
+### Full Ellentuck characterization
+
+| Module | Main interface |
+|---|---|
+| `CopyEllentuck` | `CopySpace.ellentuck_characterization_of_compatible_base` |
+| `MainTheorem` | `DoubledCode.exists_poset_diary_ellentuck_characterization` |
+
+The pinned abstract Ramsey-space library now supplies the converse implications without any additional amalgamation or fusion arguments. The new endpoints give Ramsey iff Ellentuck Baire and Ramsey null iff Ellentuck meagre for every subset, in the Ellentuck topology (not the approximation topology). The previous endpoints remain intact. Both new endpoints and the upstream characterization/converse interfaces are included in the exact-head axiom audit; validation of this batch is pending.
