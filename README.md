@@ -12,10 +12,21 @@ The complete pseudotree formalization and its verification records now live in
 The shared relational degree API remains in this repository. The original
 checkpoint is preserved in Git history at `44585ec2fb84d6cd2cbc1a4ec35a378dc9f5f26c`.
 
+## Mixed continuation replay obstruction
+
+`AllThoseBigRamsey/MixedReplay.lean` checks the coloured four-clique
+obstruction in `binary-trap-mixed-replay.tex`. The two insertions
+avoid the forbidden pattern over arbitrary legal old carriers by
+their missing colour sets. The old mixed continuation is legal,
+but the forced common replay incidences give a forbidden copy.
+This is the relational core, not a Lean proof of the full class-map
+or TRAP statement. The six named endpoints are in ChecksFullTypes.
+
 ## Interface index
 
 | Module | Main interfaces |
 | --- | --- |
+| `MixedReplay` | `insertion_one_safe`, `insertion_two_safe`, `old_avoids`, `no_common_insert`: mixed-domain replay obstruction |
 | `Relational` | structures, induced embeddings, separate enumerations, ordinary embedding big Ramsey degrees |
 | `ZeroTypePosetObstruction` | `basePrime_valid`, `continuation_valid`, `no_amalgam_of_poset_and_E`: kernel-checked nonamalgamation obstruction for successor-marked posets |
 | `FullTypes` | full atomic diagrams, evaluation, coordinate and base restriction |

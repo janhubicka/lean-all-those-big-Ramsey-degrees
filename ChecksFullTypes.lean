@@ -1,3 +1,4 @@
+import AllThoseBigRamsey.MixedReplay
 import AllThoseBigRamsey.RigidClosedHybrid
 import AllThoseBigRamsey.C0BackedgeClosed
 import AllThoseBigRamsey.C0CrossEdges
@@ -84,3 +85,10 @@ import AllThoseBigRamsey.IrreducibleCover
 
 #print axioms AllThoseBigRamsey.RigidClosedHybrid.choose_extends_old
 #print axioms AllThoseBigRamsey.RigidClosedHybrid.choose_commutes
+
+#print axioms AllThoseBigRamsey.MixedReplay.forbidden_irreducible
+#print axioms AllThoseBigRamsey.MixedReplay.insertion_one_safe
+#print axioms AllThoseBigRamsey.MixedReplay.insertion_two_safe
+#print axioms AllThoseBigRamsey.MixedReplay.same_self_different_future
+#print axioms AllThoseBigRamsey.MixedReplay.old_avoids
+#print axioms AllThoseBigRamsey.MixedReplay.no_common_insert
