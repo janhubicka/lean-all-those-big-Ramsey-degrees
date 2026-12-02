@@ -23,6 +23,7 @@ checkpoint is preserved in Git history at `44585ec2fb84d6cd2cbc1a4ec35a378dc9f5f
 | `BinaryFullTypes` | `FullType.futureDiagram`, `FullType.binary_ext`: reconstruct a binary full type from singletons AND its internal future diagram |
 | `FullTypeMaps` | `FullTypeMap`, `id`, `comp`, `onType_injective`, `future_preserved`, `binary_determined_by_one` |
 | `TypeAmalgamation` | `Continuation`, `FutureTuple`, `Approximates`, `TypeRespectingMap`, `ClassTypeRespectingMap`, `ExtendsByLast`, `NTypeRespectingAmalgamation`, `TypeRespectingAmalgamation` |
+| `CrossedEquivalences` | `crossed_singleton_types`, `no_class_insertion`: four-point continuation excluding every uniform class insertion into the crossed cell of two equivalences with at most two blocks per cell |
 | `IrreducibleCover` | relational `Irreducible`, actual induced embeddings, `range_in_one_side`, `Avoids`, `avoids_of_free_cover`; no size bound on the forbidden structure |
 | `TwoGraphParity` | `triangle`, `xor4`, `four_point_even`, `forced_fourth`, `rooted_insert`, `unique_mixed`, `rooted_base_atom`: kernel-checked binary parity identities |
 | `ClosedMatching` | `mate`, `Edge`, `Closed`, `closure`, `BlockEmbedding`, `closure_natural`, `appendBlock`, `append_disjoint` |

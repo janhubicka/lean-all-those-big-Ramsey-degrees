@@ -12,6 +12,7 @@ import AllThoseBigRamsey.DirectedTriangleCertificates
 import AllThoseBigRamsey.BinaryFullTypes
 import AllThoseBigRamsey.FullTypeMaps
 import AllThoseBigRamsey.TypeAmalgamation
+import AllThoseBigRamsey.CrossedEquivalences
 import AllThoseBigRamsey.IrreducibleCover
 import AllThoseBigRamsey.CompletionTransport
 import AllThoseBigRamsey.OneTypeCompletion

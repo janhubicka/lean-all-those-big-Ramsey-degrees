@@ -12,6 +12,7 @@ import AllThoseBigRamsey.MarkedFreeTransfer
 import AllThoseBigRamsey.BinaryFullTypes
 import AllThoseBigRamsey.FullTypeMaps
 import AllThoseBigRamsey.TypeAmalgamation
+import AllThoseBigRamsey.CrossedEquivalences
 import AllThoseBigRamsey.IrreducibleCover
 
 #print axioms AllThoseBigRamsey.FullType.binary_ext
@@ -84,3 +85,5 @@ import AllThoseBigRamsey.IrreducibleCover
 
 #print axioms AllThoseBigRamsey.RigidClosedHybrid.choose_extends_old
 #print axioms AllThoseBigRamsey.RigidClosedHybrid.choose_commutes
+#print axioms AllThoseBigRamsey.CrossedEquivalences.crossed_singleton_types
+#print axioms AllThoseBigRamsey.CrossedEquivalences.no_class_insertion
